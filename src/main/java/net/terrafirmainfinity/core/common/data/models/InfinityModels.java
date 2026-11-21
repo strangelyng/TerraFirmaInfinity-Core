@@ -63,13 +63,15 @@ public class InfinityModels {
             String name = ctx.getName();
             Block block = ctx.getEntry();
 
-            ResourceLocation sideTexture = InfinityCore.id("block/" + name + "/side");
-            ResourceLocation topTexture = InfinityCore.id("block/" + name + "/top");
+            ResourceLocation textureLocation = crucibleType.getTexture();
+
+            ResourceLocation sideTexture = ResourceLocation.fromNamespaceAndPath(textureLocation.getNamespace(), textureLocation.getPath() + "/side");
+            ResourceLocation topTexture = ResourceLocation.fromNamespaceAndPath(textureLocation.getNamespace(), textureLocation.getPath() + "/top");
 
             ModelFile base = prov.models().withExistingParent("block/" + name, ResourceLocation.fromNamespaceAndPath(TerraFirmaCraft.MOD_ID, "block/crucible"))
                     .texture("side", sideTexture)
                     .texture("top", topTexture)
-                    .texture("side", sideTexture);
+                    .texture("particle", sideTexture);
             ModelFile connection = prov.models().getExistingFile(ResourceLocation.fromNamespaceAndPath(TerraFirmaCraft.MOD_ID, "block/crucible_connection"));
 
             MultiPartBlockStateBuilder builder = prov.getMultipartBuilder(block);

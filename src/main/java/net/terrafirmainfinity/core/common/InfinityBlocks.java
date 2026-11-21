@@ -24,8 +24,11 @@ import net.dries007.tfc.common.blocks.ExtendedProperties;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.rock.Rock;
 import net.dries007.tfc.common.blocks.soil.ConnectedGrassBlock;
+import net.dries007.tfc.common.component.TFCComponents;
 import net.dries007.tfc.common.items.TooltipBlockItem;
+import net.dries007.tfc.util.loot.ApplyStackSizeFunction;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -35,6 +38,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.common.Tags;
 import net.terrafirmainfinity.core.InfinityCore;
 import net.terrafirmainfinity.core.api.InfinityAPI;
@@ -107,7 +115,6 @@ public class InfinityBlocks {
                 ));
             });
 
-
     private static BlockEntry<Block> createCasingBlock(String name, ResourceLocation texture) {
         return createCasingBlock(name, null, texture);
     }
@@ -150,6 +157,9 @@ public class InfinityBlocks {
         return builder.register();
     }
 
+    // Coils
+
+
     private static BlockEntry<CoilBlock> createCoilBlock(ICoilType coilType) {
         BlockEntry<CoilBlock> coilBlock = InfinityRegistrate
                 .block("%s_coil_block".formatted(coilType.getName()), p -> new CoilBlock(p, coilType))
@@ -164,6 +174,10 @@ public class InfinityBlocks {
         return coilBlock;
     }
 
+    // Crucibles
+
+    public static final BlockEntry<InfinityCrucibleBlock> ALUMINA_CRUCIBLE = createCrucibleBlock(InfinityCrucibleBlock.CrucibleType.ALUMINA);
+
     private static BlockEntry<InfinityCrucibleBlock> createCrucibleBlock(ICrucibleType crucibleType) {
         BlockEntry<InfinityCrucibleBlock> crucibleBlock = InfinityRegistrate
                 .block("%s_crucible".formatted(crucibleType.getName()), p -> new InfinityCrucibleBlock(ExtendedProperties.of()
@@ -174,10 +188,28 @@ public class InfinityBlocks {
                         .serverTicks(CrucibleBlockEntity::serverTick),
                         crucibleType))
                 .initialProperties(TFCBlocks.CRUCIBLE::get)
+                .loot((table, block) -> table.add(block, LootTable.lootTable()
+                                .withPool(table.applyExplosionCondition(
+                                        block,
+                                        LootPool.lootPool()
+                                                .setRolls(ConstantValue.exactly(1.0F))
+                                                .add(
+                                                        LootItem.lootTableItem(block)
+                                                            .apply(
+                                                                    CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                                                            .include(DataComponents.CUSTOM_NAME)
+                                                                            .include(TFCComponents.CRUCIBLE.get())
+                                                            )
+                                                            .apply(
+                                                                    ApplyStackSizeFunction.simpleBuilder(ApplyStackSizeFunction::new)
+                                                            ))
+                                ))))
                 .addLayer(() -> RenderType::cutoutMipped)
-                .blockstate(InfinityModels.createCrucibleModel(crucibleType))
                 .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .tag(TFCTags.Blocks.THERMOMETER_READABLE, TFCTags.Blocks.CHARCOAL_FORGE_INVISIBLE)
+                .blockstate(InfinityModels.createCrucibleModel(crucibleType))
                 .item(TooltipBlockItem::new)
+                .tag(TFCTags.Items.MINECART_HOLDABLE)
                 .build()
                 .register();
         InfinityAPI.CRUCIBLES.put(crucibleType, crucibleBlock);

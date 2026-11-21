@@ -48,7 +48,7 @@ public class InfinityRecipeUIModifiers {
             }
 
             List<ItemStack> items = InfinityAPI.CRUCIBLES.entrySet().stream()
-                    .filter(crucible -> crucible.getKey().getCrucibleTemperature() >= temp)
+                    .filter(crucible -> crucible.getKey().getOperatingTemperature() >= temp)
                     .map(crucible -> new ItemStack(crucible.getValue().get())).toList();
 
             crucibleRow.child(createCrucibleSlotWidget(items));
@@ -58,7 +58,7 @@ public class InfinityRecipeUIModifiers {
     };
 
     private static TextWidget createCrucibleTextWidget(ICrucibleType crucibleType) {
-        return new TextWidget<>(Text.lang("tfinfinity.recipe.crucible.tier",
+        return new TextWidget<>(Text.lang("tfinfinity.recipe.crucible.material",
                 Component.translatable(crucibleType.getMaterial().value().getUnlocalizedName())
                         .getString()));
     }

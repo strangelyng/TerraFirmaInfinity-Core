@@ -109,7 +109,7 @@ public class InfinityRecipeHandler {
                 .inputItems(dust, Chromium, 1)
                 .outputFluids(Nichrome.getFluid(144*5))
                 .blastFurnaceTemp(1818)
-                .addData("crucible_type", "fire_clay")
+                .addData("crucible_type", "alumina")
                 .EUt(VA[MV])
                 .duration(900)
                 .save(provider);

@@ -3,6 +3,7 @@ package net.terrafirmainfinity.core;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.tterrag.registrate.util.entry.RegistryEntry;
+import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -157,6 +158,10 @@ public class InfinityCore {
     @SubscribeEvent
     public void addBlocksToBlockEntityType(BlockEntityTypeAddBlocksEvent event) {
         // Crucibles
+        event.modify(
+                TFCBlockEntities.CRUCIBLE.get(),
+                InfinityBlocks.ALUMINA_CRUCIBLE.get()
+        );
     }
 
     public static ResourceLocation id(String path) {

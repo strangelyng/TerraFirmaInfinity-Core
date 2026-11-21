@@ -33,10 +33,10 @@ public class InfinityLangHandler extends LangHandler {
         provider.add("tfinfinity.multiblock.fuel_rate.bus", "Consumes %dx fuel every %d ticks");
 
         provider.add("tfinfinity.multiblock.crucible.material", "Crucible: %s");
-        provider.add("tfinfinity.multiblock.crucible.max_temperature", "Max Temperature: %s");
+        provider.add("tfinfinity.multiblock.crucible.operating_temperature", "Safe Operating Temp: %s");
 
-        provider.add("tfinfinity.recipe.crucible.tier", "Crucible: %d");
-        provider.add("block.tfinfinity.crucible.tooltip_heat", "§cMax Temperature: §f%d K");
+        provider.add("tfinfinity.recipe.crucible.material", "Crucible: %s");
+        provider.add("block.tfinfinity.crucible.tooltip_heat", "§cMax Operating Temperature: §f%d K");
 
         addToolClassLang(provider, "Chisel");
         addToolClassLang(provider, "Mace");

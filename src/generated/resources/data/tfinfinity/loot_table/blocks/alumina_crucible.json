@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "include": [
+                "minecraft:custom_name",
+                "tfc:crucible"
+              ],
+              "source": "block_entity"
+            },
+            {
+              "function": "tfc:apply_stack_size"
+            }
+          ],
+          "name": "tfinfinity:alumina_crucible"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "tfinfinity:blocks/alumina_crucible"
+}

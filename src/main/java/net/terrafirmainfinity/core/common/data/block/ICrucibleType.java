@@ -46,7 +46,7 @@ public interface ICrucibleType {
     /**
      * @return the maximum operating temperature of the Crucible
      */
-    int getCrucibleTemperature();
+    int getOperatingTemperature();
 
     /**
      * @return the tier of the Crucible
@@ -65,13 +65,13 @@ public interface ICrucibleType {
     ResourceLocation getTexture();
 
     Lazy<ICrucibleType[]> ALL_CRUCIBLES_TEMPERATURE_SORTED = Lazy.of(() -> InfinityAPI.CRUCIBLES.keySet().stream()
-            .sorted(Comparator.comparingInt(ICrucibleType::getCrucibleTemperature))
+            .sorted(Comparator.comparingInt(ICrucibleType::getOperatingTemperature))
             .toArray(ICrucibleType[]::new));
 
     @Nullable
     static ICrucibleType getMinRequiredType(int requiredTemperature) {
         return Arrays.stream(ALL_CRUCIBLES_TEMPERATURE_SORTED.get())
-                .filter(crucible -> crucible.getCrucibleTemperature() >= requiredTemperature)
+                .filter(crucible -> crucible.getOperatingTemperature() >= requiredTemperature)
                 .findFirst().orElse(null);
     }
 
