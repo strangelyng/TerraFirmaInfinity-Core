@@ -12,6 +12,7 @@ import net.terrafirmainfinity.core.common.data.material.InfinityMaterials;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+// TODO: Implement these
 public class InfinityCoilBlock extends CoilBlock {
     public InfinityCoilBlock(Properties properties, ICoilType coilType) {
         super(properties, coilType);

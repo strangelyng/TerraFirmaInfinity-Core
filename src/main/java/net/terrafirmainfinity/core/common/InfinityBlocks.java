@@ -17,11 +17,14 @@ import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import net.dries007.tfc.TerraFirmaCraft;
 import net.dries007.tfc.client.TFCSounds;
 import net.dries007.tfc.common.TFCTags;
+import net.dries007.tfc.common.blockentities.CrucibleBlockEntity;
+import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.dries007.tfc.common.blocks.ExtendedBlock;
 import net.dries007.tfc.common.blocks.ExtendedProperties;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.rock.Rock;
 import net.dries007.tfc.common.blocks.soil.ConnectedGrassBlock;
+import net.dries007.tfc.common.items.TooltipBlockItem;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -34,7 +37,10 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.common.Tags;
 import net.terrafirmainfinity.core.InfinityCore;
+import net.terrafirmainfinity.core.api.InfinityAPI;
+import net.terrafirmainfinity.core.common.data.InfinityCrucibleBlock;
 import net.terrafirmainfinity.core.common.data.InfinityTagPrefix;
+import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
 import net.terrafirmainfinity.core.common.data.block.LateriteBlock;
 import net.terrafirmainfinity.core.common.data.models.InfinityModels;
 import net.terrafirmainfinity.core.util.InfinityUtil;
@@ -156,6 +162,26 @@ public class InfinityBlocks {
                 .register();
         GTCEuAPI.HEATING_COILS.put(coilType, coilBlock);
         return coilBlock;
+    }
+
+    private static BlockEntry<InfinityCrucibleBlock> createCrucibleBlock(ICrucibleType crucibleType) {
+        BlockEntry<InfinityCrucibleBlock> crucibleBlock = InfinityRegistrate
+                .block("%s_crucible".formatted(crucibleType.getName()), p -> new InfinityCrucibleBlock(ExtendedProperties.of()
+                        .mapColor(MapColor.METAL)
+                        .strength(3)
+                        .sound(SoundType.METAL)
+                        .blockEntity(TFCBlockEntities.CRUCIBLE)
+                        .serverTicks(CrucibleBlockEntity::serverTick),
+                        crucibleType))
+                .initialProperties(TFCBlocks.CRUCIBLE::get)
+                .addLayer(() -> RenderType::cutoutMipped)
+                .blockstate(InfinityModels.createCrucibleModel(crucibleType))
+                .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .item(TooltipBlockItem::new)
+                .build()
+                .register();
+        InfinityAPI.CRUCIBLES.put(crucibleType, crucibleBlock);
+        return crucibleBlock;
     }
 
 

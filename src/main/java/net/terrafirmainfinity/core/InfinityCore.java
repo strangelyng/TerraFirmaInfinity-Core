@@ -3,6 +3,7 @@ package net.terrafirmainfinity.core;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.tterrag.registrate.util.entry.RegistryEntry;
+import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
@@ -11,9 +12,11 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.RegisterEvent;
+import net.terrafirmainfinity.core.api.InfinityAPI;
 import net.terrafirmainfinity.core.client.InfinityCoreClient;
 import net.terrafirmainfinity.core.common.InfinityBlocks;
 import net.terrafirmainfinity.core.common.InfinityItems;
@@ -143,12 +146,17 @@ public class InfinityCore {
 
     @SubscribeEvent
     public void onLoadComplete(FMLLoadCompleteEvent event) {
-
+        InfinityAPI.CRUCIBLES.put(InfinityCrucibleBlock.CrucibleType.FIRECLAY, TFCBlocks.CRUCIBLE);
     }
 
     @SubscribeEvent
     public void registerCapabilities(RegisterCapabilitiesEvent event) {
 
+    }
+
+    @SubscribeEvent
+    public void addBlocksToBlockEntityType(BlockEntityTypeAddBlocksEvent event) {
+        // Crucibles
     }
 
     public static ResourceLocation id(String path) {

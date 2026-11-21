@@ -12,5 +12,6 @@ public class InfinityMulti {
         FluidizedBedReactor.init();
         RotaryKiln.init();
         ElectricRotaryKiln.init();
+        InductionFurnace.init();
     }
 }

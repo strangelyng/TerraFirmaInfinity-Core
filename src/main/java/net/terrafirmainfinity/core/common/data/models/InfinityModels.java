@@ -14,6 +14,8 @@ import net.neoforged.neoforge.client.model.generators.BlockModelProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.terrafirmainfinity.core.InfinityCore;
+import net.terrafirmainfinity.core.common.data.InfinityCrucibleBlock;
+import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
 
 import static com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.IS_ACTIVE;
 import static com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.IS_FORMED;
@@ -53,6 +55,30 @@ public class InfinityModels {
                     .end();
 
             builder.addReplaceableTextures("bottom", "top", "side");
+        };
+    }
+
+    public static NonNullBiConsumer<DataGenContext<Block, InfinityCrucibleBlock>, RegistrateBlockstateProvider> createCrucibleModel(ICrucibleType crucibleType) {
+        return (ctx, prov) -> {
+            String name = ctx.getName();
+            Block block = ctx.getEntry();
+
+            ResourceLocation sideTexture = InfinityCore.id("block/" + name + "/side");
+            ResourceLocation topTexture = InfinityCore.id("block/" + name + "/top");
+
+            ModelFile base = prov.models().withExistingParent("block/" + name, ResourceLocation.fromNamespaceAndPath(TerraFirmaCraft.MOD_ID, "block/crucible"))
+                    .texture("side", sideTexture)
+                    .texture("top", topTexture)
+                    .texture("side", sideTexture);
+            ModelFile connection = prov.models().getExistingFile(ResourceLocation.fromNamespaceAndPath(TerraFirmaCraft.MOD_ID, "block/crucible_connection"));
+
+            MultiPartBlockStateBuilder builder = prov.getMultipartBuilder(block);
+
+            builder.part().modelFile(base).addModel();
+            builder.part().modelFile(connection).rotationY(270).addModel().condition(BlockStateProperties.NORTH, true);
+            builder.part().modelFile(connection).rotationY(0).addModel().condition(BlockStateProperties.EAST, true);
+            builder.part().modelFile(connection).rotationY(90).addModel().condition(BlockStateProperties.SOUTH, true);
+            builder.part().modelFile(connection).rotationY(180).addModel().condition(BlockStateProperties.WEST, true);
         };
     }
 

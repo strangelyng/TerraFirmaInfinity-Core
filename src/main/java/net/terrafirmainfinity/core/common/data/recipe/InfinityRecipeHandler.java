@@ -104,6 +104,16 @@ public class InfinityRecipeHandler {
                 .duration(1100)
                 .save(provider);
 
+        INDUCTION_FURNACE_RECIPES.recipeBuilder(InfinityCore.id("nichrome"))
+                .inputItems(dust, Nickel, 4)
+                .inputItems(dust, Chromium, 1)
+                .outputFluids(Nichrome.getFluid(144*5))
+                .blastFurnaceTemp(1818)
+                .addData("crucible_type", "fire_clay")
+                .EUt(VA[MV])
+                .duration(900)
+                .save(provider);
+
         FLUIDIZED_BR_RECIPES.recipeBuilder(InfinityCore.id("coal_gasification"))
                 .inputItems(dust, Coal, 16)
                 .inputFluids(Steam.getFluid(4000))

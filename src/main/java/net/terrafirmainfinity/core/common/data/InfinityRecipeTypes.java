@@ -12,17 +12,16 @@ import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.common.mui.GTMuiWidgets;
 import com.gregtechceu.gtceu.common.recipe.gui.GTRecipeUIModifiers;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
-import com.tterrag.registrate.providers.ProviderType;
 import net.minecraft.util.Mth;
+import net.terrafirmainfinity.core.common.data.recipe.gui.InfinityRecipeUIModifiers;
 import net.terrafirmainfinity.core.common.ui.InfinityGuiTextures;
 
 import static com.gregtechceu.gtceu.common.data.GTRecipeTypes.*;
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
-import static net.terrafirmainfinity.core.InfinityCore.MOD_ID;
 
 public class InfinityRecipeTypes {
     public static final GTRecipeTypeEntry ROASTER_RECIPES = InfinityRegistrate.recipeType("roaster", ELECTRIC)
-            .setMaxIOSize(3, 2, 1, 2)
+            .setMaxIOSize(3, 2, 1, 2).setEUIO(IO.IN)
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW)
                     .setMachineLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((machine, layout) -> {
                         int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
@@ -78,11 +77,10 @@ public class InfinityRecipeTypes {
                 copy.blastFurnaceTemp(1700);
                 copy.save(provider);
             })
-            .setEUIO(IO.IN)
             .register();
 
     public static final GTRecipeTypeEntry ROTARY_KILN_RECIPES = InfinityRegistrate.recipeType("rotary_kiln", MULTIBLOCK)
-            .setMaxIOSize(3, 2, 1, 2)
+            .setMaxIOSize(3, 2, 1, 2).setEUIO(IO.IN)
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
             .setSound(GTSoundEntries.FURNACE)
             .onRecipeBuild((recipeBuilder, provider) -> {
@@ -94,28 +92,25 @@ public class InfinityRecipeTypes {
                 builder.blastFurnaceTemp(1700);
                 builder.save(provider);
             })
-            .setEUIO(IO.IN)
             .register();
 
     public static final GTRecipeTypeEntry ELECTRIC_ROTARY_KILN_RECIPES = InfinityRegistrate.recipeType("electric_rotary_kiln", MULTIBLOCK)
-            .setMaxIOSize(3, 2, 1, 2)
+            .setMaxIOSize(3, 2, 1, 2).setEUIO(IO.IN)
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW)
                     .addRecipeUIModifier(GTRecipeUIModifiers.TEMP_COIL_INFO))
             .setSound(GTSoundEntries.FURNACE)
-            .setEUIO(IO.IN)
             .register();
 
     public static final GTRecipeTypeEntry LOOM_RECIPES = InfinityRegistrate.recipeType("loom", ELECTRIC)
-            .setMaxIOSize(2, 1, 0, 0)
+            .setMaxIOSize(2, 1, 0, 0).setEUIO(IO.IN)
             .setIconSupplier(() -> InfinityMachines.LOOM[GTValues.LV].asStack())
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ASSEMBLER))
             .setSound(GTSoundEntries.COMPRESSOR)
-            .setEUIO(IO.IN)
             .register();
 
     public static final GTRecipeTypeEntry ELECTROLYTIC_CELL_RECIPES = InfinityRegistrate.recipeType("electrolytic_cell", ELECTRIC)
-            .setData(ProviderType.LANG, (ctx, prov) -> prov.add("recipe_type." + MOD_ID + "." + ctx.getName(), "Advanced Electrolysis"))
-            .setMaxIOSize(4, 3, 4, 4)
+            .lang("Advanced Electrolysis")
+            .setMaxIOSize(4, 3, 4, 4).setEUIO(IO.IN)
             .prepareBuilder(recipeBuilder -> recipeBuilder.EUt(GTValues.VA[GTValues.LV]))
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT)
                     .setRecipeViewerLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, (layout) -> {
@@ -132,59 +127,61 @@ public class InfinityRecipeTypes {
                     .setItemSlotOverlay(IO.OUT, 0, GTGuiTextures.VIAL_OVERLAY_1)
                     .setFluidSlotOverlay(IO.OUT, 0, GTGuiTextures.VIAL_OVERLAY_2))
             .setSound(GTSoundEntries.ELECTROLYZER)
-            .setEUIO(IO.IN)
             .register();
 
     public static final GTRecipeTypeEntry SPIRAL_SEPARATOR_RECIPES = InfinityRegistrate.recipeType("spiral_separator", MULTIBLOCK)
-            .setData(ProviderType.LANG, (ctx, prov) -> prov.add("recipe_type." + MOD_ID + "." + ctx.getName(), "Spiral Separation"))
-            .setMaxIOSize(1, 6, 1, 3)
+            .lang("Spiral Separation")
+            .setMaxIOSize(1, 6, 1, 3).setEUIO(IO.IN)
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
             .setSound(GTSoundEntries.BATH)
-            .setEUIO(IO.IN)
             .register();
 
     public static final GTRecipeTypeEntry METALLURGICAL_CONVERTER_RECIPES = InfinityRegistrate.recipeType("metallurgical_converter", MULTIBLOCK)
-            .setData(ProviderType.LANG, (ctx, prov) -> prov.add("recipe_type." + MOD_ID + "." + ctx.getName(), "Metallurgical Conversion"))
-            .setMaxIOSize(3, 2, 3, 2)
+            .lang("Metallurgical Conversion")
+            .setMaxIOSize(3, 2, 3, 2).setEUIO(IO.IN)
             .prepareBuilder(recipeBuilder -> recipeBuilder.EUt(GTValues.VA[GTValues.LV]))
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
             .setSound(GTSoundEntries.FURNACE)
-            .setEUIO(IO.IN)
             .register();
 
     public static final GTRecipeTypeEntry FLASH_SMELTING_RECIPES = InfinityRegistrate.recipeType("flash_furnace", MULTIBLOCK)
-            .setData(ProviderType.LANG, (ctx, prov) -> prov.add("recipe_type." + MOD_ID + "." + ctx.getName(), "Flash Smelting"))
-            .setMaxIOSize(2, 0, 2, 3)
+            .lang("Flash Smelting")
+            .setMaxIOSize(2, 0, 2, 3).setEUIO(IO.IN)
             .prepareBuilder(recipeBuilder -> recipeBuilder.EUt(GTValues.VA[GTValues.MV]))
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW_MULTIPLE))
             .setSound(GTSoundEntries.FURNACE)
-            .setEUIO(IO.IN)
             .register();
 
     public static final GTRecipeTypeEntry ADVANCED_ARC_FURNACE_RECIPES = InfinityRegistrate.recipeType("advanced_arc_furnace", MULTIBLOCK)
-            .setData(ProviderType.LANG, (ctx, prov) -> prov.add("recipe_type." + MOD_ID + "." + ctx.getName(), "Advanced Arc Smelting"))
-            .setMaxIOSize(9, 0, 3, 3)
+            .lang("Advanced Arc Smelting")
+            .setMaxIOSize(9, 0, 3, 3).setEUIO(IO.IN)
             .prepareBuilder(recipeBuilder -> recipeBuilder.EUt(GTValues.VA[GTValues.LV]))
             .UI(builder -> builder
                     .setItemSlotsOverlay(IO.IN, 0, 8, GTGuiTextures.FURNACE_OVERLAY_1)
                     .setFluidSlotsOverlay(IO.IN, 0, 2, GTGuiTextures.FURNACE_OVERLAY_2)
                     .setProgressBar(GTGuiTextures.PROGRESS_ARROW))
             .setSound(GTSoundEntries.ARC)
-            .setEUIO(IO.IN)
             .register();
 
     public static final GTRecipeTypeEntry FLUIDIZED_BR_RECIPES = InfinityRegistrate.recipeType("fluidized_br", MULTIBLOCK)
-            .setData(ProviderType.LANG, (ctx, prov) -> prov.add("recipe_type." + MOD_ID + "." + ctx.getName(), "Fluidized Bed Reactor"))
-            .setMaxIOSize(3, 2, 2, 3)
+            .lang("Fluidized Bed Reactor")
+            .setMaxIOSize(3, 2, 2, 3).setEUIO(IO.IN)
             .prepareBuilder(recipeBuilder -> recipeBuilder.EUt(GTValues.VA[GTValues.MV]))
             .UI(builder -> builder
                     .setItemSlotsOverlay(IO.OUT, 0, 1, GTGuiTextures.DUST_OVERLAY))
             .setSound(GTSoundEntries.CHEMICAL)
-            .setEUIO(IO.IN)
+            .register();
+
+    public static final GTRecipeTypeEntry INDUCTION_FURNACE_RECIPES = InfinityRegistrate.recipeType("induction_furnace_recipes", MULTIBLOCK)
+            .lang("Induction Furnace Melting")
+            .setMaxIOSize(9, 3, 3, 3).setEUIO(IO.IN)
+            .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW)
+                    .addRecipeUIModifier(InfinityRecipeUIModifiers.TEMP_CRUCIBLE_INFO))
+            .setSound(GTSoundEntries.ARC)
             .register();
 
     public static final GTRecipeTypeEntry LIQUID_FUEL_RECIPES = InfinityRegistrate.recipeType("liquid_fuel", MULTIBLOCK)
-            .setData(ProviderType.LANG, (ctx, prov) -> prov.add("recipe_type." + MOD_ID + "." + ctx.getName(), "Liquid Hatch Fuels"))
+            .lang("Liquid Hatch Fuels")
             .setMaxIOSize(0, 0, 1, 0)
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_BOILER_FUEL_STEEL))
             .setSound(GTSoundEntries.FURNACE)
