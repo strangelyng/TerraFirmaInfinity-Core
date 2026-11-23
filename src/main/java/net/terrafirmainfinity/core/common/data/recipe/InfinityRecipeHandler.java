@@ -36,27 +36,6 @@ public class InfinityRecipeHandler {
                 .EUt(VA[ULV])
                 .save(provider);
 
-        GTRecipeTypes.ELECTROLYZER_RECIPES.recipeBuilder(InfinityCore.id("water_electrolysis"))
-                .notConsumable(rod, Nickel)
-                .notConsumable(rod, Iron)
-                .inputFluids(Water.getFluid(1000))
-                .outputFluids(Hydrogen.getFluid(2000))
-                .outputFluids(Oxygen.getFluid(1000))
-                .EUt(VA[LV])
-                .duration(1500)
-                .save(provider);
-
-//        ELECTROLYTIC_CELL_RECIPE.recipeBuilder(InfinityCore.id("water_electrolysis"))
-//                .notConsumable(rod, Nickel)
-//                .notConsumable(rod, Iron)
-//                .notConsumableFluid(SodiumHydroxide.getFluid(50))
-//                .inputFluids(Water.getFluid(1000))
-//                .outputFluids(Hydrogen.getFluid(2000))
-//                .outputFluids(Oxygen.getFluid(1000))
-//                .EUt(VA[LV])
-//                .duration(400)
-//                .save(provider);
-
         SPIRAL_SEPARATOR_RECIPES.recipeBuilder(InfinityCore.id("crushed_hematite_ore"))
                 .inputItems(crushed, Hematite)
                 .inputFluids(Water.getFluid(100))

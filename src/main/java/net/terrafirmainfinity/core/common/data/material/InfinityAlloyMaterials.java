@@ -39,7 +39,7 @@ public class InfinityAlloyMaterials {
                 .blast(b -> b.temp(3500, BlastProperty.GasTier.MID)
                         .blastStats(VA[EV], 1400)
                         .vacuumStats(VA[HV], 250))
-                .color(0x95a3c5).secondaryColor(0x363f56).iconSet(MaterialIconSet.SHINY)
+                .color(0x95a3c5).secondaryColor(0x363f56).iconSet(InfinityMaterialIconSet.LECHONK_SHINY)
                 .components(Tungsten, 4, Rhenium, 1)
                 .flags(GENERATE_PLATE));
     }
