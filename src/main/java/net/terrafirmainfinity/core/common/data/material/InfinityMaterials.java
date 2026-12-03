@@ -128,6 +128,7 @@ public class InfinityMaterials {
 
     public static void modifyMaterials() {
         /* Add Properties */
+        Germanium.setProperty(PropertyKey.INGOT, new IngotProperty());
         Hafnium.setProperty(PropertyKey.INGOT, new IngotProperty());
         Rhenium.setProperty(PropertyKey.INGOT, new IngotProperty());
         Zirconium.setProperty(PropertyKey.INGOT, new IngotProperty());
@@ -136,6 +137,7 @@ public class InfinityMaterials {
         Rhenium.setProperty(PropertyKey.BLAST, new BlastProperty(3460, BlastProperty.GasTier.MID, GTValues.VA[EV], 1600, GTValues.VA[HV], 300));
         Zirconium.setProperty(PropertyKey.BLAST, new BlastProperty(2125, BlastProperty.GasTier.MID, GTValues.VA[HV], 1300, GTValues.VA[MV], 200));
 
+        addFluidToExisting(FluidStorageKeys.LIQUID, Germanium);
         addFluidToExisting(FluidStorageKeys.LIQUID, Hafnium);
         addFluidToExisting(FluidStorageKeys.LIQUID, Rhenium);
         addFluidToExisting(FluidStorageKeys.LIQUID, Zirconium);
