@@ -34,7 +34,7 @@ public class InfinityToolTypes {
     public static final GTToolType MACE = GTToolType.builder("mace")
             .idFormat("%s_mace")
             .toolTag(GTToolType.ToolItemTagType.MATCH, Tags.Items.TOOLS_MACE)
-            .definition(b -> b.attacking().attackDamage(4.0f).attackSpeed(-3.4f).behaviors(MaceBehavior.INSTANCE))
+            .definition(b -> b.attacking().attackDamage(5.0f).attackSpeed(-3.4f).behaviors(MaceBehavior.INSTANCE))
             .toolClassNames("mace")
             .materialAmount(GTValues.M * 2)
             .build();
