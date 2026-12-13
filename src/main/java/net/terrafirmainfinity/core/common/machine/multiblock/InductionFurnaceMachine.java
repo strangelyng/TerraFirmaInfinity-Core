@@ -18,13 +18,15 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
+import com.gregtechceu.gtceu.common.block.CoilBlock;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
-import com.gregtechceu.gtceu.utils.GTUtil;
 import net.dries007.tfc.common.blocks.devices.CrucibleBlock;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Direction;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import net.terrafirmainfinity.core.api.InfinityAPI;
@@ -149,23 +151,46 @@ public class InductionFurnaceMachine extends WorkableElectricMultiblockMachine {
                 }
                 var drained = drainWater.isEmpty() ? maxDrain : maxDrain - drainWater.getFirst().amount();
                 // Warm water gen?
-                if (drained < maxDrain || getCurrentTemperature() > getOperatingTemperature() + 100) {
-                    GTUtil.doExplosion(getLevel(), getBlockPos(), 2.0F);
-                    var center = getBlockPos().below().relative(getFrontFacing().getOpposite());
+                if (drained < maxDrain && getCurrentTemperature() > 600) {
+                    damageCoils(3);
                     if (GTValues.RNG.nextInt(100) > 80) {
-                        GTUtil.doExplosion(getLevel(), center, 2.0F);
+                        damageCoils(2);
                     }
-                    for (Direction x : Direction.Plane.HORIZONTAL) {
-                        for (Direction y : Direction.Plane.HORIZONTAL) {
-                            if (GTValues.RNG.nextInt(100) > 80) {
-                                GTUtil.doExplosion(getLevel(), center.relative(x).relative(y), 2.0F);
-                            }
-                        }
-                    }
+                }
+                if (getCurrentTemperature() > getOperatingTemperature() + 100) {
+                    damageCrucible();
                 }
             }
         }
         updateHeatSubscription();
+    }
+
+    // TODO: FINISH THIS
+    protected void damageCoils(int timesToRun) {
+        for (int i = 0; i < timesToRun; i++) {
+            BlockPos cruciblePos = getBlockPos().relative(getFrontFacing().getOpposite(), 2).above();
+
+            int xOffset = GTValues.RNG.nextInt(-1, 2);
+            int yOffset = GTValues.RNG.nextInt(0, 2);
+            int zOffset = GTValues.RNG.nextInt(-1, 2);
+            Vec3i offset = new Vec3i(xOffset, yOffset, zOffset);
+
+            BlockPos targetPos = cruciblePos.offset(offset);
+
+            if (level.getBlockState(targetPos).getBlock() instanceof CoilBlock) {
+                level.setBlockAndUpdate(targetPos, Blocks.COBBLESTONE.defaultBlockState()); // Make this an actual damaged block
+                // Add sounds/effects
+            }
+        }
+    }
+
+    protected void damageCrucible() {
+        BlockPos cruciblePos = getBlockPos().relative(getFrontFacing().getOpposite(), 2).above();
+
+        if (level.getBlockState(cruciblePos).getBlock() instanceof CrucibleBlock) {
+            level.setBlockAndUpdate(cruciblePos, Blocks.COBBLESTONE.defaultBlockState()); // Make this an actual damaged block
+            // Add sounds/effects
+        }
     }
 
     protected int getCoolDownRate() {
