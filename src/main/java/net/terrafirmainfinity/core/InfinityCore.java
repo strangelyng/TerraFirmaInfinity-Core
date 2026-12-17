@@ -1,6 +1,7 @@
 package net.terrafirmainfinity.core;
 
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
+import com.gregtechceu.gtceu.api.events.ContentModificationEvent;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
@@ -131,11 +132,10 @@ public class InfinityCore {
         InfinityMaterials.modifyMaterials();
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void configureRecipeTypes(RegisterEvent event) {
-        if (event.getRegistryKey() == Registries.RECIPE_TYPE) {
-            InfinityRecipeTypes.configure();
-        }
+    @SubscribeEvent
+    public void modifyRecipeTypes(ContentModificationEvent.RecipeType event) {
+        InfinityCore.LOGGER.debug("InfinityCore.modifyRecipeTypes()");
+        InfinityCore.LOGGER.debug(event.getId().toString());
     }
 
     @SubscribeEvent
