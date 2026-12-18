@@ -4,7 +4,10 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "gtceu.GTMachineUtilsMixin",
+    "gtceu.GTRecipeCategoryMixin",
+    "gtceu.GTRecipeEMICategoryMixin",
     "gtceu.GTToolItemMixin",
+    "gtceu.GTToolTypeMixin",
     "gtceu.OreRecipeHandlerMixin",
     "gtceu.RecyclingRecipesMixin"
   ],
