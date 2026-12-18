@@ -1,5 +1,7 @@
 package net.terrafirmainfinity.core.common.machine.multiblock.multi;
 
+import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
+
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
@@ -17,12 +19,12 @@ import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
-import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
 
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
 public class MetallurgicalConverter {
+
     public static final MachineEntry<MultiblockMachineDefinition> METALLURGICAL_CONVERTER = InfinityRegistrate
             .multiblock("metallurgical_converter", WorkableElectricMultiblockMachine::new)
             .rotationState(RotationState.NON_Y_AXIS)
@@ -56,9 +58,10 @@ public class MetallurgicalConverter {
 
         double parallelDuration = Math.min(1.0, ((float) parallelAmount) * 0.75);
 
-        return ModifierFunction.builder().inputModifier(ContentModifier.multiplier(parallelAmount)).outputModifier(ContentModifier.multiplier(parallelAmount)).durationMultiplier(parallelDuration).parallels(parallelAmount).build();
+        return ModifierFunction.builder().inputModifier(ContentModifier.multiplier(parallelAmount))
+                .outputModifier(ContentModifier.multiplier(parallelAmount)).durationMultiplier(parallelDuration).parallels(parallelAmount)
+                .build();
     }
 
     public static void init() {}
-
 }

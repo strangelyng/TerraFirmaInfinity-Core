@@ -1,6 +1,8 @@
 package net.terrafirmainfinity.core.integration.emi;
 
 public class VolcanoFissureDictionary {
+
+    // spotless:off
     public static final OreVeinInfoRecipe[] RECIPES = {
             new OreVeinInfoRecipe("kimberlite_fissure", "minecraft:overworld",
                     0, 0.5, -144, -5, 0, 0, 8, false, true, false, 0,
@@ -34,4 +36,5 @@ public class VolcanoFissureDictionary {
                     null, null, null, null,
                     new String[] {"tfinfinity.ore_vein.volcano_fissures.emi.0", "tfinfinity.ore_vein.volcano_fissures.emi.1" })
     };
+    // spotless:on
 }

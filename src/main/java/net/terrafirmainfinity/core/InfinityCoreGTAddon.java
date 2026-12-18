@@ -1,13 +1,5 @@
 package net.terrafirmainfinity.core;
 
-import com.gregtechceu.gtceu.api.addon.GTAddon;
-import com.gregtechceu.gtceu.api.addon.IGTAddon;
-import com.gregtechceu.gtceu.api.data.chemical.material.Material;
-import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
-import com.gregtechceu.gtceu.api.registry.GTRegistries;
-import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
-import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.resources.ResourceLocation;
 import net.terrafirmainfinity.core.common.data.InfinityMaps;
 import net.terrafirmainfinity.core.common.data.recipe.InfinityRecipeHandler;
 import net.terrafirmainfinity.core.common.data.recipe.InfinityToolRecipeHandler;
@@ -15,14 +7,23 @@ import net.terrafirmainfinity.core.common.data.recipe.misc.InfinityEnergyTransfe
 import net.terrafirmainfinity.core.common.data.recipe.misc.InfinityFuelRecipes;
 import net.terrafirmainfinity.core.common.data.recipe.misc.InfinityMachineRecipes;
 
+import com.gregtechceu.gtceu.api.addon.GTAddon;
+import com.gregtechceu.gtceu.api.addon.IGTAddon;
+import com.gregtechceu.gtceu.api.data.chemical.material.Material;
+import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.resources.ResourceLocation;
+
 import java.util.function.Consumer;
 
 @GTAddon(InfinityCore.MOD_ID)
-public class InfinityCoreGTAddon implements IGTAddon
-{
+public class InfinityCoreGTAddon implements IGTAddon {
+
     @Override
-    public GTRegistrate getRegistrate()
-    {
+    public GTRegistrate getRegistrate() {
         return InfinityCore.InfinityRegistrate;
     }
 
@@ -46,7 +47,5 @@ public class InfinityCoreGTAddon implements IGTAddon
     }
 
     @Override
-    public void removeRecipes(Consumer<ResourceLocation> consumer) {
-
-    }
+    public void removeRecipes(Consumer<ResourceLocation> consumer) {}
 }

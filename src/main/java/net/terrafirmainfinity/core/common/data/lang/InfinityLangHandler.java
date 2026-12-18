@@ -1,21 +1,24 @@
 package net.terrafirmainfinity.core.common.data.lang;
 
-import com.gregtechceu.gtceu.data.lang.LangHandler;
-import com.gregtechceu.gtceu.data.lang.MachineLang;
-import com.tterrag.registrate.providers.RegistrateLangProvider;
 import net.terrafirmainfinity.core.integration.emi.HotSpringsDictionary;
 import net.terrafirmainfinity.core.integration.emi.OreVeinDictionary;
 import net.terrafirmainfinity.core.integration.emi.OreVeinInfoRecipe;
 import net.terrafirmainfinity.core.integration.emi.VolcanoFissureDictionary;
 import net.terrafirmainfinity.core.util.InfinityUtil;
 
+import com.gregtechceu.gtceu.data.lang.LangHandler;
+import com.gregtechceu.gtceu.data.lang.MachineLang;
+
+import com.tterrag.registrate.providers.RegistrateLangProvider;
+
 import java.util.Locale;
 
 public class InfinityLangHandler extends LangHandler {
+
     public static void init(RegistrateLangProvider provider) {
         // Materials
-//        replaceMaterialLang(provider, "dawnstone", "Aurichalcum");
-        provider.add(  "metaitem.tool.tooltip.electrode.efficiency", "Electrode Efficiency: §9%d%%");
+        // replaceMaterialLang(provider, "dawnstone", "Aurichalcum");
+        provider.add("metaitem.tool.tooltip.electrode.efficiency", "Electrode Efficiency: §9%d%%");
         provider.add("tfinfinity.machine.electrode_holder.tooltip.0", "Electrode Holder for Multiblocks");
         provider.add("tfinfinity.machine.electrode_holder.tooltip.1", "Do not touch while active");
         provider.add("tfinfinity.machine.fuel_hatch.tooltip", "Liquid Fuel Input for Multiblocks");
@@ -26,7 +29,8 @@ public class InfinityLangHandler extends LangHandler {
         provider.add("tfinfinity.machine.rotary_kiln.tooltip.1", "Consumes Solid or Liquid Fuels in a Fuel Bus or Hatch");
 
         provider.add("tfinfinity.machine.electric_rotary_kiln.tooltip.0", "Electrical Bulk Roaster");
-        provider.add("tfinfinity.machine.electric_rotary_kiln.tooltip.1", "§6Cupronickel §7coils are §f25%%§7 slower. Every coil after §bKanthal§7 increases speed by §f50%%§7.");
+        provider.add("tfinfinity.machine.electric_rotary_kiln.tooltip.1",
+                "§6Cupronickel §7coils are §f25%%§7 slower. Every coil after §bKanthal§7 increases speed by §f50%%§7.");
 
         provider.add("tfinfinity.multiblock.burn_time", "Burn Time Remaining: %d");
         provider.add("tfinfinity.multiblock.fuel_rate.hatch", "Consumes %dmb/%dt");

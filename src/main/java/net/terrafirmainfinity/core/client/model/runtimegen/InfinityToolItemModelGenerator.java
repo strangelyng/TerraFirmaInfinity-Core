@@ -1,17 +1,19 @@
 package net.terrafirmainfinity.core.client.model.runtimegen;
 
-import com.google.common.collect.HashBasedTable;
-import com.google.common.collect.Table;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet;
 import com.gregtechceu.gtceu.api.item.tool.GTToolType;
 import com.gregtechceu.gtceu.data.pack.GTDynamicResourcePack;
 import com.gregtechceu.gtceu.utils.GTUtil;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.models.model.DelegatedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+
+import com.google.common.collect.HashBasedTable;
+import com.google.common.collect.Table;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
@@ -46,7 +48,8 @@ public class InfinityToolItemModelGenerator {
         MODELS.add(new InfinityToolItemModelGenerator(item, toolType, iconSet));
     }
 
-    public static ResourceLocation getToolItemModelPath(@NotNull MaterialIconSet materialIconSet, GTToolType gtToolType, boolean doReadCache) {
+    public static ResourceLocation getToolItemModelPath(@NotNull MaterialIconSet materialIconSet, GTToolType gtToolType,
+                                                        boolean doReadCache) {
         if (doReadCache) {
             if (TOOL_ITEM_MODEL_CACHE.contains(gtToolType, materialIconSet)) {
                 return TOOL_ITEM_MODEL_CACHE.get(gtToolType, materialIconSet);
@@ -55,7 +58,7 @@ public class InfinityToolItemModelGenerator {
 
         MaterialIconSet toolIconSet = materialIconSet;
         if (!toolIconSet.isRootIconset && GTCEu.isClientSide() && Minecraft.getInstance() != null &&
-            Minecraft.getInstance().getResourceManager() != null) {
+                Minecraft.getInstance().getResourceManager() != null) {
             while (toolIconSet != null && !toolIconSet.isRootIconset) {
                 ResourceLocation location = toolIconSet.id
                         .withPath(String.format("models/item/tools/%s/%s.json", toolIconSet.getName(), gtToolType.name));

@@ -1,5 +1,9 @@
 package net.terrafirmainfinity.core.common.machine.multiblock.multi;
 
+import net.terrafirmainfinity.core.common.InfinityBlocks;
+import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
+import net.terrafirmainfinity.core.common.machine.part.InfinityPartAbility;
+
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
@@ -10,14 +14,12 @@ import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
-import net.terrafirmainfinity.core.common.InfinityBlocks;
-import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
-import net.terrafirmainfinity.core.common.machine.part.InfinityPartAbility;
 
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
 public class IndustrialArcFurnace {
+
     public static final MachineEntry<MultiblockMachineDefinition> INDUSTRIAL_ARC_FURNACE = InfinityRegistrate
             .multiblock("industrial_arc_furnace", ElectrodeMachine::new)
             .rotationState(RotationState.NON_Y_AXIS)
@@ -44,7 +46,6 @@ public class IndustrialArcFurnace {
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
                     GTCEu.id("block/machines/arc_furnace"))
             .register();
-
 
     public static void init() {}
 }

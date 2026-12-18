@@ -1,5 +1,8 @@
 package net.terrafirmainfinity.core.common.data.item;
 
+import net.terrafirmainfinity.core.common.data.item.tool.behavior.ChiselBehavior;
+import net.terrafirmainfinity.core.common.data.item.tool.behavior.MaceBehavior;
+
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.item.tool.GTToolType;
 import com.gregtechceu.gtceu.api.item.tool.ToolHelper;
@@ -7,13 +10,13 @@ import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 import com.gregtechceu.gtceu.common.data.item.GTItemAbilities;
 import com.gregtechceu.gtceu.common.item.tool.behavior.*;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
+
 import net.dries007.tfc.common.TFCTags;
+
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.Tags;
-import net.terrafirmainfinity.core.common.data.item.tool.behavior.ChiselBehavior;
-import net.terrafirmainfinity.core.common.data.item.tool.behavior.MaceBehavior;
 
 public class InfinityToolTypes {
 

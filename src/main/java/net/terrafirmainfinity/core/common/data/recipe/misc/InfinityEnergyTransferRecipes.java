@@ -1,5 +1,7 @@
 package net.terrafirmainfinity.core.common.data.recipe.misc;
 
+import net.terrafirmainfinity.core.common.InfinityItems;
+
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
@@ -9,16 +11,17 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import com.gregtechceu.gtceu.utils.ToolItemHelper;
-import com.tterrag.registrate.util.entry.ItemEntry;
-import it.unimi.dsi.fastutil.ints.Int2ReferenceArrayMap;
-import it.unimi.dsi.fastutil.ints.Int2ReferenceMap;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.terrafirmainfinity.core.common.InfinityItems;
+
+import com.tterrag.registrate.util.entry.ItemEntry;
+import it.unimi.dsi.fastutil.ints.Int2ReferenceArrayMap;
+import it.unimi.dsi.fastutil.ints.Int2ReferenceMap;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -30,6 +33,7 @@ import static com.gregtechceu.gtceu.data.recipe.generated.ToolRecipeHandler.powe
  * Adapted from CustomToolRecipes {@link com.gregtechceu.gtceu.data.recipe.misc.CustomToolRecipes}
  */
 public class InfinityEnergyTransferRecipes {
+
     private static final Int2ReferenceMap<ItemEntry<? extends Item>> motorItems = new Int2ReferenceArrayMap<>();
     private static final Int2ReferenceMap<Holder<Material>> baseMaterials = new Int2ReferenceArrayMap<>();
     private static final Int2ReferenceMap<List<ItemEntry<? extends Item>>> batteryItems = new Int2ReferenceArrayMap<>();

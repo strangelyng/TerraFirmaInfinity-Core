@@ -5,6 +5,7 @@ import com.gregtechceu.gtceu.api.data.chemical.material.properties.MaterialPrope
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 
 public class ElectrodeProperty implements IMaterialProperty {
+
     private int durability;
     private int efficiency;
 

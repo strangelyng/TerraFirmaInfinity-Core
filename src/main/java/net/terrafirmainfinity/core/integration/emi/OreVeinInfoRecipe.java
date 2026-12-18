@@ -1,14 +1,9 @@
 package net.terrafirmainfinity.core.integration.emi;
 
+import net.terrafirmainfinity.core.InfinityCore;
+
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
-import dev.emi.emi.api.recipe.EmiRecipe;
-import dev.emi.emi.api.recipe.EmiRecipeCategory;
-import dev.emi.emi.api.stack.EmiIngredient;
-import dev.emi.emi.api.stack.EmiStack;
-import dev.emi.emi.api.widget.SlotWidget;
-import dev.emi.emi.api.widget.TextWidget;
-import dev.emi.emi.api.widget.WidgetHolder;
-import dev.emi.emi.runtime.EmiDrawContext;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -21,7 +16,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.terrafirmainfinity.core.InfinityCore;
+
+import dev.emi.emi.api.recipe.EmiRecipe;
+import dev.emi.emi.api.recipe.EmiRecipeCategory;
+import dev.emi.emi.api.stack.EmiIngredient;
+import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.api.widget.SlotWidget;
+import dev.emi.emi.api.widget.TextWidget;
+import dev.emi.emi.api.widget.WidgetHolder;
+import dev.emi.emi.runtime.EmiDrawContext;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -29,15 +32,15 @@ import java.util.List;
 
 /**
  * Full credits for this recipe category go to the TerraFirmaGreg modpack, which is licensed under LGPL-3.0
- * Minor adjustments have been made for compatibility with 1.21.1 and changing the namespace, but it is otherwise identical to their original work
+ * Minor adjustments have been made for compatibility with 1.21.1 and changing the namespace, but it is otherwise identical to their
+ * original work
  */
 
 public class OreVeinInfoRecipe implements EmiRecipe {
-    public record WeightedBlock(String ore, int weightPercent) {
-    }
 
-    public record WeightedItem(Item ore, int weightPercent) {
-    }
+    public record WeightedBlock(String ore, int weightPercent) {}
+
+    public record WeightedItem(Item ore, int weightPercent) {}
 
     private final String ID;
     @Nullable
@@ -65,7 +68,8 @@ public class OreVeinInfoRecipe implements EmiRecipe {
     public OreVeinInfoRecipe(String ID, String dimension, int rarity, double density, int minY, int maxY, int size,
                              int height, int radius, boolean nearLava, boolean project, boolean projectOffset, int indicatorDepth,
                              String[] types, WeightedBlock[] blocks, @Nullable String biomeTag, @Nullable String[] biomeList,
-                             @Nullable Integer minRainfall, @Nullable Integer maxRainfall, @Nullable Integer minTemperature, @Nullable Integer maxTemperature,
+                             @Nullable Integer minRainfall, @Nullable Integer maxRainfall, @Nullable Integer minTemperature,
+                             @Nullable Integer maxTemperature,
                              @Nullable String[] emiInfo) {
         this.ID = ID;
         this.dimension = ResourceLocation.parse(dimension);
@@ -98,17 +102,26 @@ public class OreVeinInfoRecipe implements EmiRecipe {
             for (var ore : ores) {
                 List<Item> validRawOres = new ArrayList<>();
 
-                var normalTag = itemRegistry.getOrCreateTag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "raw_materials/" + ore.ore))).stream();
+                var normalTag = itemRegistry
+                        .getOrCreateTag(
+                                TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "raw_materials/" + ore.ore)))
+                        .stream();
                 normalTag.forEach(v -> {
-                    if (!itemRegistry.getOrCreateTag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "hidden_from_recipe_viewers"))).contains(v))
+                    if (!itemRegistry.getOrCreateTag(
+                            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "hidden_from_recipe_viewers")))
+                            .contains(v))
                         validRawOres.add(v.value());
                 });
 
                 // No raw materials? Try again with gems, to handle coals
                 if (validRawOres.isEmpty()) {
-                    normalTag = itemRegistry.getOrCreateTag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "gems/" + ore.ore))).stream();
+                    normalTag = itemRegistry
+                            .getOrCreateTag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "gems/" + ore.ore)))
+                            .stream();
                     normalTag.forEach(v -> {
-                        if (!itemRegistry.getOrCreateTag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "hidden_from_recipe_viewers"))).contains(v))
+                        if (!itemRegistry.getOrCreateTag(
+                                TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "hidden_from_recipe_viewers")))
+                                .contains(v))
                             validRawOres.add(v.value());
                     });
                 }
@@ -149,7 +162,6 @@ public class OreVeinInfoRecipe implements EmiRecipe {
 
     @Override
     public void addWidgets(WidgetHolder widgets) {
-
         int offsetY = 0;
         offsetY = createLabelWidget(widgets, offsetY);
         offsetY = createOreItemWidgets(widgets, offsetY);
@@ -273,7 +285,9 @@ public class OreVeinInfoRecipe implements EmiRecipe {
                 tooltip.append(Component.translatable("biome." + biome.replace(":", "."))).append(++i == biomeList.length ? "" : ", ");
             }
 
-            var overflowText = new TextWidget(Component.translatable("tfinfinity.ore_vein_tag." + biomeTag).getVisualOrderText(), 8, offsetY, 0x00AA00, false) {
+            var overflowText = new TextWidget(Component.translatable("tfinfinity.ore_vein_tag." + biomeTag).getVisualOrderText(), 8,
+                    offsetY, 0x00AA00, false) {
+
                 @Override
                 public List<ClientTooltipComponent> getTooltip(int mouseX, int mouseY) {
                     return List.of(ClientTooltipComponent.create(tooltip.getVisualOrderText()));
@@ -290,34 +304,45 @@ public class OreVeinInfoRecipe implements EmiRecipe {
 
         if (minRainfall == null && maxRainfall != null) {
             holder.addText(
-                    Component.translatable("tfinfinity.emi.ore_veins.rainfall").append(Component.translatable("tfinfinity.emi.ore_veins.rainfall_and_below", maxRainfall).withStyle(ChatFormatting.BLUE)),
+                    Component.translatable("tfinfinity.emi.ore_veins.rainfall")
+                            .append(Component.translatable("tfinfinity.emi.ore_veins.rainfall_and_below", maxRainfall)
+                                    .withStyle(ChatFormatting.BLUE)),
                     2, offsetY, 0, false);
             offsetY += lineH;
         } else if (minRainfall != null && maxRainfall == null) {
             holder.addText(
-                    Component.translatable("tfinfinity.emi.ore_veins.rainfall").append(Component.translatable("tfinfinity.emi.ore_veins.rainfall_and_above", minRainfall).withStyle(ChatFormatting.BLUE)),
+                    Component.translatable("tfinfinity.emi.ore_veins.rainfall")
+                            .append(Component.translatable("tfinfinity.emi.ore_veins.rainfall_and_above", minRainfall)
+                                    .withStyle(ChatFormatting.BLUE)),
                     2, offsetY, 0, false);
             offsetY += lineH;
         } else if (minRainfall != null && maxRainfall != null) {
             holder.addText(
-                    Component.translatable("tfinfinity.emi.ore_veins.rainfall").append(Component.translatable("tfinfinity.emi.ore_veins.rainfall_range", minRainfall, maxRainfall).withStyle(ChatFormatting.BLUE)),
+                    Component.translatable("tfinfinity.emi.ore_veins.rainfall")
+                            .append(Component.translatable("tfinfinity.emi.ore_veins.rainfall_range", minRainfall, maxRainfall)
+                                    .withStyle(ChatFormatting.BLUE)),
                     2, offsetY, 0, false);
             offsetY += lineH;
         }
 
         if (minTemperature == null && maxTemperature != null) {
             holder.addText(
-                    Component.translatable("tfinfinity.emi.ore_veins.temperature").append(Component.translatable("tfinfinity.emi.ore_veins.temperature_and_below", maxTemperature).withStyle(ChatFormatting.AQUA)),
+                    Component.translatable("tfinfinity.emi.ore_veins.temperature")
+                            .append(Component.translatable("tfinfinity.emi.ore_veins.temperature_and_below", maxTemperature)
+                                    .withStyle(ChatFormatting.AQUA)),
                     2, offsetY, 0, false);
             offsetY += lineH;
         } else if (minTemperature != null && maxTemperature == null) {
             holder.addText(
-                    Component.translatable("tfinfinity.emi.ore_veins.temperature").append(Component.translatable("tfinfinity.emi.ore_veins.temperature_and_above", minTemperature).withStyle(ChatFormatting.RED)),
+                    Component.translatable("tfinfinity.emi.ore_veins.temperature")
+                            .append(Component.translatable("tfinfinity.emi.ore_veins.temperature_and_above", minTemperature)
+                                    .withStyle(ChatFormatting.RED)),
                     2, offsetY, 0, false);
             offsetY += lineH;
         } else if (minTemperature != null && maxTemperature != null) {
             holder.addText(Component.translatable("tfinfinity.emi.ore_veins.temperature")
-                    .append(Component.translatable("tfinfinity.emi.ore_veins.temperature_range", minTemperature, maxTemperature).withStyle(ChatFormatting.DARK_GREEN)),
+                    .append(Component.translatable("tfinfinity.emi.ore_veins.temperature_range", minTemperature, maxTemperature)
+                            .withStyle(ChatFormatting.DARK_GREEN)),
                     2, offsetY, 0, false);
             offsetY += lineH;
         }
@@ -354,7 +379,6 @@ public class OreVeinInfoRecipe implements EmiRecipe {
     }
 
     private int createRockTypesWidget(WidgetHolder holder, int offsetY) {
-
         holder.addText(Component.translatable("tfinfinity.emi.ore_veins.rock_types"), 2, offsetY, 0, false);
         offsetY += Minecraft.getInstance().font.lineHeight;
 
@@ -423,7 +447,8 @@ public class OreVeinInfoRecipe implements EmiRecipe {
 
     private void createVeinInfoTooltip(WidgetHolder holder, int offsetY) {
         holder.addTooltip(List.of(
-                        ClientTooltipComponent.create(Component.translatable("tfinfinity.emi.ore_veins.rarity.tooltip", rarity).getVisualOrderText())),
+                ClientTooltipComponent
+                        .create(Component.translatable("tfinfinity.emi.ore_veins.rarity.tooltip", rarity).getVisualOrderText())),
                 0, offsetY, 120, 10);
     }
 
@@ -453,10 +478,14 @@ public class OreVeinInfoRecipe implements EmiRecipe {
         if (itemRegistry == null)
             return oreList;
         for (var ore : ores) {
-            var poorTag = itemRegistry.getOrCreateTag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "poor_raw_materials/" + ore.ore)));
-            var normalTag = itemRegistry.getOrCreateTag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "raw_materials/" + ore.ore)));
-            var richTag = itemRegistry.getOrCreateTag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "rich_raw_materials/" + ore.ore)));
-            var gemTag = itemRegistry.getOrCreateTag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "gems/" + ore.ore)));
+            var poorTag = itemRegistry.getOrCreateTag(
+                    TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "poor_raw_materials/" + ore.ore)));
+            var normalTag = itemRegistry
+                    .getOrCreateTag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "raw_materials/" + ore.ore)));
+            var richTag = itemRegistry.getOrCreateTag(
+                    TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "rich_raw_materials/" + ore.ore)));
+            var gemTag = itemRegistry
+                    .getOrCreateTag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "gems/" + ore.ore)));
 
             poorTag.forEach(v -> oreList.add(EmiStack.of(v.value())));
             normalTag.forEach(v -> oreList.add(EmiStack.of(v.value())));

@@ -1,11 +1,9 @@
 package net.terrafirmainfinity.core.common.machine.multiblock;
 
-import brachy.modularui.api.drawable.Text;
-import brachy.modularui.api.widget.IWidget;
-import brachy.modularui.value.sync.BooleanSyncValue;
-import brachy.modularui.value.sync.IntSyncValue;
-import brachy.modularui.value.sync.PanelSyncManager;
-import brachy.modularui.value.sync.StringSyncValue;
+import net.terrafirmainfinity.core.api.InfinityAPI;
+import net.terrafirmainfinity.core.common.data.InfinityCrucibleBlock;
+import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
+
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
@@ -20,7 +18,9 @@ import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.common.block.CoilBlock;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
+
 import net.dries007.tfc.common.blocks.devices.CrucibleBlock;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
@@ -29,9 +29,13 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
-import net.terrafirmainfinity.core.api.InfinityAPI;
-import net.terrafirmainfinity.core.common.data.InfinityCrucibleBlock;
-import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
+
+import brachy.modularui.api.drawable.Text;
+import brachy.modularui.api.widget.IWidget;
+import brachy.modularui.value.sync.BooleanSyncValue;
+import brachy.modularui.value.sync.IntSyncValue;
+import brachy.modularui.value.sync.PanelSyncManager;
+import brachy.modularui.value.sync.StringSyncValue;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -39,6 +43,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InductionFurnaceMachine extends WorkableElectricMultiblockMachine {
+
     public static final int COOLANT_CONSUMPTION_RATE = 5;
     public static final int HEAT_TIMER = 10;
 
@@ -64,7 +69,6 @@ public class InductionFurnaceMachine extends WorkableElectricMultiblockMachine {
     @Nullable
     protected TickableSubscription temperatureSubs;
 
-
     public InductionFurnaceMachine(BlockEntityCreationInfo info) {
         super(info, new InductionFurnaceRecipeLogic());
         this.targetTemperature = 1400;
@@ -85,7 +89,8 @@ public class InductionFurnaceMachine extends WorkableElectricMultiblockMachine {
         for (var entry : cache.long2ObjectEntrySet()) {
             var state = entry.getValue().getBlockState();
             if (state.getBlock() instanceof CrucibleBlock crucible) {
-                if (crucible instanceof InfinityCrucibleBlock infinityCrucible && InfinityAPI.CRUCIBLES.containsKey(infinityCrucible.crucibleType)) {
+                if (crucible instanceof InfinityCrucibleBlock infinityCrucible &&
+                        InfinityAPI.CRUCIBLES.containsKey(infinityCrucible.crucibleType)) {
                     crucibleType = infinityCrucible.crucibleType;
                 } else {
                     crucibleType = InfinityCrucibleBlock.CrucibleType.FIRECLAY;
@@ -137,7 +142,8 @@ public class InductionFurnaceMachine extends WorkableElectricMultiblockMachine {
             currentTemperature -= getCoolDownRate();
         }
         if (isFormed() && getOffsetTimer() % COOLANT_CONSUMPTION_RATE == 0) {
-            var maxDrain = currentTemperature * heatMultiplier * COOLANT_CONSUMPTION_RATE / 160; // 160 is magic number from {LargeBoilerMachine}
+            var maxDrain = currentTemperature * heatMultiplier * COOLANT_CONSUMPTION_RATE / 160;
+            // 160 is magic number from {LargeBoilerMachine}
             if (maxDrain > 0) {
                 var drainWater = List.of(SizedFluidIngredient.of(Fluids.WATER, maxDrain));
                 List<IRecipeHandler<?>> inputTanks = new ArrayList<>();
@@ -239,28 +245,28 @@ public class InductionFurnaceMachine extends WorkableElectricMultiblockMachine {
 
         widgets.addAll(super.getWidgetsForDisplay(syncManager));
 
-        widgets.add(Text.dynamic(() ->
-                Component.translatable("gtceu.multiblock.large_boiler.temperature",
-                        currentTemperature.getIntValue(), targetTemperature.getIntValue()).withStyle(ChatFormatting.WHITE)
-        ).asWidget().setEnabledIf(w -> isFormed.getBoolValue()));
+        widgets.add(Text.dynamic(() -> Component.translatable("gtceu.multiblock.large_boiler.temperature",
+                currentTemperature.getIntValue(), targetTemperature.getIntValue()).withStyle(ChatFormatting.WHITE)).asWidget()
+                .setEnabledIf(w -> isFormed.getBoolValue()));
 
         widgets.add(Text.dynamic(() -> {
-                Component material = Component.translatable(crucibleMaterial.getStringValue()).withStyle(ChatFormatting.GRAY);
-                return Component.translatable("tfinfinity.multiblock.crucible.material", material)
-                        .withStyle(ChatFormatting.GRAY);
+            Component material = Component.translatable(crucibleMaterial.getStringValue()).withStyle(ChatFormatting.GRAY);
+            return Component.translatable("tfinfinity.multiblock.crucible.material", material)
+                    .withStyle(ChatFormatting.GRAY);
         }).asWidget().setEnabledIf(w -> isFormed.getBoolValue()));
 
         widgets.add(Text.dynamic(() -> {
             Component temp = Component.literal(FormattingUtil.formatNumbers(operatingTemperature.getIntValue()) + "K")
                     .withStyle(ChatFormatting.RED);
             return Component.translatable("tfinfinity.multiblock.crucible.operating_temperature", temp)
-                            .withStyle(ChatFormatting.GRAY);
+                    .withStyle(ChatFormatting.GRAY);
         }).asWidget().setEnabledIf(w -> isFormed.getBoolValue()));
 
         return widgets;
     }
 
     public static class InductionFurnaceRecipeLogic extends RecipeLogic {
+
         @SaveField
         @SyncToClient
         int currentHeatMultiplier;

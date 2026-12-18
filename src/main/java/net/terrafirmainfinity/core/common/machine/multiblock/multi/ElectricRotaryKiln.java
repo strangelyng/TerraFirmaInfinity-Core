@@ -1,8 +1,9 @@
 package net.terrafirmainfinity.core.common.machine.multiblock.multi;
 
-import brachy.modularui.api.drawable.Text;
-import brachy.modularui.value.sync.BooleanSyncValue;
-import brachy.modularui.value.sync.IntSyncValue;
+import net.terrafirmainfinity.core.InfinityCore;
+import net.terrafirmainfinity.core.common.InfinityBlocks;
+import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
+
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
@@ -19,10 +20,12 @@ import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+
 import net.minecraft.network.chat.Component;
-import net.terrafirmainfinity.core.InfinityCore;
-import net.terrafirmainfinity.core.common.InfinityBlocks;
-import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
+
+import brachy.modularui.api.drawable.Text;
+import brachy.modularui.value.sync.BooleanSyncValue;
+import brachy.modularui.value.sync.IntSyncValue;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
@@ -32,6 +35,7 @@ import static com.gregtechceu.gtceu.api.recipe.OverclockingLogic.NON_PERFECT_OVE
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
 public class ElectricRotaryKiln {
+
     public static final MachineEntry<MultiblockMachineDefinition> ELECTRIC_ROTARY_KILN = InfinityRegistrate
             .multiblock("electric_rotary_kiln", CoilWorkableElectricMultiblockMachine::new)
             .rotationState(RotationState.NON_Y_AXIS)
@@ -94,7 +98,7 @@ public class ElectricRotaryKiln {
             .register();
 
     public static @NotNull ModifierFunction electricRotaryKilnOC(@NotNull MetaMachine machine,
-                                                                  @NotNull GTRecipe recipe) {
+                                                                 @NotNull GTRecipe recipe) {
         if (!(machine instanceof CoilWorkableElectricMultiblockMachine coilMachine)) {
             return RecipeModifier.nullWrongType(CoilWorkableElectricMultiblockMachine.class, machine);
         }

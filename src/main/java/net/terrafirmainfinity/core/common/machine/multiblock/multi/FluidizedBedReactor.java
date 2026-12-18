@@ -1,5 +1,8 @@
 package net.terrafirmainfinity.core.common.machine.multiblock.multi;
 
+import net.terrafirmainfinity.core.common.InfinityBlocks;
+import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
+
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
@@ -10,13 +13,12 @@ import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
-import net.terrafirmainfinity.core.common.InfinityBlocks;
-import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
 
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
 public class FluidizedBedReactor {
+
     public static final MachineEntry<MultiblockMachineDefinition> FLUIDIZED_BED_REACTOR = InfinityRegistrate
             .multiblock("fluidized_bed_reactor", WorkableElectricMultiblockMachine::new)
             .rotationState(RotationState.NON_Y_AXIS)

@@ -1,11 +1,13 @@
 package net.terrafirmainfinity.core.common.ui;
 
+import net.terrafirmainfinity.core.InfinityCore;
+
 import brachy.modularui.drawable.ColorType;
 import brachy.modularui.drawable.UITexture;
-import net.terrafirmainfinity.core.InfinityCore;
 import org.jetbrains.annotations.Nullable;
 
 public interface InfinityGuiTextures {
+
     UITexture ELECTRODE_OVERLAY_1 = fullImage("textures/gui/overlay/electrode_overlay_1.png",
             ColorType.DEFAULT);
     UITexture ELECTRODE_OVERLAY_2 = fullImage("textures/gui/overlay/electrode_overlay_2.png",

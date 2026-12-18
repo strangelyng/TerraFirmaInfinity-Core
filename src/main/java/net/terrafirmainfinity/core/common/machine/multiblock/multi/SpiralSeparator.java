@@ -1,5 +1,8 @@
 package net.terrafirmainfinity.core.common.machine.multiblock.multi;
 
+import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
+import net.terrafirmainfinity.core.common.machine.multiblock.BasicWorkableMachine;
+
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
@@ -17,14 +20,14 @@ import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
-import com.simibubi.create.AllBlocks;
-import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
-import net.terrafirmainfinity.core.common.machine.multiblock.BasicWorkableMachine;
 
-import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
+import com.simibubi.create.AllBlocks;
+
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
+import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
 public class SpiralSeparator {
+
     public static final MachineEntry<MultiblockMachineDefinition> SPIRAL_SEPARATOR = InfinityRegistrate
             .multiblock("spiral_separator", BasicWorkableMachine::new)
             .rotationState(RotationState.NON_Y_AXIS)
@@ -56,7 +59,9 @@ public class SpiralSeparator {
 
         double parallelDuration = Math.max(1.0, ((float) parallelAmount) * 0.5);
 
-        return ModifierFunction.builder().inputModifier(ContentModifier.multiplier(parallelAmount)).outputModifier(ContentModifier.multiplier(parallelAmount)).durationMultiplier(parallelDuration).parallels(parallelAmount).build();
+        return ModifierFunction.builder().inputModifier(ContentModifier.multiplier(parallelAmount))
+                .outputModifier(ContentModifier.multiplier(parallelAmount)).durationMultiplier(parallelDuration).parallels(parallelAmount)
+                .build();
     }
 
     public static void init() {}

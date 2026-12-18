@@ -1,14 +1,17 @@
 package net.terrafirmainfinity.core.common.data.block;
 
+import net.terrafirmainfinity.core.api.InfinityAPI;
+
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
-import com.mojang.serialization.Codec;
-import io.netty.buffer.ByteBuf;
+
 import net.minecraft.core.Holder;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.util.Lazy;
-import net.terrafirmainfinity.core.api.InfinityAPI;
+
+import com.mojang.serialization.Codec;
+import io.netty.buffer.ByteBuf;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;

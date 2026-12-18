@@ -1,12 +1,8 @@
 package net.terrafirmainfinity.core.common.data.material;
 
-import alexthw.eidolon_repraised.registries.Registry;
-import appeng.core.definitions.AEBlocks;
-import appeng.core.definitions.AEItems;
-import com.eerussianguy.beneath.common.items.BeneathItems;
-import com.eerussianguy.firmalife.common.blocks.FLBlocks;
-import com.eerussianguy.firmalife.common.items.FLItems;
-import com.eerussianguy.firmalife.common.util.FLMetal;
+import net.terrafirmainfinity.core.common.data.InfinityPropertyKeys;
+import net.terrafirmainfinity.core.common.data.material.property.ElectrodeProperty;
+
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.*;
@@ -16,23 +12,31 @@ import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKey;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
 import com.gregtechceu.gtceu.common.data.GTFluids;
-import com.rekindled.embers.RegistryManager;
-import com.sammy.malum.registry.common.block.MalumBlocks;
-import com.sammy.malum.registry.common.item.MalumItems;
-import com.simibubi.create.AllBlocks;
-import com.simibubi.create.AllItems;
+
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.rock.Ore;
 import net.dries007.tfc.common.fluids.TFCFluids;
 import net.dries007.tfc.common.items.Powder;
 import net.dries007.tfc.common.items.TFCItems;
 import net.dries007.tfc.util.Metal;
+
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
-import net.terrafirmainfinity.core.common.data.InfinityPropertyKeys;
-import net.terrafirmainfinity.core.common.data.material.property.ElectrodeProperty;
+
+import alexthw.eidolon_repraised.registries.Registry;
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
+import com.eerussianguy.beneath.common.items.BeneathItems;
+import com.eerussianguy.firmalife.common.blocks.FLBlocks;
+import com.eerussianguy.firmalife.common.items.FLItems;
+import com.eerussianguy.firmalife.common.util.FLMetal;
+import com.rekindled.embers.RegistryManager;
+import com.sammy.malum.registry.common.block.MalumBlocks;
+import com.sammy.malum.registry.common.item.MalumItems;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -45,6 +49,7 @@ import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
 import static net.terrafirmainfinity.core.common.data.InfinityTagPrefix.*;
 
 public class InfinityMaterials {
+
     // Integration Materials
     public static MaterialRegistryEntry Dawnstone; // Embers
     public static MaterialRegistryEntry Ember; // Embers
@@ -133,9 +138,12 @@ public class InfinityMaterials {
         Rhenium.setProperty(PropertyKey.INGOT, new IngotProperty());
         Zirconium.setProperty(PropertyKey.INGOT, new IngotProperty());
 
-        Hafnium.setProperty(PropertyKey.BLAST, new BlastProperty(2506, BlastProperty.GasTier.MID, GTValues.VA[HV], 1500, GTValues.VA[MV], 200));
-        Rhenium.setProperty(PropertyKey.BLAST, new BlastProperty(3460, BlastProperty.GasTier.MID, GTValues.VA[EV], 1600, GTValues.VA[HV], 300));
-        Zirconium.setProperty(PropertyKey.BLAST, new BlastProperty(2125, BlastProperty.GasTier.MID, GTValues.VA[HV], 1300, GTValues.VA[MV], 200));
+        Hafnium.setProperty(PropertyKey.BLAST,
+                new BlastProperty(2506, BlastProperty.GasTier.MID, GTValues.VA[HV], 1500, GTValues.VA[MV], 200));
+        Rhenium.setProperty(PropertyKey.BLAST,
+                new BlastProperty(3460, BlastProperty.GasTier.MID, GTValues.VA[EV], 1600, GTValues.VA[HV], 300));
+        Zirconium.setProperty(PropertyKey.BLAST,
+                new BlastProperty(2125, BlastProperty.GasTier.MID, GTValues.VA[HV], 1300, GTValues.VA[MV], 200));
 
         addFluidToExisting(FluidStorageKeys.LIQUID, Germanium);
         addFluidToExisting(FluidStorageKeys.LIQUID, Hafnium);
@@ -184,8 +192,7 @@ public class InfinityMaterials {
                 new DeferredMaterialStack(Aluminium, 3),
                 new DeferredMaterialStack(Sulfur, 2),
                 new DeferredMaterialStack(Hydrogen, 6),
-                new DeferredMaterialStack(Oxygen, 14))
-        );
+                new DeferredMaterialStack(Oxygen, 14)));
         Alunite.get().setFormula("KAl3S2H6O14", true);
 
         // Hydroxyapatite / Calcium Phosphate
@@ -193,8 +200,7 @@ public class InfinityMaterials {
                 new DeferredMaterialStack(Calcium, 5),
                 new DeferredMaterialStack(Phosphorus, 3),
                 new DeferredMaterialStack(Oxygen, 13),
-                new DeferredMaterialStack(Hydrogen, 1))
-        );
+                new DeferredMaterialStack(Hydrogen, 1)));
         Bone.get().setFormula("Ca5(PO4)3(OH)", true);
 
         Sodalite.getMaterialInfo().setComponents(List.of(
@@ -202,8 +208,7 @@ public class InfinityMaterials {
                 new DeferredMaterialStack(Aluminium, 3),
                 new DeferredMaterialStack(Silicon, 3),
                 new DeferredMaterialStack(Oxygen, 12),
-                new DeferredMaterialStack(Chlorine, 1))
-        );
+                new DeferredMaterialStack(Chlorine, 1)));
         Sodalite.get().setFormula("Na4(Al3Si3O12)Cl", true);
 
         Lazurite.getMaterialInfo().setComponents(List.of(
@@ -212,8 +217,7 @@ public class InfinityMaterials {
                 new DeferredMaterialStack(Aluminium, 3),
                 new DeferredMaterialStack(Silicon, 3),
                 new DeferredMaterialStack(Oxygen, 12),
-                new DeferredMaterialStack(Sulfur, 1))
-        );
+                new DeferredMaterialStack(Sulfur, 1)));
         Lazurite.get().setFormula("(Na3Ca)Al3Si3O12S", true);
 
         Lepidolite.getMaterialInfo().setComponents(List.of(
@@ -222,54 +226,47 @@ public class InfinityMaterials {
                 new DeferredMaterialStack(Aluminium, 1),
                 new DeferredMaterialStack(Silicon, 4),
                 new DeferredMaterialStack(Oxygen, 10),
-                new DeferredMaterialStack(Fluorine, 2))
-        );
+                new DeferredMaterialStack(Fluorine, 2)));
         Lepidolite.get().setFormula("KLi2Al(Si4O10)F2", true);
 
         Potash.getMaterialInfo().setComponents(List.of(
                 new DeferredMaterialStack(Potassium, 2),
                 new DeferredMaterialStack(Carbon, 1),
-                new DeferredMaterialStack(Oxygen, 3))
-        );
+                new DeferredMaterialStack(Oxygen, 3)));
         Potash.get().setFormula("K2CO3", true);
 
         Ruby.getMaterialInfo().setComponents(List.of(
                 new DeferredMaterialStack(Alumina, 1),
-                new DeferredMaterialStack(ChromiumOxide, 1))
-        );
+                new DeferredMaterialStack(ChromiumOxide, 1)));
         Ruby.get().setFormula("(Al2O3)(Cr2O3)", true);
 
         Sapphire.getMaterialInfo().setComponents(List.of(
-                new DeferredMaterialStack(Alumina, 1))
-        );
+                new DeferredMaterialStack(Alumina, 1)));
         Sapphire.get().setFormula("(Al2O3)", true);
 
         GreenSapphire.getMaterialInfo().setComponents(List.of(
-                new DeferredMaterialStack(Alumina, 1))
-        );
+                new DeferredMaterialStack(Alumina, 1)));
         GreenSapphire.get().setFormula("(Al2O3)", true);
 
         AllylChloride.getMaterialInfo().setComponents(List.of(
                 new DeferredMaterialStack(Carbon, 2),
                 new DeferredMaterialStack(Methane, 1),
-                new DeferredMaterialStack(HydrogenChloride, 1))
-        );
+                new DeferredMaterialStack(HydrogenChloride, 1)));
         AllylChloride.get().setFormula("C3H5Cl", true);
 
         AmmoniumChloride.getMaterialInfo().setComponents(List.of(
                 new DeferredMaterialStack(Ammonia, 1),
-                new DeferredMaterialStack(HydrogenChloride, 1))
-        );
+                new DeferredMaterialStack(HydrogenChloride, 1)));
         AmmoniumChloride.get().setFormula("NH4Cl", true);
 
         /* Modify Properties */
         IngotProperty ingotProp = WroughtIron.getProperty(PropertyKey.INGOT);
         ingotProp.setMacerateInto(Iron);
-//        WroughtIron.removeProperty(PropertyKey.FLUID); // TODO: Handle on KJS side
+        // WroughtIron.removeProperty(PropertyKey.FLUID); // TODO: Handle on KJS side
 
         ingotProp = AnnealedCopper.getProperty(PropertyKey.INGOT);
         ingotProp.setMacerateInto(Copper);
-//        AnnealedCopper.removeProperty(PropertyKey.FLUID); // TODO: Handle on KJS side
+        // AnnealedCopper.removeProperty(PropertyKey.FLUID); // TODO: Handle on KJS side
 
         // Remove Blast Properties
         BismuthBronze.removeProperty(PropertyKey.BLAST);
@@ -346,7 +343,6 @@ public class InfinityMaterials {
 
         oreProp = Uvarovite.getProperty(PropertyKey.ORE);
         oreProp.setOreByProducts(GarnetYellow, Calcium);
-
 
         // Adjust Fluid Temperature of Steels
         Steel.removeProperty(PropertyKey.FLUID);
@@ -427,7 +423,7 @@ public class InfinityMaterials {
         nugget.setIgnored(Brass, () -> AllItems.BRASS_NUGGET);
         block.setIgnored(Brass, () -> AllBlocks.BRASS_BLOCK);
 
-//        plate.setIgnored(Copper, () -> AllItems.COPPER_SHEET);
+        // plate.setIgnored(Copper, () -> AllItems.COPPER_SHEET);
         nugget.setIgnored(Copper, () -> AllItems.COPPER_NUGGET);
 
         ingot.setIgnored(Zinc, () -> AllItems.ZINC_INGOT);

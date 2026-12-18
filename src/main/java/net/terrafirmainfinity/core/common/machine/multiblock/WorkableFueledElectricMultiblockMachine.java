@@ -1,22 +1,25 @@
 package net.terrafirmainfinity.core.common.machine.multiblock;
 
-import brachy.modularui.api.widget.IWidget;
-import brachy.modularui.value.sync.BooleanSyncValue;
-import brachy.modularui.value.sync.IntSyncValue;
-import brachy.modularui.value.sync.PanelSyncManager;
+import net.terrafirmainfinity.core.common.machine.multiblock.multi.IFueledMultiblock;
+import net.terrafirmainfinity.core.common.machine.part.FuelPartMachine;
+import net.terrafirmainfinity.core.common.machine.trait.FuelTrait;
+
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
-import net.terrafirmainfinity.core.common.machine.multiblock.multi.IFueledMultiblock;
-import net.terrafirmainfinity.core.common.machine.part.FuelPartMachine;
-import net.terrafirmainfinity.core.common.machine.trait.FuelTrait;
+
+import brachy.modularui.api.widget.IWidget;
+import brachy.modularui.value.sync.BooleanSyncValue;
+import brachy.modularui.value.sync.IntSyncValue;
+import brachy.modularui.value.sync.PanelSyncManager;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class WorkableFueledElectricMultiblockMachine extends WorkableElectricMultiblockMachine implements IFueledMultiblock {
+
     @SaveField
     protected FuelTrait fuelTrait;
 

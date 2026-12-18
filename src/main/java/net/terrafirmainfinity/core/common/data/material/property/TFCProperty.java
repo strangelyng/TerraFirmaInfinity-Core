@@ -5,10 +5,13 @@ import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.IMaterialProperty;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.MaterialProperties;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+
 import net.minecraft.world.level.material.Fluid;
+
 import org.jetbrains.annotations.Nullable;
 
 public class TFCProperty implements IMaterialProperty {
+
     /**
      * Value from net.dries007.tfc.data.providers.BuiltInFluidHeat
      * Used for heat capacity calculations
@@ -77,7 +80,8 @@ public class TFCProperty implements IMaterialProperty {
         this((int) (meltTemp * 0.6), (int) (meltTemp * 0.8), meltTemp, baseHeatCapacity, outputMaterial, anvilTier, percentOfMaterial);
     }
 
-    public TFCProperty(int forgingTemp, int weldingTemp, int meltTemp, float baseHeatCapacity, @Nullable Material outputMaterial, int anvilTier, int percentOfMaterial) {
+    public TFCProperty(int forgingTemp, int weldingTemp, int meltTemp, float baseHeatCapacity, @Nullable Material outputMaterial,
+                       int anvilTier, int percentOfMaterial) {
         setForgingTemp(forgingTemp);
         setWeldingTemp(weldingTemp);
         setMeltTemp(meltTemp);
@@ -179,6 +183,5 @@ public class TFCProperty implements IMaterialProperty {
     }
 
     @Override
-    public void verifyProperty(MaterialProperties properties) {
-    }
+    public void verifyProperty(MaterialProperties properties) {}
 }

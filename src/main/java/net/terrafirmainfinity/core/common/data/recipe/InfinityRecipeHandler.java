@@ -1,22 +1,24 @@
 package net.terrafirmainfinity.core.common.data.recipe;
 
-import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
-import net.dries007.tfc.common.items.TFCItems;
-import net.dries007.tfc.common.recipes.LandslideRecipe;
-import net.dries007.tfc.common.recipes.ingredients.BlockIngredient;
-import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.world.level.block.Blocks;
 import net.terrafirmainfinity.core.InfinityCore;
 import net.terrafirmainfinity.core.common.InfinityBlocks;
 import net.terrafirmainfinity.core.common.data.material.InfinityMaterials;
 
-import static net.terrafirmainfinity.core.common.data.InfinityRecipeTypes.*;
+import net.dries007.tfc.common.items.TFCItems;
+import net.dries007.tfc.common.recipes.LandslideRecipe;
+import net.dries007.tfc.common.recipes.ingredients.BlockIngredient;
+
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.world.level.block.Blocks;
+
+import static com.gregtechceu.gtceu.api.GTValues.*;
 import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.*;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
-import static com.gregtechceu.gtceu.api.GTValues.*;
+import static net.terrafirmainfinity.core.common.data.InfinityRecipeTypes.*;
 import static net.terrafirmainfinity.core.common.data.material.InfinityMaterials.*;
 
 public class InfinityRecipeHandler {
+
     public static void testRecipes(RecipeOutput provider) {
         ROASTER_RECIPES.recipeBuilder(InfinityCore.id("purified_chalcopyrite"))
                 .inputItems(crushedPurified, Chalcopyrite, 4)
@@ -32,7 +34,7 @@ public class InfinityRecipeHandler {
         LOOM_RECIPES.recipeBuilder(InfinityCore.id("white_wool"))
                 .inputItems(TFCItems.WOOL_CLOTH::get, 4)
                 .outputItems(Blocks.WHITE_WOOL, 8)
-                .duration(25*4)
+                .duration(25 * 4)
                 .EUt(VA[ULV])
                 .save(provider);
 
@@ -78,7 +80,7 @@ public class InfinityRecipeHandler {
                 .inputItems(dust, Chromium, 1)
                 .inputItems(dust, Manganese, 1)
                 .inputItems(dust, Nickel, 1)
-                .outputFluids(StainlessSteel.getFluid(144*9))
+                .outputFluids(StainlessSteel.getFluid(144 * 9))
                 .EUt(VA[HV])
                 .duration(1100)
                 .save(provider);
@@ -86,7 +88,7 @@ public class InfinityRecipeHandler {
         INDUCTION_FURNACE_RECIPES.recipeBuilder(InfinityCore.id("nichrome"))
                 .inputItems(dust, Nickel, 4)
                 .inputItems(dust, Chromium, 1)
-                .outputFluids(Nichrome.getFluid(144*5))
+                .outputFluids(Nichrome.getFluid(144 * 5))
                 .blastFurnaceTemp(1818)
                 .addData("crucible_type", "alumina")
                 .EUt(VA[MV])
@@ -109,7 +111,7 @@ public class InfinityRecipeHandler {
                 .outputFluids(SulfurDioxide.getFluid(4000))
                 .outputFluids(CarbonDioxide.getFluid(2000))
                 .EUt(VA[LV])
-                .duration(20*40)
+                .duration(20 * 40)
                 .save(provider);
     }
 
@@ -117,19 +119,19 @@ public class InfinityRecipeHandler {
         provider.accept(InfinityCore.id("collapse/laterite/bauxite_grass"),
                 new LandslideRecipe(
                         BlockIngredient.of(InfinityBlocks.BAUXITE_GRASS.get()),
-                        InfinityBlocks.BAUXITE_SOIL.get().defaultBlockState()
-                ), null);
+                        InfinityBlocks.BAUXITE_SOIL.get().defaultBlockState()),
+                null);
 
         provider.accept(InfinityCore.id("collapse/laterite/garnierite_grass"),
                 new LandslideRecipe(
                         BlockIngredient.of(InfinityBlocks.GARNIERITE_GRASS.get()),
-                        InfinityBlocks.GARNIERITE_SOIL.get().defaultBlockState()
-                ), null);
+                        InfinityBlocks.GARNIERITE_SOIL.get().defaultBlockState()),
+                null);
 
         provider.accept(InfinityCore.id("collapse/laterite/limonite_grass"),
                 new LandslideRecipe(
                         BlockIngredient.of(InfinityBlocks.LIMONITE_GRASS.get()),
-                        InfinityBlocks.LIMONITE_SOIL.get().defaultBlockState()
-                ), null);
+                        InfinityBlocks.LIMONITE_SOIL.get().defaultBlockState()),
+                null);
     }
 }

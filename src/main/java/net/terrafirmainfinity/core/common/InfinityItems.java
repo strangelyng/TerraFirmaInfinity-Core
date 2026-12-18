@@ -1,5 +1,9 @@
 package net.terrafirmainfinity.core.common;
 
+import net.terrafirmainfinity.core.InfinityCore;
+import net.terrafirmainfinity.core.common.data.InfinityCovers;
+import net.terrafirmainfinity.core.common.item.behavior.ElectrodeBehavior;
+
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.item.ComponentItem;
@@ -9,12 +13,11 @@ import com.gregtechceu.gtceu.common.data.models.GTModels;
 import com.gregtechceu.gtceu.common.item.behavior.CoverPlaceBehavior;
 import com.gregtechceu.gtceu.common.item.behavior.TooltipBehavior;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
-import com.tterrag.registrate.util.entry.ItemEntry;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
-import net.terrafirmainfinity.core.InfinityCore;
-import net.terrafirmainfinity.core.common.data.InfinityCovers;
-import net.terrafirmainfinity.core.common.item.behavior.ElectrodeBehavior;
+
+import com.tterrag.registrate.util.entry.ItemEntry;
 
 import static com.gregtechceu.gtceu.common.data.GTItems.attach;
 import static com.gregtechceu.gtceu.common.data.GTItems.modelPredicate;
@@ -22,6 +25,7 @@ import static com.gregtechceu.gtceu.common.data.models.GTModels.overrideModel;
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
 public class InfinityItems {
+
     static {
         InfinityRegistrate.creativeModeTab(() -> InfinityCore.INFINITY_CREATIVE_TAB);
     }

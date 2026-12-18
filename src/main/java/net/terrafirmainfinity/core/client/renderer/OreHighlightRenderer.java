@@ -3,8 +3,11 @@
  * A copy of the license can be found here:
  * https://www.gnu.org/licenses/lgpl-3.0.en.html
  */
-
 package net.terrafirmainfinity.core.client.renderer;
+
+import net.terrafirmainfinity.core.InfinityCore;
+import net.terrafirmainfinity.core.common.InfinityParticles;
+import net.terrafirmainfinity.core.config.InfinityConfig;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -12,9 +15,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.terrafirmainfinity.core.InfinityCore;
-import net.terrafirmainfinity.core.common.InfinityParticles;
-import net.terrafirmainfinity.core.config.InfinityConfig;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,8 +42,7 @@ public class OreHighlightRenderer {
                             pos.getX() + 0.5,
                             pos.getY() + 0.5,
                             pos.getZ() + 0.5,
-                            0, 0, 0
-                    );
+                            0, 0, 0);
                 }
             }
         }

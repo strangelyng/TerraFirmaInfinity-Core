@@ -1,8 +1,5 @@
 package net.terrafirmainfinity.core.integration.kubejs;
 
-import dev.latvian.mods.kubejs.plugin.ClassFilter;
-import dev.latvian.mods.kubejs.plugin.KubeJSPlugin;
-import dev.latvian.mods.kubejs.script.BindingRegistry;
 import net.terrafirmainfinity.core.common.data.*;
 import net.terrafirmainfinity.core.common.data.item.InfinityToolTypes;
 import net.terrafirmainfinity.core.common.data.material.InfinityElements;
@@ -11,7 +8,12 @@ import net.terrafirmainfinity.core.common.data.material.InfinityMaterialIconSet;
 import net.terrafirmainfinity.core.common.data.material.InfinityMaterials;
 import net.terrafirmainfinity.core.util.InfinityKJSHelper;
 
+import dev.latvian.mods.kubejs.plugin.ClassFilter;
+import dev.latvian.mods.kubejs.plugin.KubeJSPlugin;
+import dev.latvian.mods.kubejs.script.BindingRegistry;
+
 public class InfinityCoreKubeJSPlugin implements KubeJSPlugin {
+
     @Override
     public void registerClasses(ClassFilter filter) {
         filter.allow("net.terrafirmainfinity.core");

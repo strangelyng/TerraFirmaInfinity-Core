@@ -1,5 +1,9 @@
 package net.terrafirmainfinity.core.common.machine.multiblock.multi;
 
+import net.terrafirmainfinity.core.api.InfinityAPI;
+import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
+import net.terrafirmainfinity.core.common.machine.multiblock.InductionFurnaceMachine;
+
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
@@ -9,11 +13,10 @@ import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
-import com.simibubi.create.AllBlocks;
+
 import net.minecraft.world.level.block.Block;
-import net.terrafirmainfinity.core.api.InfinityAPI;
-import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
-import net.terrafirmainfinity.core.common.machine.multiblock.InductionFurnaceMachine;
+
+import com.simibubi.create.AllBlocks;
 
 import java.util.Comparator;
 
@@ -21,6 +24,7 @@ import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
 public class InductionFurnace {
+
     public static MultiPredicate crucibles() {
         return blocks("Crucibles",
                 InfinityAPI.CRUCIBLES.entrySet().stream()

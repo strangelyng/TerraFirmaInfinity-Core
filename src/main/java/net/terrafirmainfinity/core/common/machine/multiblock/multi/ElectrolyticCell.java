@@ -1,5 +1,7 @@
 package net.terrafirmainfinity.core.common.machine.multiblock.multi;
 
+import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
+
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
@@ -9,13 +11,13 @@ import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
-import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
 
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
 // TODO: Disable GCYM LARGE_ELECTROLYZER
 public class ElectrolyticCell {
+
     public static final MachineEntry<MultiblockMachineDefinition> ELECTROLYTIC_CELL = InfinityRegistrate
             .multiblock("electrolytic_cell", WorkableElectricMultiblockMachine::new)
             .rotationState(RotationState.ALL)
@@ -34,7 +36,7 @@ public class ElectrolyticCell {
                     .where('P', blocks(GTBlocks.CASING_STEEL_PIPE.get()))
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
-                GTCEu.id("block/machines/electrolyzer"))
+                    GTCEu.id("block/machines/electrolyzer"))
             .register();
 
     public static void init() {}

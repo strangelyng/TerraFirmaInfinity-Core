@@ -1,9 +1,10 @@
 package net.terrafirmainfinity.core.common.data.item.tool.behavior;
 
+import net.terrafirmainfinity.core.common.data.InfinityToolBehaviors;
+
 import com.gregtechceu.gtceu.api.item.tool.behavior.IToolBehavior;
 import com.gregtechceu.gtceu.api.item.tool.behavior.ToolBehaviorType;
-import com.mojang.serialization.Codec;
-import io.netty.buffer.ByteBuf;
+
 import net.minecraft.core.Direction;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
@@ -23,12 +24,15 @@ import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.terrafirmainfinity.core.common.data.InfinityToolBehaviors;
+
+import com.mojang.serialization.Codec;
+import io.netty.buffer.ByteBuf;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Predicate;
 
 public class MaceBehavior implements IToolBehavior<MaceBehavior> {
+
     public static final MaceBehavior INSTANCE = new MaceBehavior();
     public static final Codec<MaceBehavior> CODEC = Codec.unit(INSTANCE);
     public static final StreamCodec<ByteBuf, MaceBehavior> STREAM_CODEC = StreamCodec.unit(INSTANCE);
@@ -53,14 +57,15 @@ public class MaceBehavior implements IToolBehavior<MaceBehavior> {
             serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer));
             if (target.onGround()) {
                 serverPlayer.setSpawnExtraParticlesOnFall(true);
-                SoundEvent soundevent = serverPlayer.fallDistance > 5.0F ? SoundEvents.MACE_SMASH_GROUND_HEAVY : SoundEvents.MACE_SMASH_GROUND;
+                SoundEvent soundevent = serverPlayer.fallDistance > 5.0F ? SoundEvents.MACE_SMASH_GROUND_HEAVY :
+                        SoundEvents.MACE_SMASH_GROUND;
                 serverlevel.playSound(
-                        null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), soundevent, serverPlayer.getSoundSource(), 1.0F, 1.0F
-                );
+                        null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), soundevent, serverPlayer.getSoundSource(),
+                        1.0F, 1.0F);
             } else {
                 serverlevel.playSound(
-                        null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.MACE_SMASH_AIR, serverPlayer.getSoundSource(), 1.0F, 1.0F
-                );
+                        null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.MACE_SMASH_AIR,
+                        serverPlayer.getSoundSource(), 1.0F, 1.0F);
             }
 
             target.hurt(damageSource, getSmashAttackBonus(target, damageSource)); // ADDITION
@@ -85,9 +90,10 @@ public class MaceBehavior implements IToolBehavior<MaceBehavior> {
                     smashDamage = 22.0F + fallDistance - 8.0F;
                 }
 
-                return livingEntity.level() instanceof ServerLevel serverlevel
-                        ? smashDamage + EnchantmentHelper.modifyFallBasedDamage(serverlevel, livingEntity.getWeaponItem(), target, damageSource, 0.0F) * fallDistance
-                        : smashDamage;
+                return livingEntity.level() instanceof ServerLevel serverlevel ? smashDamage +
+                        EnchantmentHelper.modifyFallBasedDamage(serverlevel, livingEntity.getWeaponItem(), target, damageSource, 0.0F) *
+                                fallDistance :
+                        smashDamage;
             }
         } else {
             return 0.0F;
@@ -124,7 +130,8 @@ public class MaceBehavior implements IToolBehavior<MaceBehavior> {
                 return false;
             }
 
-            if (target instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame() && player.getUUID().equals(tamableAnimal.getOwnerUUID())) {
+            if (target instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame() &&
+                    player.getUUID().equals(tamableAnimal.getOwnerUUID())) {
                 return false;
             }
 
@@ -138,10 +145,8 @@ public class MaceBehavior implements IToolBehavior<MaceBehavior> {
     }
 
     private static double getKnockbackPower(Player player, LivingEntity entity, Vec3 entityPos) {
-        return (3.5 - entityPos.length())
-                * 0.7F
-                * (double) (player.fallDistance > 5.0F ? 2 : 1)
-                * (1.0 - entity.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
+        return (3.5 - entityPos.length()) * 0.7F * (double) (player.fallDistance > 5.0F ? 2 : 1) *
+                (1.0 - entity.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
     }
 
     @Override

@@ -1,15 +1,5 @@
 package net.terrafirmainfinity.core.common.machine.part;
 
-import brachy.modularui.api.drawable.Text;
-import brachy.modularui.factory.PosGuiData;
-import brachy.modularui.screen.UISettings;
-import brachy.modularui.utils.Alignment;
-import brachy.modularui.value.sync.FluidSlotSyncHandler;
-import brachy.modularui.value.sync.PanelSyncManager;
-import brachy.modularui.widget.ParentWidget;
-import brachy.modularui.widgets.TextWidget;
-import brachy.modularui.widgets.layout.Flow;
-import brachy.modularui.widgets.slot.FluidSlot;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
@@ -24,6 +14,7 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachin
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.GTTransferUtils;
 import com.gregtechceu.gtceu.utils.ISubscription;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -32,6 +23,17 @@ import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+
+import brachy.modularui.api.drawable.Text;
+import brachy.modularui.factory.PosGuiData;
+import brachy.modularui.screen.UISettings;
+import brachy.modularui.utils.Alignment;
+import brachy.modularui.value.sync.FluidSlotSyncHandler;
+import brachy.modularui.value.sync.PanelSyncManager;
+import brachy.modularui.widget.ParentWidget;
+import brachy.modularui.widgets.TextWidget;
+import brachy.modularui.widgets.layout.Flow;
+import brachy.modularui.widgets.slot.FluidSlot;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
@@ -39,6 +41,7 @@ import java.util.Collections;
 import static net.terrafirmainfinity.core.common.data.InfinityRecipeTypes.LIQUID_FUEL_RECIPES;
 
 public class FuelHatchPartMachine extends FuelPartMachine<Fluid> {
+
     public static final int INITIAL_TANK_CAPACITY = 8 * FluidType.BUCKET_VOLUME;
 
     @SaveField
@@ -161,7 +164,8 @@ public class FuelHatchPartMachine extends FuelPartMachine<Fluid> {
 
             cachedFuelFluid = copy.getFluid();
 
-            GTRecipe recipe = LIQUID_FUEL_RECIPES.get().db().find(Collections.singletonMap(FluidRecipeCapability.CAP, Collections.singletonList(copy)), r -> true);
+            GTRecipe recipe = LIQUID_FUEL_RECIPES.get().db()
+                    .find(Collections.singletonMap(FluidRecipeCapability.CAP, Collections.singletonList(copy)), r -> true);
 
             if (recipe != null) {
                 cachedFuelDuration = recipe.duration;
@@ -216,7 +220,8 @@ public class FuelHatchPartMachine extends FuelPartMachine<Fluid> {
     }
 
     private Component getFluidNameText() {
-        return this.tank.getFluidInTank(0).isEmpty() ? Component.translatable("gtceu.fluid.empty") : this.tank.getFluidInTank(0).getHoverName();
+        return this.tank.getFluidInTank(0).isEmpty() ? Component.translatable("gtceu.fluid.empty") :
+                this.tank.getFluidInTank(0).getHoverName();
     }
 
     private Component getFluidAmountText() {
@@ -226,12 +231,13 @@ public class FuelHatchPartMachine extends FuelPartMachine<Fluid> {
     @Override
     public void buildMainUI(ParentWidget<?> mainWidget, PosGuiData guiData, PanelSyncManager syncManager, UISettings settings) {
         mainWidget.child(
-                Flow.col().width(MachineUIPanel.DEFAULT_CONTENT_WIDTH).height(MachineUIPanel.DEFAULT_CONTENT_HEIGHT).mainAxisAlignment(Alignment.MainAxis.CENTER).childPadding(4)
+                Flow.col().width(MachineUIPanel.DEFAULT_CONTENT_WIDTH).height(MachineUIPanel.DEFAULT_CONTENT_HEIGHT)
+                        .mainAxisAlignment(Alignment.MainAxis.CENTER).childPadding(4)
                         .child(new TextWidget<>(Text.dynamic(this::getFluidNameText)).horizontalCenter())
                         .child(new TextWidget<>(Text.dynamic(this::getFluidAmountText)).horizontalCenter())
                         .child(Flow.row().childPadding(2).coverChildren()
-                                .child(new FluidSlot().name("fuelFluid").syncHandler(new FluidSlotSyncHandler(tank.getStorages()[0]).canFillSlot(io.support(IO.IN)))))
-        );
+                                .child(new FluidSlot().name("fuelFluid")
+                                        .syncHandler(new FluidSlotSyncHandler(tank.getStorages()[0]).canFillSlot(io.support(IO.IN))))));
     }
 
     @Override

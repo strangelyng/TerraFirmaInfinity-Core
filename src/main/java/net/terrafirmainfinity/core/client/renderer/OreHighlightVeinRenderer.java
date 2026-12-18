@@ -3,8 +3,10 @@
  * A copy of the license can be found here:
  * https://www.gnu.org/licenses/lgpl-3.0.en.html
  */
-
 package net.terrafirmainfinity.core.client.renderer;
+
+import net.terrafirmainfinity.core.InfinityCore;
+import net.terrafirmainfinity.core.common.InfinityParticles;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -12,8 +14,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.terrafirmainfinity.core.InfinityCore;
-import net.terrafirmainfinity.core.common.InfinityParticles;
 
 import java.util.ArrayList;
 import java.util.List;

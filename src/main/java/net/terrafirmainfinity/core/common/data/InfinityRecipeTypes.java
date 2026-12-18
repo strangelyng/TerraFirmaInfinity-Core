@@ -1,5 +1,8 @@
 package net.terrafirmainfinity.core.common.data;
 
+import net.terrafirmainfinity.core.common.data.recipe.gui.InfinityRecipeUIModifiers;
+import net.terrafirmainfinity.core.common.ui.InfinityGuiTextures;
+
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
@@ -12,14 +15,14 @@ import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.common.mui.GTMuiWidgets;
 import com.gregtechceu.gtceu.common.recipe.gui.GTRecipeUIModifiers;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
+
 import net.minecraft.util.Mth;
-import net.terrafirmainfinity.core.common.data.recipe.gui.InfinityRecipeUIModifiers;
-import net.terrafirmainfinity.core.common.ui.InfinityGuiTextures;
 
 import static com.gregtechceu.gtceu.common.data.GTRecipeTypes.*;
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
 public class InfinityRecipeTypes {
+
     public static final GTRecipeTypeEntry ROASTER_RECIPES = InfinityRegistrate.recipeType("roaster", ELECTRIC)
             .setMaxIOSize(3, 2, 1, 2).setEUIO(IO.IN)
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW)
@@ -136,7 +139,8 @@ public class InfinityRecipeTypes {
             .setSound(GTSoundEntries.BATH)
             .register();
 
-    public static final GTRecipeTypeEntry METALLURGICAL_CONVERTER_RECIPES = InfinityRegistrate.recipeType("metallurgical_converter", MULTIBLOCK)
+    public static final GTRecipeTypeEntry METALLURGICAL_CONVERTER_RECIPES = InfinityRegistrate
+            .recipeType("metallurgical_converter", MULTIBLOCK)
             .lang("Metallurgical Conversion")
             .setMaxIOSize(3, 2, 3, 2).setEUIO(IO.IN)
             .prepareBuilder(recipeBuilder -> recipeBuilder.EUt(GTValues.VA[GTValues.LV]))
@@ -196,6 +200,7 @@ public class InfinityRecipeTypes {
     }
 
     public static void init() {
+        // spotless:off
         /*
         // TODO: Arc Furnace Overhaul
         var type = GTRecipeTypes.ARC_FURNACE_RECIPES.get();
@@ -238,6 +243,7 @@ public class InfinityRecipeTypes {
                 .setFluidSlotOverlay(IO.IN, 0, GTGuiTextures.LIGHTNING_OVERLAY_2);
         GTRecipeTypes.ELECTROLYZER_RECIPES.setUiLayout(builder.build());
         */
+        // spotless:on
     }
 
     public static void configure() {

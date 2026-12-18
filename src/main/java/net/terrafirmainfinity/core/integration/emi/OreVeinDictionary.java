@@ -1,6 +1,8 @@
 package net.terrafirmainfinity.core.integration.emi;
 
 public class OreVeinDictionary {
+
+    // spotless:off
     public static final OreVeinInfoRecipe[] RECIPES = {
             new OreVeinInfoRecipe("surface_bismuthinite", "minecraft:overworld",
                     90, 0.2, -20, -5, 20, 0, 0,
@@ -696,4 +698,5 @@ public class OreVeinDictionary {
                     null),
 
     };
+    // spotless:on
 }

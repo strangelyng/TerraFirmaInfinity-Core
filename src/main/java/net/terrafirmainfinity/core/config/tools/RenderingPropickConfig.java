@@ -3,11 +3,11 @@
  * A copy of the license can be found here:
  * https://www.gnu.org/licenses/lgpl-3.0.en.html
  */
-
 package net.terrafirmainfinity.core.config.tools;
 
-import net.dries007.tfc.config.ConfigBuilder;
 import net.terrafirmainfinity.core.util.InfinityUtil;
+
+import net.dries007.tfc.config.ConfigBuilder;
 
 import java.util.function.Supplier;
 
@@ -19,12 +19,16 @@ import java.util.function.Supplier;
  * @see PropickConfig
  */
 public record RenderingPropickConfig(PropickConfig inner, Supplier<Boolean> preciselyRenderVein) {
-    public static RenderingPropickConfig build(ConfigBuilder builder, String name, int searchLength, int searchWidth, boolean preciselyRenderVein) {
+
+    public static RenderingPropickConfig build(ConfigBuilder builder, String name, int searchLength, int searchWidth,
+                                               boolean preciselyRenderVein) {
         return new RenderingPropickConfig(
                 PropickConfig.build(builder, name, searchLength, searchWidth),
-                builder.comment(String.format("Should the %s Prospector's Pick render particles per vein (vague)?", InfinityUtil.snakecaseToTitle(name)),
-                                "Setting false will render particles per block (precise).",
-                                String.format("Default: %s", preciselyRenderVein))
+                builder.comment(
+                        String.format("Should the %s Prospector's Pick render particles per vein (vague)?",
+                                InfinityUtil.snakecaseToTitle(name)),
+                        "Setting false will render particles per block (precise).",
+                        String.format("Default: %s", preciselyRenderVein))
                         .define(String.format("%sProspectorRender",
                                 InfinityUtil.snakecaseToCamel(name)), preciselyRenderVein));
     }

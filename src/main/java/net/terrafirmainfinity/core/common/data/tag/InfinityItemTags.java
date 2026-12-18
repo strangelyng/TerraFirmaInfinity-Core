@@ -1,16 +1,21 @@
 package net.terrafirmainfinity.core.common.data.tag;
 
+import net.terrafirmainfinity.core.InfinityCore;
+
 import com.gregtechceu.gtceu.utils.TagUtil;
-import com.tterrag.registrate.providers.RegistrateTagsProvider;
+
 import net.dries007.tfc.common.items.TFCItems;
 import net.dries007.tfc.util.Metal;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.terrafirmainfinity.core.InfinityCore;
+
+import com.tterrag.registrate.providers.RegistrateTagsProvider;
 
 public class InfinityItemTags {
+
     public static final TagKey<Item> ORE_PROSPECTORS_COPPER = itemTag("tools/ore_prospectors/copper");
     public static final TagKey<Item> ORE_PROSPECTORS_BRONZE = itemTag("tools/ore_prospectors/bronze");
     public static final TagKey<Item> ORE_PROSPECTORS_WROUGHT_IRON = itemTag("tools/ore_prospectors/wrought_iron");

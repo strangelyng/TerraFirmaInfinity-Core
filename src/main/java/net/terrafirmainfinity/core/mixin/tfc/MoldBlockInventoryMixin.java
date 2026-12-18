@@ -1,12 +1,14 @@
 package net.terrafirmainfinity.core.mixin.tfc;
 
+import net.terrafirmainfinity.core.common.data.tag.InfinityFluidTags;
+
 import net.dries007.tfc.common.blockentities.MoldTableBlockEntity;
 import net.dries007.tfc.common.capabilities.ItemCapabilities;
 import net.dries007.tfc.util.data.FluidHeat;
+
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.terrafirmainfinity.core.common.data.tag.InfinityFluidTags;
-import org.jetbrains.annotations.Nullable;
+
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -18,6 +20,7 @@ import java.util.Optional;
 
 @Mixin(MoldTableBlockEntity.MoldBlockInventory.class)
 public abstract class MoldBlockInventoryMixin {
+
     @Shadow
     @Final
     private MoldTableBlockEntity moldTable;
@@ -28,7 +31,7 @@ public abstract class MoldBlockInventoryMixin {
     @Inject(method = "fill", at = @At(value = "HEAD"))
     public void tfinfinity$fillMolten(FluidStack fluid, IFluidHandler.FluidAction action, CallbackInfoReturnable<Integer> cir) {
         if (action == IFluidHandler.FluidAction.EXECUTE && fluid.is(InfinityFluidTags.MOLTEN)) {
-            @Nullable FluidHeat fluidHeat = FluidHeat.get(fluid.getFluid());
+            FluidHeat fluidHeat = FluidHeat.get(fluid.getFluid());
 
             if (fluidHeat != null) {
                 this.getMoldFluidHandler().ifPresent(handler -> {

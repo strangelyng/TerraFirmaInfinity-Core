@@ -12,10 +12,12 @@ import com.gregtechceu.gtceu.common.item.QuantumTankMachineItem;
 import com.gregtechceu.gtceu.common.machine.storage.QuantumChestMachine;
 import com.gregtechceu.gtceu.common.machine.storage.QuantumTankMachine;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.fluids.FluidType;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 
@@ -29,6 +31,7 @@ import static com.gregtechceu.gtceu.utils.FormattingUtil.toEnglishName;
 
 @Mixin(GTMachineUtils.class)
 public class GTMachineUtilsMixin {
+
     /**
      * @author Strangelyng
      * @reason Not my favorite, but there doesn't seem to be a builtin method to modify default capacity of super chests
@@ -52,7 +55,8 @@ public class GTMachineUtilsMixin {
                         .tooltipBuilder(CHEST_TOOLTIPS)
                         .tooltips(Component.translatable("gtceu.machine.quantum_chest.tooltip"),
                                 Component.translatable("gtceu.universal.tooltip.item_storage_total",
-                                        FormattingUtil.formatNumbers(tier == MAX ? Long.MAX_VALUE : 1000000 * (long) Math.pow(2, tier - 1))))
+                                        FormattingUtil
+                                                .formatNumbers(tier == MAX ? Long.MAX_VALUE : 1000000 * (long) Math.pow(2, tier - 1))))
                         .register(),
                 tiers);
     }
@@ -66,7 +70,18 @@ public class GTMachineUtilsMixin {
         MachineEntry<MachineDefinition>[] definitions = new MachineEntry[GTValues.TIER_COUNT];
         for (int tier : tiers) {
             long maxAmount = 1000 * FluidType.BUCKET_VOLUME * (long) Math.pow(2, tier - 1);
-            var register = registrate.machine(GTValues.VN[tier].toLowerCase(Locale.ROOT) + "_" + name, holder -> new QuantumTankMachine(holder, tier, maxAmount)).langValue(toEnglishName(name) + " " + LVT[tier]).item(QuantumTankMachineItem::new).build().block().properties(Block.Properties::dynamicShape).build().rotationState(RotationState.ALL).allowExtendedFacing(true).model(createTieredHullMachineModel(GTCEu.id("block/machine/template/quantum/quantum_tank")).andThen(b -> b.addDynamicRenderer(DynamicRenderHelper::createQuantumTankRender))).hasBER(true).tooltipBuilder(TANK_TOOLTIPS).tooltips(Component.translatable("gtceu.machine.quantum_tank.tooltip"), Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity", FormattingUtil.formatNumbers(maxAmount))).tier(tier).onRegister(d -> QuantumTankMachine.TANK_CAPACITY.put(d, maxAmount)).register();
+            var register = registrate
+                    .machine(GTValues.VN[tier].toLowerCase(Locale.ROOT) + "_" + name,
+                            holder -> new QuantumTankMachine(holder, tier, maxAmount))
+                    .langValue(toEnglishName(name) + " " + LVT[tier]).item(QuantumTankMachineItem::new).build().block()
+                    .properties(Block.Properties::dynamicShape).build().rotationState(RotationState.ALL).allowExtendedFacing(true)
+                    .model(createTieredHullMachineModel(GTCEu.id("block/machine/template/quantum/quantum_tank"))
+                            .andThen(b -> b.addDynamicRenderer(DynamicRenderHelper::createQuantumTankRender)))
+                    .hasBER(true).tooltipBuilder(TANK_TOOLTIPS)
+                    .tooltips(Component.translatable("gtceu.machine.quantum_tank.tooltip"),
+                            Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity",
+                                    FormattingUtil.formatNumbers(maxAmount)))
+                    .tier(tier).onRegister(d -> QuantumTankMachine.TANK_CAPACITY.put(d, maxAmount)).register();
             definitions[tier] = register;
         }
         return definitions;

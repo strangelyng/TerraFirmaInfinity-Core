@@ -3,8 +3,10 @@
  * A copy of the license can be found here:
  * https://www.gnu.org/licenses/lgpl-3.0.en.html
  */
-
 package net.terrafirmainfinity.core.common.event;
+
+import net.terrafirmainfinity.core.common.network.packets.OreHighlightPacket;
+import net.terrafirmainfinity.core.common.network.packets.OreHighlightVeinPacket;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -22,8 +24,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
-import net.terrafirmainfinity.core.common.network.packets.OreHighlightPacket;
-import net.terrafirmainfinity.core.common.network.packets.OreHighlightVeinPacket;
 
 import java.util.*;
 

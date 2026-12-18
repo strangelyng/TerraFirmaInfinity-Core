@@ -1,5 +1,11 @@
 package net.terrafirmainfinity.core.common.data;
 
+import net.terrafirmainfinity.core.InfinityCore;
+import net.terrafirmainfinity.core.common.machine.part.ElectrodeHolderPartMachine;
+import net.terrafirmainfinity.core.common.machine.part.FuelBusPartMachine;
+import net.terrafirmainfinity.core.common.machine.part.FuelHatchPartMachine;
+import net.terrafirmainfinity.core.common.machine.part.InfinityPartAbility;
+
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
@@ -21,16 +27,13 @@ import com.gregtechceu.gtceu.common.mui.GTGuiTheme;
 import com.gregtechceu.gtceu.common.mui.GTSingleblockMachinePanels;
 import com.gregtechceu.gtceu.data.lang.LangHandler;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
-import it.unimi.dsi.fastutil.Pair;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import net.terrafirmainfinity.core.InfinityCore;
-import net.terrafirmainfinity.core.common.machine.part.ElectrodeHolderPartMachine;
-import net.terrafirmainfinity.core.common.machine.part.FuelBusPartMachine;
-import net.terrafirmainfinity.core.common.machine.part.FuelHatchPartMachine;
-import net.terrafirmainfinity.core.common.machine.part.InfinityPartAbility;
+
+import it.unimi.dsi.fastutil.Pair;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
 import static com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.*;
@@ -38,16 +41,21 @@ import static com.gregtechceu.gtceu.common.data.machines.GTMachineUtils.*;
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
 public class InfinityMachines {
+
     static {
         InfinityRegistrate.creativeModeTab(() -> InfinityCore.INFINITY_CREATIVE_TAB);
     }
 
     // Additional Bronze Containers
-    public static final MachineEntry<MachineDefinition> BISMUTH_BRONZE_CRATE = GTMachineUtils.registerCrate(InfinityRegistrate, GTMaterials.BismuthBronze, 54, 9, "Bismuth Bronze Crate");
-    public static final MachineEntry<MachineDefinition> BLACK_BRONZE_CRATE = GTMachineUtils.registerCrate(InfinityRegistrate, GTMaterials.BlackBronze, 54, 9, "Black Bronze Crate");
+    public static final MachineEntry<MachineDefinition> BISMUTH_BRONZE_CRATE = GTMachineUtils.registerCrate(InfinityRegistrate,
+            GTMaterials.BismuthBronze, 54, 9, "Bismuth Bronze Crate");
+    public static final MachineEntry<MachineDefinition> BLACK_BRONZE_CRATE = GTMachineUtils.registerCrate(InfinityRegistrate,
+            GTMaterials.BlackBronze, 54, 9, "Black Bronze Crate");
 
-    public static final MachineEntry<MachineDefinition> BISMUTH_BRONZE_DRUM = GTMachineUtils.registerDrum(InfinityRegistrate, GTMaterials.BismuthBronze, (32 * FluidType.BUCKET_VOLUME), "Bismuth Bronze Drum");
-    public static final MachineEntry<MachineDefinition> BLACK_BRONZE_DRUM = GTMachineUtils.registerDrum(InfinityRegistrate, GTMaterials.BlackBronze, (32 * FluidType.BUCKET_VOLUME), "Black Bronze Drum");
+    public static final MachineEntry<MachineDefinition> BISMUTH_BRONZE_DRUM = GTMachineUtils.registerDrum(InfinityRegistrate,
+            GTMaterials.BismuthBronze, (32 * FluidType.BUCKET_VOLUME), "Bismuth Bronze Drum");
+    public static final MachineEntry<MachineDefinition> BLACK_BRONZE_DRUM = GTMachineUtils.registerDrum(InfinityRegistrate,
+            GTMaterials.BlackBronze, (32 * FluidType.BUCKET_VOLUME), "Black Bronze Drum");
 
     // ULV Quantum Containers
     public static final MachineEntry<MachineDefinition> ULV_SUPER_CHEST = InfinityRegistrate.machine("ulv_super_chest",
@@ -70,7 +78,7 @@ public class InfinityMachines {
     private static MachineEntry<MachineDefinition> registerULVSuperTank() {
         long maxAmount = 500 * FluidType.BUCKET_VOLUME;
         return InfinityRegistrate.machine("ulv_super_tank",
-                        holder -> new QuantumTankMachine(holder, GTValues.ULV, maxAmount))
+                holder -> new QuantumTankMachine(holder, GTValues.ULV, maxAmount))
                 .langValue("Basic Super Tank")
                 .rotationState(RotationState.ALL)
                 .allowExtendedFacing(true)
@@ -87,9 +95,11 @@ public class InfinityMachines {
     }
 
     // Custom Machines
-    public static final Pair<MachineEntry<MachineDefinition>, MachineEntry<MachineDefinition>> STEAM_LOOM = registerSimpleSteamMachines("loom", InfinityRecipeTypes.LOOM_RECIPES);
+    public static final Pair<MachineEntry<MachineDefinition>, MachineEntry<MachineDefinition>> STEAM_LOOM = registerSimpleSteamMachines(
+            "loom", InfinityRecipeTypes.LOOM_RECIPES);
 
-    public static final Pair<MachineEntry<MachineDefinition>, MachineEntry<MachineDefinition>> STEAM_ROASTER = registerSimpleSteamMachines("roaster", InfinityRecipeTypes.ROASTER_RECIPES);
+    public static final Pair<MachineEntry<MachineDefinition>, MachineEntry<MachineDefinition>> STEAM_ROASTER = registerSimpleSteamMachines(
+            "roaster", InfinityRecipeTypes.ROASTER_RECIPES);
 
     public static final MachineEntry<MachineDefinition>[] ROASTER = new SimpleMachineBuilder(InfinityRegistrate, "roaster",
             InfinityRecipeTypes.ROASTER_RECIPES).tankScalingFunction(hvCappedTankSizeFunction).register();
@@ -116,16 +126,16 @@ public class InfinityMachines {
             "fuel_bus",
             FuelBusPartMachine::new,
             (tier, builder) -> builder
-                .langValue("%s Fuel Bus".formatted(VNF[tier]))
-                .rotationState(RotationState.ALL)
-                .abilities(InfinityPartAbility.FUEL_BUS)
-                .modelProperty(IS_FORMED, false)
-                .overlayTieredHullModel(GTCEu.id("block/machine/part/item_passthrough_hatch"))
-                .tooltips(Component.translatable("tfinfinity.machine.fuel_bus.tooltip"))
-                .tooltips(Component.translatable("gtceu.universal.tooltip.item_storage_capacity",
-                        (1 + Math.min(9, tier)) * (1 + Math.min(9, tier))))
-                .tooltips(Component.translatable("gtceu.part_sharing.disabled"))
-                .register(),
+                    .langValue("%s Fuel Bus".formatted(VNF[tier]))
+                    .rotationState(RotationState.ALL)
+                    .abilities(InfinityPartAbility.FUEL_BUS)
+                    .modelProperty(IS_FORMED, false)
+                    .overlayTieredHullModel(GTCEu.id("block/machine/part/item_passthrough_hatch"))
+                    .tooltips(Component.translatable("tfinfinity.machine.fuel_bus.tooltip"))
+                    .tooltips(Component.translatable("gtceu.universal.tooltip.item_storage_capacity",
+                            (1 + Math.min(9, tier)) * (1 + Math.min(9, tier))))
+                    .tooltips(Component.translatable("gtceu.part_sharing.disabled"))
+                    .register(),
             GTValues.tiersBetween(ULV, GTCEuAPI.isHighTier() ? OpV : UV));
 
     // TODO: Update Texture
@@ -139,14 +149,21 @@ public class InfinityMachines {
                     .modelProperty(IS_FORMED, false)
                     .overlayTieredHullModel(GTCEu.id("block/machine/part/fluid_passthrough_hatch"))
                     .tooltips(Component.translatable("tfinfinity.machine.fuel_hatch.tooltip"))
-                    .tooltips(Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity", FormattingUtil.formatNumbers(FluidHatchPartMachine.getTankCapacity(FuelHatchPartMachine.INITIAL_TANK_CAPACITY, tier))))
+                    .tooltips(Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity",
+                            FormattingUtil.formatNumbers(
+                                    FluidHatchPartMachine.getTankCapacity(FuelHatchPartMachine.INITIAL_TANK_CAPACITY, tier))))
                     .tooltips(Component.translatable("gtceu.part_sharing.disabled"))
                     .register(),
             GTValues.tiersBetween(ULV, GTCEuAPI.isHighTier() ? OpV : UV));
 
     // Helper Methods
-    private static Pair<MachineEntry<MachineDefinition>, MachineEntry<MachineDefinition>> registerSimpleSteamMachines(String name, DeferredHolder<RecipeType<?>, GTRecipeType> recipeType) {
-        return registerSteamMachines(InfinityRegistrate, "steam_" + name, SimpleSteamMachine::new, (pressure, builder) -> builder.rotationState(RotationState.ALL).recipeType(recipeType).recipeModifier(SimpleSteamMachine::recipeModifier).themeId(i -> i > 0 ? GTGuiTheme.STEEL.getId() : GTGuiTheme.BRONZE.getId()).ui(GTSingleblockMachinePanels.GENERAL_MACHINE).modelProperty(GTMachineModelProperties.VENT_DIRECTION, RelativeDirection.BACK).workableSteamHullModel(pressure, InfinityCore.id("block/machines/" + name)).register());
+    private static Pair<MachineEntry<MachineDefinition>, MachineEntry<MachineDefinition>> registerSimpleSteamMachines(String name,
+                                                                                                                      DeferredHolder<RecipeType<?>, GTRecipeType> recipeType) {
+        return registerSteamMachines(InfinityRegistrate, "steam_" + name, SimpleSteamMachine::new, (pressure, builder) -> builder
+                .rotationState(RotationState.ALL).recipeType(recipeType).recipeModifier(SimpleSteamMachine::recipeModifier)
+                .themeId(i -> i > 0 ? GTGuiTheme.STEEL.getId() : GTGuiTheme.BRONZE.getId()).ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
+                .modelProperty(GTMachineModelProperties.VENT_DIRECTION, RelativeDirection.BACK)
+                .workableSteamHullModel(pressure, InfinityCore.id("block/machines/" + name)).register());
     }
 
     public static void init() {}

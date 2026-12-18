@@ -2,20 +2,23 @@ package net.terrafirmainfinity.core.common.data;
 
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
+
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class InfinityMaps {
+
     public record DimensionAir(MaterialRegistryEntry material, int tier) {}
 
-    public static final int[] TIER_AMOUNT = {100, 50, 25, 10, 5};
+    public static final int[] TIER_AMOUNT = { 100, 50, 25, 10, 5 };
 
     public static final Map<ResourceKey<Level>, DimensionAir> DIMENSION_AIR_MAP = new HashMap<>();
 
@@ -26,7 +29,8 @@ public class InfinityMaps {
     }
 
     public static FluidStack getAirStackInDimension(ResourceKey<Level> dimension) {
-        @Nullable DimensionAir airInfo = DIMENSION_AIR_MAP.get(dimension);
+        @Nullable
+        DimensionAir airInfo = DIMENSION_AIR_MAP.get(dimension);
 
         if (airInfo != null) {
             return airInfo.material().getFluid(TIER_AMOUNT[airInfo.tier()]);

@@ -1,5 +1,8 @@
 package net.terrafirmainfinity.core.common.data;
 
+import net.terrafirmainfinity.core.common.data.item.InfinityToolTypes;
+import net.terrafirmainfinity.core.common.data.material.InfinityMaterialFlags;
+
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconType;
@@ -10,9 +13,11 @@ import com.gregtechceu.gtceu.api.item.tool.GTToolType;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.TagPrefixEntry;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+
 import net.dries007.tfc.common.blocks.rock.Rock;
 import net.dries007.tfc.common.blocks.soil.SandBlockType;
 import net.dries007.tfc.util.Helpers;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -20,8 +25,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.terrafirmainfinity.core.common.data.item.InfinityToolTypes;
-import net.terrafirmainfinity.core.common.data.material.InfinityMaterialFlags;
 
 import java.util.List;
 import java.util.Locale;
@@ -33,6 +36,7 @@ import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 import static net.terrafirmainfinity.core.common.data.material.InfinityMaterials.*;
 
 public class InfinityTagPrefix {
+
     public static final Predicate<Material> hasElectrodeProperty = mat -> mat.hasProperty(InfinityPropertyKeys.ELECTRODE);
 
     /** TFC Items */
@@ -41,14 +45,13 @@ public class InfinityTagPrefix {
             .defaultTagPath("double_ingots/%s")
             .unformattedTagPath("double_ingots")
             .lang("%s Double Ingot")
-            .materialAmount(GTValues.M*2)
+            .materialAmount(GTValues.M * 2)
             .materialIconType(MaterialIconType.ingotDouble)
             .unificationEnabled(true)
             .enableRecycling()
             .generateItem(true)
             .generationCondition(hasIngotProperty.and(
-                    mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_DOUBLE_INGOT)
-            ))
+                    mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_DOUBLE_INGOT)))
             .register();
 
     public static final TagPrefixEntry oreSmall = InfinityRegistrate.tagPrefix("small_ore")
@@ -171,7 +174,7 @@ public class InfinityTagPrefix {
 
     public static final TagPrefixEntry toolHeadScythe = InfinityRegistrate.tagPrefix("scythe_blade")
             .lang("%s Scythe Blade")
-            .materialAmount(GTValues.M*2)
+            .materialAmount(GTValues.M * 2)
             .materialIconType(MaterialIconType.toolHeadScythe)
             .unificationEnabled(true)
             .enableRecycling()
@@ -184,7 +187,7 @@ public class InfinityTagPrefix {
 
     public static final TagPrefixEntry toolHeadSword = InfinityRegistrate.tagPrefix("sword_blade")
             .lang("%s Sword Blade")
-            .materialAmount(GTValues.M*2)
+            .materialAmount(GTValues.M * 2)
             .materialIconType(MaterialIconType.toolHeadSword)
             .unificationEnabled(true)
             .enableRecycling()
@@ -195,7 +198,7 @@ public class InfinityTagPrefix {
 
     public static final TagPrefixEntry toolHeadMace = InfinityRegistrate.tagPrefix("mace_head")
             .lang("%s Mace Head")
-            .materialAmount(GTValues.M*2)
+            .materialAmount(GTValues.M * 2)
             .materialIconType(InfinityMaterialIconType.toolHeadMace)
             .unificationEnabled(true)
             .enableRecycling()
@@ -220,7 +223,7 @@ public class InfinityTagPrefix {
 
     public static final TagPrefixEntry toolHeadMiningHammer = InfinityRegistrate.tagPrefix("mining_hammer_head")
             .lang("%s Mining Hammer Head")
-            .materialAmount(GTValues.M*2)
+            .materialAmount(GTValues.M * 2)
             .materialIconType(InfinityMaterialIconType.toolHeadMiningHammer)
             .unificationEnabled(true)
             .enableRecycling()
@@ -231,7 +234,7 @@ public class InfinityTagPrefix {
 
     public static final TagPrefixEntry toolHeadSpade = InfinityRegistrate.tagPrefix("spade_head")
             .lang("%s Spade Head")
-            .materialAmount(GTValues.M*2)
+            .materialAmount(GTValues.M * 2)
             .materialIconType(InfinityMaterialIconType.toolHeadSpade)
             .unificationEnabled(true)
             .enableRecycling()
@@ -377,20 +380,26 @@ public class InfinityTagPrefix {
             .register();
 
     public static void modifyExistingTagPrefixes() {
-        TagPrefix.toolHeadBuzzSaw.value().materialAmount(GTValues.M*2);
+        TagPrefix.toolHeadBuzzSaw.value().materialAmount(GTValues.M * 2);
         TagPrefix.toolHeadScrewdriver.value().materialAmount(GTValues.M);
-        TagPrefix.toolHeadWrench.value().materialAmount(GTValues.M*2);
-        TagPrefix.toolHeadWireCutter.value().materialAmount(GTValues.M*2);
+        TagPrefix.toolHeadWrench.value().materialAmount(GTValues.M * 2);
+        TagPrefix.toolHeadWireCutter.value().materialAmount(GTValues.M * 2);
 
         TagPrefix.toolHeadWrench.value().secondaryMaterials().clear();
         TagPrefix.toolHeadWireCutter.value().secondaryMaterials().clear();
 
-        TagPrefix.toolHeadBuzzSaw.value().generationCondition(TagPrefix.toolHeadBuzzSaw.value().generationCondition().or(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_BUZZSAW_BLADE)));
-        TagPrefix.toolHeadChainsaw.value().generationCondition(TagPrefix.toolHeadChainsaw.value().generationCondition().or(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_CHAINSAW_HEAD)));
-        TagPrefix.toolHeadDrill.value().generationCondition(TagPrefix.toolHeadDrill.value().generationCondition().or(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_DRILL_HEAD)));
-        TagPrefix.toolHeadScrewdriver.value().generationCondition(TagPrefix.toolHeadScrewdriver.value().generationCondition().or(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_SCREWDRIVER_HEAD)));
-        TagPrefix.toolHeadWrench.value().generationCondition(TagPrefix.toolHeadWrench.value().generationCondition().or(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_WRENCH_HEAD)));
-        TagPrefix.toolHeadWireCutter.value().generationCondition(TagPrefix.toolHeadWireCutter.value().generationCondition().or(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_WIRE_CUTTER_HEAD)));
+        TagPrefix.toolHeadBuzzSaw.value().generationCondition(TagPrefix.toolHeadBuzzSaw.value().generationCondition()
+                .or(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_BUZZSAW_BLADE)));
+        TagPrefix.toolHeadChainsaw.value().generationCondition(TagPrefix.toolHeadChainsaw.value().generationCondition()
+                .or(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_CHAINSAW_HEAD)));
+        TagPrefix.toolHeadDrill.value().generationCondition(
+                TagPrefix.toolHeadDrill.value().generationCondition().or(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_DRILL_HEAD)));
+        TagPrefix.toolHeadScrewdriver.value().generationCondition(TagPrefix.toolHeadScrewdriver.value().generationCondition()
+                .or(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_SCREWDRIVER_HEAD)));
+        TagPrefix.toolHeadWrench.value().generationCondition(
+                TagPrefix.toolHeadWrench.value().generationCondition().or(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_WRENCH_HEAD)));
+        TagPrefix.toolHeadWireCutter.value().generationCondition(TagPrefix.toolHeadWireCutter.value().generationCondition()
+                .or(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_WIRE_CUTTER_HEAD)));
 
         // Add Tags to existing tag prefixes
         // This is bad and uses internal API

@@ -1,19 +1,22 @@
 package net.terrafirmainfinity.core.common.cover;
 
+import net.terrafirmainfinity.core.common.data.InfinityMaps;
+
 import com.gregtechceu.gtceu.api.capability.ICoverable;
 import com.gregtechceu.gtceu.api.cover.CoverBehavior;
 import com.gregtechceu.gtceu.api.cover.CoverDefinition;
 import com.gregtechceu.gtceu.api.machine.ConditionalSubscriptionHandler;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.terrafirmainfinity.core.common.data.InfinityMaps;
 
 public class AirVentCover extends CoverBehavior {
+
     @SaveField
     protected FluidStack dimensionAir;
 
@@ -62,7 +65,7 @@ public class AirVentCover extends CoverBehavior {
     }
 
     protected void update() {
-        if (coverHolder.getOffsetTimer() % 20 != 0 ) {
+        if (coverHolder.getOffsetTimer() % 20 != 0) {
             return;
         }
 

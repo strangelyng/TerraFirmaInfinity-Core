@@ -1,6 +1,8 @@
 package net.terrafirmainfinity.core.integration.emi;
 
 public class HotSpringsDictionary {
+
+    // spotless:off
     public static final OreVeinInfoRecipe[] RECIPES = {
             new OreVeinInfoRecipe("epithermal_calcite", "minecraft:overworld",
                     0, 0.25, -144, -5, 0, 0, 5, false, true, false, 0,
@@ -66,4 +68,5 @@ public class HotSpringsDictionary {
                     null, null, null, null,
                     new String[] {"tfinfinity.ore_vein.hot_springs.emi.0", "tfinfinity.ore_vein.hot_springs.emi.1" }),
     };
+    // spotless:on
 }

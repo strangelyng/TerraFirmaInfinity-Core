@@ -1,13 +1,9 @@
 package net.terrafirmainfinity.core.common.machine.part;
 
-import brachy.modularui.factory.PosGuiData;
-import brachy.modularui.screen.UISettings;
-import brachy.modularui.value.sync.BooleanSyncValue;
-import brachy.modularui.value.sync.PanelSyncManager;
-import brachy.modularui.widget.ParentWidget;
-import brachy.modularui.widgets.slot.ItemSlot;
-import brachy.modularui.widgets.slot.ModularSlot;
-import brachy.modularui.widgets.slot.SlotGroup;
+import net.terrafirmainfinity.core.common.InfinityItems;
+import net.terrafirmainfinity.core.common.item.behavior.ElectrodeBehavior;
+import net.terrafirmainfinity.core.common.ui.InfinityGuiTextures;
+
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
@@ -28,14 +24,22 @@ import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
 import com.gregtechceu.gtceu.utils.GTUtil;
 import com.gregtechceu.gtceu.utils.ISubscription;
+
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
-import net.terrafirmainfinity.core.common.InfinityItems;
-import net.terrafirmainfinity.core.common.item.behavior.ElectrodeBehavior;
-import net.terrafirmainfinity.core.common.ui.InfinityGuiTextures;
+
+import brachy.modularui.factory.PosGuiData;
+import brachy.modularui.screen.UISettings;
+import brachy.modularui.value.sync.BooleanSyncValue;
+import brachy.modularui.value.sync.PanelSyncManager;
+import brachy.modularui.widget.ParentWidget;
+import brachy.modularui.widgets.slot.ItemSlot;
+import brachy.modularui.widgets.slot.ModularSlot;
+import brachy.modularui.widgets.slot.SlotGroup;
 import org.jetbrains.annotations.Nullable;
 
 public class ElectrodeHolderPartMachine extends TieredPartMachine implements IMuiMachine {
+
     @SaveField
     public final NotifiableItemStackHandler inventory;
     @SaveField
@@ -133,7 +137,7 @@ public class ElectrodeHolderPartMachine extends TieredPartMachine implements IMu
 
     public @Nullable EnergyStack getRecipeInputEUt() {
         if (isMachineWorking() && getControllers().first() instanceof WorkableElectricMultiblockMachine electricMachine) {
-            @Nullable GTRecipe recipe = electricMachine.getRecipeLogic().getLastRecipe();
+            GTRecipe recipe = electricMachine.getRecipeLogic().getLastRecipe();
             if (recipe != null) {
                 return recipe.getInputEUt();
             }
@@ -159,7 +163,7 @@ public class ElectrodeHolderPartMachine extends TieredPartMachine implements IMu
     @Override
     public void buildMainUI(ParentWidget<?> mainWidget, PosGuiData guiData, PanelSyncManager syncManager, UISettings settings) {
         var slot = new ItemSlot().slot(new ModularSlot(inventory.storage, 0)
-                        .slotGroup(new SlotGroup("electrode", 1)))
+                .slotGroup(new SlotGroup("electrode", 1)))
                 .background(GTGuiTextures.SLOT, InfinityGuiTextures.ELECTRODE_OVERLAY_1)
                 .center();
 

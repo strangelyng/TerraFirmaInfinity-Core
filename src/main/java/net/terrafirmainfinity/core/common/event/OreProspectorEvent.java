@@ -3,10 +3,14 @@
  * A copy of the license can be found here:
  * https://www.gnu.org/licenses/lgpl-3.0.en.html
  */
-
 package net.terrafirmainfinity.core.common.event;
 
+import net.terrafirmainfinity.core.InfinityCore;
+import net.terrafirmainfinity.core.common.data.tag.InfinityItemTags;
+import net.terrafirmainfinity.core.config.InfinityConfig;
+
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
@@ -17,9 +21,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.terrafirmainfinity.core.InfinityCore;
-import net.terrafirmainfinity.core.common.data.tag.InfinityItemTags;
-import net.terrafirmainfinity.core.config.InfinityConfig;
+
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Unmodifiable;
@@ -28,6 +30,7 @@ import java.util.List;
 
 @EventBusSubscriber(modid = InfinityCore.MOD_ID)
 public class OreProspectorEvent {
+
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.@NotNull RightClickBlock event) {
         Player player = event.getEntity();
@@ -37,9 +40,9 @@ public class OreProspectorEvent {
         if (level.isClientSide())
             return;
 
-        boolean matchesTag = getWeakOreProspectorListHelper().stream().anyMatch(h -> held.is(h.getItemTag()))
-                || getNormalOreProspectorListHelper().stream().anyMatch(h -> held.is(h.getItemTag()))
-                || getAdvancedOreProspectorListHelper().stream().anyMatch(h -> held.is(h.getItemTag()));
+        boolean matchesTag = getWeakOreProspectorListHelper().stream().anyMatch(h -> held.is(h.getItemTag())) ||
+                getNormalOreProspectorListHelper().stream().anyMatch(h -> held.is(h.getItemTag())) ||
+                getAdvancedOreProspectorListHelper().stream().anyMatch(h -> held.is(h.getItemTag()));
 
         if (matchesTag) {
             BlockPos pos = event.getPos();
@@ -50,8 +53,7 @@ public class OreProspectorEvent {
             boolean isMachine = blockEntity instanceof MetaMachine;
 
             // Allow interactable entities (item frames, armor stands, tool racks, etc.)
-            boolean hasEntityTarget = event.getEntity() != null
-                    && player.pick(5.0D, 0.0F, false) instanceof EntityHitResult;
+            boolean hasEntityTarget = event.getEntity() != null && player.pick(5.0D, 0.0F, false) instanceof EntityHitResult;
 
             // Determines which events should be canceled
             boolean shouldCancel = (!hasEntityTarget && !isMachine && !isContainer) || player.isCrouching();

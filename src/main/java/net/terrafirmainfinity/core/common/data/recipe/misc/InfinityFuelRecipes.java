@@ -1,7 +1,8 @@
 package net.terrafirmainfinity.core.common.data.recipe.misc;
 
-import net.minecraft.data.recipes.RecipeOutput;
 import net.terrafirmainfinity.core.InfinityCore;
+
+import net.minecraft.data.recipes.RecipeOutput;
 
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
 import static net.terrafirmainfinity.core.common.data.InfinityRecipeTypes.LIQUID_FUEL_RECIPES;

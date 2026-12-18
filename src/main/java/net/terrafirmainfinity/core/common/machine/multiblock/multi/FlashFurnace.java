@@ -1,5 +1,8 @@
 package net.terrafirmainfinity.core.common.machine.multiblock.multi;
 
+import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
+import net.terrafirmainfinity.core.common.machine.multiblock.FlashFurnaceMachine;
+
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
@@ -10,8 +13,6 @@ import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
-import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
-import net.terrafirmainfinity.core.common.machine.multiblock.FlashFurnaceMachine;
 
 import java.util.Comparator;
 
@@ -19,6 +20,8 @@ import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
 public class FlashFurnace {
+
+    // spotless:off
     /**
      * More Intuitive Slices
      *  return MultiblockPatternBuilder.start(RelativeDirection.FRONT, RelativeDirection.UP, RelativeDirection.RIGHT)
@@ -26,6 +29,7 @@ public class FlashFurnace {
      *      .slice("BBBBBB", "IPPPPC", "IPICPC", "IPIMMM", "IPI   ")
      *      .slice(" BBBBB", " ICCCC", " I CSC", " I MMM", " I    ")
      */
+    // spotless:on
 
     public static final MachineEntry<MultiblockMachineDefinition> FLASH_FURNACE = InfinityRegistrate
             .multiblock("flash_furnace", FlashFurnaceMachine::new)
@@ -59,10 +63,8 @@ public class FlashFurnace {
                                 .and(maintenance))
                         .where('M', casingPredicate.and(
                                 maintenance.and(
-                                    muffler.xor(
-                                            abilities(PartAbility.EXPORT_FLUIDS_1X)
-                                    ).setExactLimit(1)
-                                )))
+                                        muffler.xor(
+                                                abilities(PartAbility.EXPORT_FLUIDS_1X)).setExactLimit(1))))
                         .where('P', blocks(GTBlocks.CASING_STEEL_PIPE.get()))
                         .where('F', frames(GTMaterials.Steel))
                         .where(' ', MultiPredicate.any())

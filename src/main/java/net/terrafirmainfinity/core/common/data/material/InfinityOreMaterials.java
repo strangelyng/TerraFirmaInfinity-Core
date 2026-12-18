@@ -11,6 +11,7 @@ import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 import static net.terrafirmainfinity.core.common.data.material.InfinityMaterials.*;
 
 public class InfinityOreMaterials {
+
     public static void register() {
         // Rock Materials
         FelsicIgneous = InfinityRegistrate.material("felsic_igneous", builder -> builder

@@ -1,10 +1,10 @@
 package net.terrafirmainfinity.core.common.machine.trait;
 
-import brachy.modularui.api.drawable.Text;
-import brachy.modularui.value.sync.BooleanSyncValue;
-import brachy.modularui.value.sync.IntSyncValue;
-import brachy.modularui.value.sync.PanelSyncManager;
-import brachy.modularui.widgets.TextWidget;
+import net.terrafirmainfinity.core.common.machine.multiblock.WorkableFueledElectricMultiblockMachine;
+import net.terrafirmainfinity.core.common.machine.multiblock.multi.IFueledMultiblock;
+import net.terrafirmainfinity.core.common.machine.part.FuelHatchPartMachine;
+import net.terrafirmainfinity.core.common.machine.part.FuelPartMachine;
+
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.TickableSubscription;
 import com.gregtechceu.gtceu.api.machine.trait.feature.IRecipeLogicModifierTrait;
@@ -13,19 +13,23 @@ import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.material.Fluid;
-import net.terrafirmainfinity.core.common.machine.multiblock.WorkableFueledElectricMultiblockMachine;
-import net.terrafirmainfinity.core.common.machine.multiblock.multi.IFueledMultiblock;
-import net.terrafirmainfinity.core.common.machine.part.FuelHatchPartMachine;
-import net.terrafirmainfinity.core.common.machine.part.FuelPartMachine;
+
+import brachy.modularui.api.drawable.Text;
+import brachy.modularui.value.sync.BooleanSyncValue;
+import brachy.modularui.value.sync.IntSyncValue;
+import brachy.modularui.value.sync.PanelSyncManager;
+import brachy.modularui.widgets.TextWidget;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
 public class FuelTrait extends MultiblockMachineTrait implements IRecipeLogicModifierTrait {
+
     @Nullable
     protected FuelPartMachine<?> fuelInput;
 
@@ -216,11 +220,11 @@ public class FuelTrait extends MultiblockMachineTrait implements IRecipeLogicMod
         IntSyncValue burnTime = syncManager.getOrCreateSyncHandler("burnTime", IntSyncValue.class,
                 () -> new IntSyncValue(fuelTrait::getBurnTime));
         return Text.dynamic(() -> {
-                    Component time = Component.literal(FormattingUtil.formatTime(burnTime.getIntValue()))
-                            .withStyle(ChatFormatting.YELLOW);
-                    return Component.translatable("tfinfinity.multiblock.burn_time", time)
-                            .withStyle(ChatFormatting.GRAY);
-                }).asWidget()
+            Component time = Component.literal(FormattingUtil.formatTime(burnTime.getIntValue()))
+                    .withStyle(ChatFormatting.YELLOW);
+            return Component.translatable("tfinfinity.multiblock.burn_time", time)
+                    .withStyle(ChatFormatting.GRAY);
+        }).asWidget()
                 .setEnabledIf(widget -> !liquidFueled.getBoolValue());
     }
 
@@ -232,16 +236,16 @@ public class FuelTrait extends MultiblockMachineTrait implements IRecipeLogicMod
         IntSyncValue fuelConsumption = syncManager.getOrCreateSyncHandler("fuelConsumption", IntSyncValue.class,
                 () -> new IntSyncValue(fuelTrait::getFuelConsumption));
         return Text.dynamic(() -> {
-                    Component amount = Component.literal(FormattingUtil.formatNumbers(fuelConsumption.getIntValue()))
-                            .withStyle(ChatFormatting.WHITE);
-                    Component rate = Component.literal(FormattingUtil.formatNumbers(fuelDuration.getIntValue()))
-                            .withStyle(ChatFormatting.WHITE);
+            Component amount = Component.literal(FormattingUtil.formatNumbers(fuelConsumption.getIntValue()))
+                    .withStyle(ChatFormatting.WHITE);
+            Component rate = Component.literal(FormattingUtil.formatNumbers(fuelDuration.getIntValue()))
+                    .withStyle(ChatFormatting.WHITE);
 
-                    String type = liquidFueled.getBoolValue() ? "hatch" : "bus";
+            String type = liquidFueled.getBoolValue() ? "hatch" : "bus";
 
-                    return Component.translatable("tfinfinity.multiblock.fuel_rate." + type, amount, rate)
-                            .withStyle(ChatFormatting.GRAY);
-                }).asWidget()
+            return Component.translatable("tfinfinity.multiblock.fuel_rate." + type, amount, rate)
+                    .withStyle(ChatFormatting.GRAY);
+        }).asWidget()
                 .setEnabledIf(widget -> (fuelConsumption.getIntValue() > 0 && fuelDuration.getIntValue() > 0));
     }
 }

@@ -1,5 +1,8 @@
 package net.terrafirmainfinity.core.common.data.recipe;
 
+import net.terrafirmainfinity.core.common.data.item.InfinityToolTypes;
+import net.terrafirmainfinity.core.common.data.material.InfinityMaterialFlags;
+
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import com.gregtechceu.gtceu.api.capability.IElectricItem;
@@ -15,16 +18,17 @@ import com.gregtechceu.gtceu.common.data.GTMaterialItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
+
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.terrafirmainfinity.core.common.data.item.InfinityToolTypes;
-import net.terrafirmainfinity.core.common.data.material.InfinityMaterialFlags;
+
 import org.jetbrains.annotations.NotNull;
 
 import static com.gregtechceu.gtceu.data.recipe.generated.ToolRecipeHandler.powerUnitItems;
 
 public class InfinityToolRecipeHandler {
+
     public static void run(@NotNull RecipeOutput provider, @NotNull Material material) {
         ToolProperty property = material.getProperty(PropertyKey.TOOL);
         if (property == null) {
@@ -56,7 +60,7 @@ public class InfinityToolRecipeHandler {
                         'S', steelPlate);
 
                 addElectricToolRecipe(provider, toolPrefix,
-                        new GTToolType[]{GTToolType.DRILL_MV, GTToolType.DRILL_HV, GTToolType.DRILL_EV, GTToolType.DRILL_IV}, material);
+                        new GTToolType[] { GTToolType.DRILL_MV, GTToolType.DRILL_HV, GTToolType.DRILL_EV, GTToolType.DRILL_IV }, material);
             }
 
             if (material.hasFlag(InfinityMaterialFlags.GENERATE_CHAINSAW_HEAD)) {
@@ -69,28 +73,36 @@ public class InfinityToolRecipeHandler {
                         'R', steelRing);
 
                 addElectricToolRecipe(provider, toolPrefix,
-                        new GTToolType[]{InfinityToolTypes.CHAINSAW_MV, GTToolType.CHAINSAW_HV, InfinityToolTypes.CHAINSAW_EV, GTToolType.CHAINSAW_IV}, material);
+                        new GTToolType[] { InfinityToolTypes.CHAINSAW_MV, GTToolType.CHAINSAW_HV, InfinityToolTypes.CHAINSAW_EV,
+                                GTToolType.CHAINSAW_IV },
+                        material);
             }
 
             if (material.hasFlag(InfinityMaterialFlags.GENERATE_WRENCH_HEAD)) {
                 toolPrefix = TagPrefix.toolHeadWrench.value();
 
                 addElectricToolRecipe(provider, toolPrefix,
-                        new GTToolType[]{InfinityToolTypes.WRENCH_MV, GTToolType.WRENCH_HV, InfinityToolTypes.WRENCH_EV, GTToolType.WRENCH_IV}, material);
+                        new GTToolType[] { InfinityToolTypes.WRENCH_MV, GTToolType.WRENCH_HV, InfinityToolTypes.WRENCH_EV,
+                                GTToolType.WRENCH_IV },
+                        material);
             }
 
             if (material.hasFlag(InfinityMaterialFlags.GENERATE_WIRE_CUTTER_HEAD)) {
                 toolPrefix = TagPrefix.toolHeadWireCutter.value();
 
                 addElectricToolRecipe(provider, toolPrefix,
-                        new GTToolType[]{InfinityToolTypes.WIRE_CUTTER_MV, GTToolType.WIRE_CUTTER_HV, InfinityToolTypes.WIRE_CUTTER_EV, GTToolType.WIRE_CUTTER_IV}, material);
+                        new GTToolType[] { InfinityToolTypes.WIRE_CUTTER_MV, GTToolType.WIRE_CUTTER_HV, InfinityToolTypes.WIRE_CUTTER_EV,
+                                GTToolType.WIRE_CUTTER_IV },
+                        material);
             }
 
             if (material.hasFlag(InfinityMaterialFlags.GENERATE_BUZZSAW_BLADE)) {
                 toolPrefix = TagPrefix.toolHeadBuzzSaw.value();
 
                 addElectricToolRecipe(provider, toolPrefix,
-                        new GTToolType[]{InfinityToolTypes.BUZZSAW_MV, InfinityToolTypes.BUZZSAW_HV, InfinityToolTypes.BUZZSAW_EV, InfinityToolTypes.BUZZSAW_IV}, material);
+                        new GTToolType[] { InfinityToolTypes.BUZZSAW_MV, InfinityToolTypes.BUZZSAW_HV, InfinityToolTypes.BUZZSAW_EV,
+                                InfinityToolTypes.BUZZSAW_IV },
+                        material);
 
                 VanillaRecipeHelper.addShapedRecipe(provider, String.format("buzzsaw_blade_%s", material.getName()),
                         ChemicalHelper.get(toolPrefix, material),
@@ -110,7 +122,9 @@ public class InfinityToolRecipeHandler {
                 toolPrefix = TagPrefix.toolHeadScrewdriver.value();
 
                 addElectricToolRecipe(provider, toolPrefix,
-                        new GTToolType[]{InfinityToolTypes.SCREWDRIVER_MV, GTToolType.SCREWDRIVER_HV, InfinityToolTypes.SCREWDRIVER_EV, GTToolType.SCREWDRIVER_IV}, material);
+                        new GTToolType[] { InfinityToolTypes.SCREWDRIVER_MV, GTToolType.SCREWDRIVER_HV, InfinityToolTypes.SCREWDRIVER_EV,
+                                GTToolType.SCREWDRIVER_IV },
+                        material);
             }
         }
     }

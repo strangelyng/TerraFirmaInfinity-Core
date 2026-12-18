@@ -1,6 +1,14 @@
 package net.terrafirmainfinity.core.common;
 
-import com.eerussianguy.beneath.common.items.BeneathItems;
+import net.terrafirmainfinity.core.InfinityCore;
+import net.terrafirmainfinity.core.api.InfinityAPI;
+import net.terrafirmainfinity.core.common.data.InfinityCrucibleBlock;
+import net.terrafirmainfinity.core.common.data.InfinityTagPrefix;
+import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
+import net.terrafirmainfinity.core.common.data.block.LateriteBlock;
+import net.terrafirmainfinity.core.common.data.models.InfinityModels;
+import net.terrafirmainfinity.core.util.InfinityUtil;
+
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
@@ -11,9 +19,7 @@ import com.gregtechceu.gtceu.common.block.CoilBlock;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.models.GTModels;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
-import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.util.entry.BlockEntry;
-import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
+
 import net.dries007.tfc.TerraFirmaCraft;
 import net.dries007.tfc.client.TFCSounds;
 import net.dries007.tfc.common.TFCTags;
@@ -27,6 +33,7 @@ import net.dries007.tfc.common.blocks.soil.ConnectedGrassBlock;
 import net.dries007.tfc.common.component.TFCComponents;
 import net.dries007.tfc.common.items.TooltipBlockItem;
 import net.dries007.tfc.util.loot.ApplyStackSizeFunction;
+
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -44,20 +51,18 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.common.Tags;
-import net.terrafirmainfinity.core.InfinityCore;
-import net.terrafirmainfinity.core.api.InfinityAPI;
-import net.terrafirmainfinity.core.common.data.InfinityCrucibleBlock;
-import net.terrafirmainfinity.core.common.data.InfinityTagPrefix;
-import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
-import net.terrafirmainfinity.core.common.data.block.LateriteBlock;
-import net.terrafirmainfinity.core.common.data.models.InfinityModels;
-import net.terrafirmainfinity.core.util.InfinityUtil;
+
+import com.eerussianguy.beneath.common.items.BeneathItems;
+import com.tterrag.registrate.providers.DataGenContext;
+import com.tterrag.registrate.util.entry.BlockEntry;
+import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 
 import java.util.Locale;
 
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
 public class InfinityBlocks {
+
     static {
         InfinityRegistrate.creativeModeTab(() -> InfinityCore.INFINITY_CREATIVE_TAB);
     }
@@ -75,7 +80,8 @@ public class InfinityBlocks {
             .register();
 
     // Machine Casing Blocks
-    public static final BlockEntry<Block> CASING_STEEL_BRICKS = createCasingBlock("hp_steam_machine_casing", "High Pressure Steam Machine Casing",
+    public static final BlockEntry<Block> CASING_STEEL_BRICKS = createCasingBlock("hp_steam_machine_casing",
+            "High Pressure Steam Machine Casing",
             InfinityCore.id("block/casings/solid/machine_casing_steel_plated_bricks"));
 
     public static final BlockEntry<Block> CASING_LEAD_BRICKS = createCasingBlock("dwarven_machine_casing",
@@ -111,15 +117,15 @@ public class InfinityBlocks {
                 prov.simpleBlock(ctx.getEntry(), prov.models().cubeBottomTop(ctx.getName(),
                         InfinityCore.id("block/casings/unique/electrode_assembly"),
                         GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
-                        GTCEu.id("block/casings/solid/machine_casing_solid_steel")
-                ));
+                        GTCEu.id("block/casings/solid/machine_casing_solid_steel")));
             });
 
     private static BlockEntry<Block> createCasingBlock(String name, ResourceLocation texture) {
         return createCasingBlock(name, null, texture);
     }
 
-    private static BlockEntry<Block> createCasingBlock(String name, NonNullBiConsumer<DataGenContext<Block, ? extends Block>, GTBlockstateProvider> modelProvider) {
+    private static BlockEntry<Block> createCasingBlock(String name,
+                                                       NonNullBiConsumer<DataGenContext<Block, ? extends Block>, GTBlockstateProvider> modelProvider) {
         return createCasingBlock(name, null, modelProvider);
     }
 
@@ -140,7 +146,8 @@ public class InfinityBlocks {
         return builder.register();
     }
 
-    private static BlockEntry<Block> createCasingBlock(String name, String lang, NonNullBiConsumer<DataGenContext<Block, ? extends Block>, GTBlockstateProvider> modelProvider) {
+    private static BlockEntry<Block> createCasingBlock(String name, String lang,
+                                                       NonNullBiConsumer<DataGenContext<Block, ? extends Block>, GTBlockstateProvider> modelProvider) {
         var builder = InfinityRegistrate
                 .block(name, Block::new);
 
@@ -159,7 +166,6 @@ public class InfinityBlocks {
 
     // Coils
 
-
     private static BlockEntry<CoilBlock> createCoilBlock(ICoilType coilType) {
         BlockEntry<CoilBlock> coilBlock = InfinityRegistrate
                 .block("%s_coil_block".formatted(coilType.getName()), p -> new CoilBlock(p, coilType))
@@ -176,7 +182,8 @@ public class InfinityBlocks {
 
     // Crucibles
 
-    public static final BlockEntry<InfinityCrucibleBlock> ALUMINA_CRUCIBLE = createCrucibleBlock(InfinityCrucibleBlock.CrucibleType.ALUMINA);
+    public static final BlockEntry<InfinityCrucibleBlock> ALUMINA_CRUCIBLE = createCrucibleBlock(
+            InfinityCrucibleBlock.CrucibleType.ALUMINA);
 
     private static BlockEntry<InfinityCrucibleBlock> createCrucibleBlock(ICrucibleType crucibleType) {
         BlockEntry<InfinityCrucibleBlock> crucibleBlock = InfinityRegistrate
@@ -189,21 +196,19 @@ public class InfinityBlocks {
                         crucibleType))
                 .initialProperties(TFCBlocks.CRUCIBLE::get)
                 .loot((table, block) -> table.add(block, LootTable.lootTable()
-                                .withPool(table.applyExplosionCondition(
-                                        block,
-                                        LootPool.lootPool()
-                                                .setRolls(ConstantValue.exactly(1.0F))
-                                                .add(
-                                                        LootItem.lootTableItem(block)
-                                                            .apply(
-                                                                    CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
-                                                                            .include(DataComponents.CUSTOM_NAME)
-                                                                            .include(TFCComponents.CRUCIBLE.get())
-                                                            )
-                                                            .apply(
-                                                                    ApplyStackSizeFunction.simpleBuilder(ApplyStackSizeFunction::new)
-                                                            ))
-                                ))))
+                        .withPool(table.applyExplosionCondition(
+                                block,
+                                LootPool.lootPool()
+                                        .setRolls(ConstantValue.exactly(1.0F))
+                                        .add(
+                                                LootItem.lootTableItem(block)
+                                                        .apply(
+                                                                CopyComponentsFunction
+                                                                        .copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                                                        .include(DataComponents.CUSTOM_NAME)
+                                                                        .include(TFCComponents.CRUCIBLE.get()))
+                                                        .apply(
+                                                                ApplyStackSizeFunction.simpleBuilder(ApplyStackSizeFunction::new)))))))
                 .addLayer(() -> RenderType::cutoutMipped)
                 .tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .tag(TFCTags.Blocks.THERMOMETER_READABLE, TFCTags.Blocks.CHARCOAL_FORGE_INVISIBLE)
@@ -215,7 +220,6 @@ public class InfinityBlocks {
         InfinityAPI.CRUCIBLES.put(crucibleType, crucibleBlock);
         return crucibleBlock;
     }
-
 
     // Laterites
     public static final BlockEntry<LateriteBlock> BAUXITE_SOIL = createLateriteDirtBlock("bauxite", MapColor.TERRACOTTA_PINK);
@@ -229,41 +233,46 @@ public class InfinityBlocks {
 
     private static BlockEntry<LateriteBlock> createLateriteDirtBlock(String material, MapColor color) {
         return InfinityRegistrate
-                .block("laterite/" + material, p ->
-                        new LateriteBlock(BlockBehaviour.Properties.of().mapColor(color).strength(3.0F).sound(SoundType.GRAVEL),
+                .block("laterite/" + material,
+                        p -> new LateriteBlock(BlockBehaviour.Properties.of().mapColor(color).strength(3.0F).sound(SoundType.GRAVEL),
                                 () -> BuiltInRegistries.BLOCK.get(InfinityCore.id("laterite/" + material + "_grass"))))
                 .lang("Laterite " + InfinityUtil.capitalize(material))
-                .blockstate((ctx, prov) ->
-                        prov.simpleBlock(ctx.get(), prov.models().cubeAll("block/" + ctx.getName(),
-                                InfinityCore.id("block/" + ctx.getName()))))
+                .blockstate((ctx, prov) -> prov.simpleBlock(ctx.get(), prov.models().cubeAll("block/" + ctx.getName(),
+                        InfinityCore.id("block/" + ctx.getName()))))
                 .tag(BlockTags.MINEABLE_WITH_SHOVEL, TFCTags.Blocks.CAN_LANDSLIDE,
-                        TFCTags.Blocks.GRASS_PLANTABLE_ON, TFCTags.Blocks.BUSH_PLANTABLE_ON, TFCTags.Blocks.DRY_PLANT_PLANTABLE_ON, TFCTags.Blocks.SPREADING_FRUIT_GROWS_ON)
+                        TFCTags.Blocks.GRASS_PLANTABLE_ON, TFCTags.Blocks.BUSH_PLANTABLE_ON, TFCTags.Blocks.DRY_PLANT_PLANTABLE_ON,
+                        TFCTags.Blocks.SPREADING_FRUIT_GROWS_ON)
                 .item(BlockItem::new)
-                .model((ctx, prov) ->
-                        prov.withExistingParent("item/" + ctx.getName(), InfinityCore.id("block/" + ctx.getName())))
+                .model((ctx, prov) -> prov.withExistingParent("item/" + ctx.getName(), InfinityCore.id("block/" + ctx.getName())))
                 .build().register();
     }
 
     private static BlockEntry<ConnectedGrassBlock> createLateriteGrassBlock(String material, BlockEntry<? extends Block> dirtBlock) {
         return InfinityRegistrate
-                .block("laterite/" + material + "_grass", p ->
-                        new ConnectedGrassBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).randomTicks().strength(3.0F).sound(SoundType.GRASS), dirtBlock, null, null))
+                .block("laterite/" + material + "_grass",
+                        p -> new ConnectedGrassBlock(
+                                BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).randomTicks().strength(3.0F).sound(SoundType.GRASS),
+                                dirtBlock, null, null))
                 .lang("Laterite " + InfinityUtil.capitalize(material) + " Grass")
                 .blockstate(InfinityModels.createTFCConnectedGrassModel())
                 .addLayer(() -> RenderType::cutoutMipped)
                 .tag(BlockTags.MINEABLE_WITH_SHOVEL, TFCTags.Blocks.CAN_LANDSLIDE,
-                        TFCTags.Blocks.GRASS_PLANTABLE_ON, TFCTags.Blocks.BUSH_PLANTABLE_ON, TFCTags.Blocks.DRY_PLANT_PLANTABLE_ON, TFCTags.Blocks.SPREADING_FRUIT_GROWS_ON)
+                        TFCTags.Blocks.GRASS_PLANTABLE_ON, TFCTags.Blocks.BUSH_PLANTABLE_ON, TFCTags.Blocks.DRY_PLANT_PLANTABLE_ON,
+                        TFCTags.Blocks.SPREADING_FRUIT_GROWS_ON)
                 .loot((ctx, prov) -> ctx.dropOther(prov, dirtBlock))
                 .item(BlockItem::new)
-                .model((ctx, prov) ->
-                        prov.withExistingParent("item/" + ctx.getName(), ResourceLocation.fromNamespaceAndPath(TerraFirmaCraft.MOD_ID, "item/grass_inv"))
-                                .texture("block", InfinityCore.id("block/" + ctx.getName().replace("_grass", ""))))
+                .model((ctx, prov) -> prov
+                        .withExistingParent("item/" + ctx.getName(),
+                                ResourceLocation.fromNamespaceAndPath(TerraFirmaCraft.MOD_ID, "item/grass_inv"))
+                        .texture("block", InfinityCore.id("block/" + ctx.getName().replace("_grass", ""))))
                 .build().register();
     }
 
     // Ore Blocks
     public static BlockEntry<ExtendedBlock> ANTHRACITE = InfinityRegistrate
-            .block("anthracite", p -> new ExtendedBlock(ExtendedProperties.of().mapColor(MapColor.TERRACOTTA_BLACK).strength(6.0F).sound(TFCSounds.CHARCOAL).requiresCorrectToolForDrops().flammable(5, 120)))
+            .block("anthracite",
+                    p -> new ExtendedBlock(ExtendedProperties.of().mapColor(MapColor.TERRACOTTA_BLACK).strength(6.0F)
+                            .sound(TFCSounds.CHARCOAL).requiresCorrectToolForDrops().flammable(5, 120)))
             .tag(BlockTags.MINEABLE_WITH_PICKAXE, Tags.Blocks.ORES)
             .loot((ctx, prov) -> ctx.dropOther(prov, BeneathItems.CURSECOAL))
             .item(BlockItem::new)

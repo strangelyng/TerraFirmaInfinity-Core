@@ -10,6 +10,7 @@ import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 import static net.terrafirmainfinity.core.common.data.material.InfinityMaterials.*;
 
 public class InfinityCompoundMaterials {
+
     public static void register() {
         Alumina = InfinityRegistrate.material("alumina", builder -> builder
                 .dust()
@@ -33,8 +34,8 @@ public class InfinityCompoundMaterials {
 
         ChromiumOxide = InfinityRegistrate.material("chromium_oxide", builder -> builder
                 .dust()
-//                .color(0x5F853B)
-//                .secondaryColor(0x354733)
+                // .color(0x5F853B)
+                // .secondaryColor(0x354733)
                 .colorAverage()
                 .components(Chromium, 2, Oxygen, 3)
                 .flags(DISABLE_DECOMPOSITION));
@@ -43,13 +44,13 @@ public class InfinityCompoundMaterials {
                 .gas(new FluidBuilder().attribute(FluidAttributes.ACID))
                 .components(Hydrogen, 1, Chlorine, 1)
                 .colorAverage());
-                // TODO Hazard?
+        // TODO Hazard?
 
         HydrogenFluoride = InfinityRegistrate.material("hydrogen_fluoride", builder -> builder // TODO: Is this stupid?
                 .gas(new FluidBuilder().attribute(FluidAttributes.ACID))
                 .components(Hydrogen, 1, Fluorine, 1)
                 .colorAverage());
-                // TODO Hazard?);
+        // TODO Hazard?);
 
         // Infinity Organic Chemistry Materials
         Bakelite = InfinityRegistrate.material("bakelite", builder -> builder

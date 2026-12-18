@@ -1,16 +1,37 @@
 package net.terrafirmainfinity.core;
 
+import net.terrafirmainfinity.core.api.InfinityAPI;
+import net.terrafirmainfinity.core.client.InfinityCoreClient;
+import net.terrafirmainfinity.core.common.InfinityBlocks;
+import net.terrafirmainfinity.core.common.InfinityItems;
+import net.terrafirmainfinity.core.common.InfinityParticles;
+import net.terrafirmainfinity.core.common.data.*;
+import net.terrafirmainfinity.core.common.data.InfinityCoreDatagen;
+import net.terrafirmainfinity.core.common.data.material.InfinityElements;
+import net.terrafirmainfinity.core.common.data.material.InfinityMaterialFlags;
+import net.terrafirmainfinity.core.common.data.material.InfinityMaterialIconSet;
+import net.terrafirmainfinity.core.common.data.material.InfinityMaterials;
+import net.terrafirmainfinity.core.common.machine.InfinityMulti;
+import net.terrafirmainfinity.core.common.network.packets.OreHighlightPacket;
+import net.terrafirmainfinity.core.common.network.packets.OreHighlightVeinPacket;
+import net.terrafirmainfinity.core.config.InfinityConfig;
+import net.terrafirmainfinity.core.integration.create.CustomArmInteractionPoints;
+
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
 import com.gregtechceu.gtceu.api.events.ContentModificationEvent;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
-import com.tterrag.registrate.util.entry.RegistryEntry;
+
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.dries007.tfc.common.blocks.TFCBlocks;
-import net.minecraft.core.registries.Registries;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
-import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -18,35 +39,14 @@ import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.RegisterEvent;
-import net.terrafirmainfinity.core.api.InfinityAPI;
-import net.terrafirmainfinity.core.client.InfinityCoreClient;
-import net.terrafirmainfinity.core.common.InfinityBlocks;
-import net.terrafirmainfinity.core.common.InfinityItems;
-import net.terrafirmainfinity.core.common.InfinityParticles;
-import net.terrafirmainfinity.core.common.data.*;
-import net.terrafirmainfinity.core.common.data.material.InfinityElements;
-import net.terrafirmainfinity.core.common.data.material.InfinityMaterialIconSet;
-import net.terrafirmainfinity.core.common.data.material.InfinityMaterialFlags;
-import net.terrafirmainfinity.core.common.data.material.InfinityMaterials;
-import net.terrafirmainfinity.core.common.data.InfinityCoreDatagen;
-import net.terrafirmainfinity.core.common.machine.InfinityMulti;
-import net.terrafirmainfinity.core.common.network.packets.OreHighlightPacket;
-import net.terrafirmainfinity.core.common.network.packets.OreHighlightVeinPacket;
-import net.terrafirmainfinity.core.config.InfinityConfig;
-import net.terrafirmainfinity.core.integration.create.CustomArmInteractionPoints;
-import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
-
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import com.tterrag.registrate.util.entry.RegistryEntry;
+import org.slf4j.Logger;
 
 @Mod(InfinityCore.MOD_ID)
 public class InfinityCore {
-//    private static boolean didRunRegistration = false;
+    // private static boolean didRunRegistration = false;
 
     public static final String MOD_ID = "tfinfinity";
     public static final Logger LOGGER = LogUtils.getLogger();
@@ -83,14 +83,12 @@ public class InfinityCore {
         registrar.playToClient(
                 OreHighlightPacket.TYPE,
                 OreHighlightPacket.CODEC,
-                OreHighlightPacket::handle
-        );
+                OreHighlightPacket::handle);
 
         registrar.playToClient(
                 OreHighlightVeinPacket.TYPE,
                 OreHighlightVeinPacket.CODEC,
-                OreHighlightVeinPacket::handle
-        );
+                OreHighlightVeinPacket::handle);
     }
 
     /**
@@ -101,8 +99,8 @@ public class InfinityCore {
      */
     @SubscribeEvent
     public void onRegisterEvent(RegisterEvent event) {
-//        if (didRunRegistration) return;
-//        didRunRegistration = true;
+        // if (didRunRegistration) return;
+        // didRunRegistration = true;
 
         InfinityElements.init();
         InfinityMaterialIconSet.init();
@@ -151,17 +149,14 @@ public class InfinityCore {
     }
 
     @SubscribeEvent
-    public void registerCapabilities(RegisterCapabilitiesEvent event) {
-
-    }
+    public void registerCapabilities(RegisterCapabilitiesEvent event) {}
 
     @SubscribeEvent
     public void addBlocksToBlockEntityType(BlockEntityTypeAddBlocksEvent event) {
         // Crucibles
         event.modify(
                 TFCBlockEntities.CRUCIBLE.get(),
-                InfinityBlocks.ALUMINA_CRUCIBLE.get()
-        );
+                InfinityBlocks.ALUMINA_CRUCIBLE.get());
     }
 
     public static ResourceLocation id(String path) {

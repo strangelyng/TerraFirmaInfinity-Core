@@ -1,5 +1,11 @@
 package net.terrafirmainfinity.core.common.machine.multiblock.multi;
 
+import net.terrafirmainfinity.core.InfinityCore;
+import net.terrafirmainfinity.core.common.InfinityBlocks;
+import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
+import net.terrafirmainfinity.core.common.machine.multiblock.WorkableFueledElectricMultiblockMachine;
+import net.terrafirmainfinity.core.common.machine.part.InfinityPartAbility;
+
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
@@ -15,17 +21,14 @@ import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
+
 import net.minecraft.network.chat.Component;
-import net.terrafirmainfinity.core.InfinityCore;
-import net.terrafirmainfinity.core.common.InfinityBlocks;
-import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
-import net.terrafirmainfinity.core.common.machine.multiblock.WorkableFueledElectricMultiblockMachine;
-import net.terrafirmainfinity.core.common.machine.part.InfinityPartAbility;
 
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
 public class RotaryKiln {
+
     public static final MachineEntry<MultiblockMachineDefinition> ROTARY_KILN = InfinityRegistrate
             .multiblock("rotary_kiln", WorkableFueledElectricMultiblockMachine::new)
             .rotationState(RotationState.NON_Y_AXIS)
@@ -36,7 +39,8 @@ public class RotaryKiln {
                 MultiPredicate casingPredicate = blocks(InfinityBlocks.CASING_STEEL_BRICKS.get());
                 MultiPredicate maintenance = autoAbilities(true, false, false).setExactLimit(1);
                 MultiPredicate energyPredicate = abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2);
-                MultiPredicate fuelPredicate = abilities(InfinityPartAbility.FUEL_HATCH).setMaxGlobalLimited(1).xor(abilities(InfinityPartAbility.FUEL_BUS)).setMaxGlobalLimited(1);
+                MultiPredicate fuelPredicate = abilities(InfinityPartAbility.FUEL_HATCH).setMaxGlobalLimited(1)
+                        .xor(abilities(InfinityPartAbility.FUEL_BUS)).setMaxGlobalLimited(1);
                 return MultiblockPatternBuilder.start(RelativeDirection.FRONT, RelativeDirection.UP, RelativeDirection.RIGHT)
                         .slice("F F", "OOO", "OOO", "OOO")
                         .slice("   ", "CCC", "C#C", "CCC")
@@ -82,7 +86,10 @@ public class RotaryKiln {
 
         double parallelDuration = 1.0d + (((float) parallelMult) * 0.5);
 
-        return ModifierFunction.builder().inputModifier(ContentModifier.multiplier(parallelAmount)).tickInputModifier(ContentModifier.multiplier(1.0d / parallelAmount)).outputModifier(ContentModifier.multiplier(parallelAmount)).durationMultiplier(parallelDuration).parallels(parallelAmount).build();
+        return ModifierFunction.builder().inputModifier(ContentModifier.multiplier(parallelAmount))
+                .tickInputModifier(ContentModifier.multiplier(1.0d / parallelAmount))
+                .outputModifier(ContentModifier.multiplier(parallelAmount)).durationMultiplier(parallelDuration).parallels(parallelAmount)
+                .build();
     }
 
     public static void init() {}

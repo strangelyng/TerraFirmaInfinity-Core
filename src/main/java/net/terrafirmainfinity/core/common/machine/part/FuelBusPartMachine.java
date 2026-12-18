@@ -1,13 +1,7 @@
 package net.terrafirmainfinity.core.common.machine.part;
 
-import brachy.modularui.factory.PosGuiData;
-import brachy.modularui.screen.UISettings;
-import brachy.modularui.value.sync.PanelSyncManager;
-import brachy.modularui.value.sync.SyncHandlers;
-import brachy.modularui.widget.ParentWidget;
-import brachy.modularui.widgets.layout.Grid;
-import brachy.modularui.widgets.slot.ItemSlot;
-import brachy.modularui.widgets.slot.SlotGroup;
+import net.terrafirmainfinity.core.common.data.tag.InfinityItemTags;
+
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.TickableSubscription;
@@ -18,15 +12,25 @@ import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.utils.GTTransferUtils;
 import com.gregtechceu.gtceu.utils.GTUtil;
 import com.gregtechceu.gtceu.utils.ISubscription;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.terrafirmainfinity.core.common.data.tag.InfinityItemTags;
+
+import brachy.modularui.factory.PosGuiData;
+import brachy.modularui.screen.UISettings;
+import brachy.modularui.value.sync.PanelSyncManager;
+import brachy.modularui.value.sync.SyncHandlers;
+import brachy.modularui.widget.ParentWidget;
+import brachy.modularui.widgets.layout.Grid;
+import brachy.modularui.widgets.slot.ItemSlot;
+import brachy.modularui.widgets.slot.SlotGroup;
 import org.jetbrains.annotations.Nullable;
 
 public class FuelBusPartMachine extends FuelPartMachine<Item> implements IMuiMachine {
+
     @SaveField
     public final NotifiableItemStackHandler inventory;
 
@@ -202,9 +206,11 @@ public class FuelBusPartMachine extends FuelPartMachine<Item> implements IMuiMac
     public void buildMainUI(ParentWidget<?> mainWidget, PosGuiData guiData, PanelSyncManager syncManager, UISettings settings) {
         int rowSize = (int) Math.sqrt(getInventorySize(tier));
         SlotGroup group = new SlotGroup("fuel_inv", rowSize, 0, true);
-        Grid grid = new Grid().coverChildren().margin(7, 5).gridOfSizeHeight(rowSize * rowSize, rowSize, (x, y, index) -> new ItemSlot().slot(
-                SyncHandlers.itemSlot(inventory.storage, index).slotGroup(group).changeListener((oldStack, newStack, client, init) -> {
-                }).accessibility(inventory.handlerIO.support(IO.IN), true)));
+        Grid grid = new Grid().coverChildren().margin(7, 5).gridOfSizeHeight(rowSize * rowSize, rowSize,
+                (x, y, index) -> new ItemSlot().slot(
+                        SyncHandlers.itemSlot(inventory.storage, index).slotGroup(group)
+                                .changeListener((oldStack, newStack, client, init) -> {})
+                                .accessibility(inventory.handlerIO.support(IO.IN), true)));
         mainWidget.child(grid.center());
     }
 

@@ -1,22 +1,26 @@
 package net.terrafirmainfinity.core.integration.create;
 
-import com.simibubi.create.api.registry.CreateBuiltInRegistries;
-import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;
-import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint;
-import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPointType;
+import net.terrafirmainfinity.core.InfinityCore;
+
 import net.dries007.tfc.common.blockentities.MoldTableBlockEntity;
 import net.dries007.tfc.common.blocks.devices.CharcoalForgeBlock;
 import net.dries007.tfc.common.blocks.devices.CrucibleBlock;
 import net.dries007.tfc.common.blocks.devices.MoldTableBlock;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.terrafirmainfinity.core.InfinityCore;
+
+import com.simibubi.create.api.registry.CreateBuiltInRegistries;
+import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;
+import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint;
+import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPointType;
 import org.jetbrains.annotations.Nullable;
 
 public class CustomArmInteractionPoints {
+
     static {
         register("crucible", new CrucibleType());
         register("charcoal_forge", new CharcoalForgeType());
@@ -28,6 +32,7 @@ public class CustomArmInteractionPoints {
     }
 
     public static class CrucibleType extends ArmInteractionPointType {
+
         @Override
         public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
             return state.getBlock() instanceof CrucibleBlock;
@@ -40,6 +45,7 @@ public class CustomArmInteractionPoints {
     }
 
     public static class CharcoalForgeType extends ArmInteractionPointType {
+
         @Override
         public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
             return state.getBlock() instanceof CharcoalForgeBlock;
@@ -52,6 +58,7 @@ public class CustomArmInteractionPoints {
     }
 
     public static class MoldTableType extends ArmInteractionPointType {
+
         @Override
         public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
             return state.getBlock() instanceof MoldTableBlock;
@@ -64,6 +71,7 @@ public class CustomArmInteractionPoints {
     }
 
     public static class MoldTablePoint extends ArmInteractionPoint {
+
         public MoldTablePoint(ArmInteractionPointType type, Level level, BlockPos pos, BlockState state) {
             super(type, level, pos, state);
         }

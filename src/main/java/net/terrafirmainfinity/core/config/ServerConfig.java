@@ -1,11 +1,13 @@
 package net.terrafirmainfinity.core.config;
 
-import net.dries007.tfc.config.BaseConfig;
-import net.dries007.tfc.config.ConfigBuilder;
 import net.terrafirmainfinity.core.config.tools.PropickConfig;
 import net.terrafirmainfinity.core.config.tools.RenderingPropickConfig;
 
+import net.dries007.tfc.config.BaseConfig;
+import net.dries007.tfc.config.ConfigBuilder;
+
 public class ServerConfig extends BaseConfig {
+
     public final PropickConfig copperPropickConfig;
     public final PropickConfig bronzePropickConfig;
     public final PropickConfig wroughtIronPropickConfig;

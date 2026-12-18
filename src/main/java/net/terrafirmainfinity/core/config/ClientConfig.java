@@ -6,6 +6,7 @@ import net.dries007.tfc.config.ConfigBuilder;
 import java.util.function.Supplier;
 
 public class ClientConfig extends BaseConfig {
+
     public final Supplier<Integer> preciseOreProspectorParticleChance;
 
     ClientConfig(ConfigBuilder builder) {

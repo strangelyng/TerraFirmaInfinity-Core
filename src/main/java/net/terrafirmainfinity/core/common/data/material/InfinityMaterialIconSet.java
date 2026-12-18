@@ -1,6 +1,7 @@
 package net.terrafirmainfinity.core.common.data.material;
 
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet;
+
 import net.minecraft.core.Holder;
 
 import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet.*;
@@ -28,7 +29,8 @@ public class InfinityMaterialIconSet {
     public static final Holder<MaterialIconSet> LECHONK = InfinityRegistrate.materialIconSet("lechonk", METALLIC);
     public static final Holder<MaterialIconSet> LECHONK_SHINY = InfinityRegistrate.materialIconSet("lechonk_shiny", SHINY);
     public static final Holder<MaterialIconSet> SCHWERT = InfinityRegistrate.materialIconSet("schwert", METALLIC);
-    public static final Holder<MaterialIconSet> SCHWERT_RADIOACTIVE = InfinityRegistrate.materialIconSet("schwert_radioactive", RADIOACTIVE);
+    public static final Holder<MaterialIconSet> SCHWERT_RADIOACTIVE = InfinityRegistrate.materialIconSet("schwert_radioactive",
+            RADIOACTIVE);
     public static final Holder<MaterialIconSet> PETIT = InfinityRegistrate.materialIconSet("petit", METALLIC);
 
     public static void init() {}

@@ -17,11 +17,13 @@ import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.content.Content;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.VoidFluidHandler;
+
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -32,6 +34,7 @@ import java.util.*;
  * See {@link com.gregtechceu.gtceu.common.machine.multiblock.electric.DistillationTowerMachine}
  */
 public class FlashFurnaceMachine extends WorkableElectricMultiblockMachine {
+
     @Nullable
     private List<IFluidHandler> fluidOutputs;
     @Nullable
@@ -57,7 +60,9 @@ public class FlashFurnaceMachine extends WorkableElectricMultiblockMachine {
         super.formStructure(substructureName);
         var pState = patternStates.get(substructureName);
         final int startY = getBlockPos().getY() + yOffset;
-        List<MultiblockPartMachine> parts = getParts().stream().filter(part -> PartAbility.EXPORT_FLUIDS.isApplicable(part.getBlockState().getBlock())).filter(part -> part.getBlockPos().getY() >= startY).toList();
+        List<MultiblockPartMachine> parts = getParts().stream()
+                .filter(part -> PartAbility.EXPORT_FLUIDS.isApplicable(part.getBlockState().getBlock()))
+                .filter(part -> part.getBlockPos().getY() >= startY).toList();
         if (!parts.isEmpty()) {
             // Loop from controller y + offset -> the highest output hatch
             int maxY = parts.get(parts.size() - 1).getBlockPos().getY();
@@ -70,14 +75,19 @@ public class FlashFurnaceMachine extends WorkableElectricMultiblockMachine {
                 }
                 var part = parts.get(outputIndex);
                 if (part.getBlockPos().getY() == y) {
-                    var handler = part.getRecipeHandlers().get(0).getCapability(FluidRecipeCapability.CAP).stream().filter(IFluidHandler.class::isInstance).findFirst().map(IFluidHandler.class::cast).orElse(VoidFluidHandler.INSTANCE);
+                    var handler = part.getRecipeHandlers().get(0).getCapability(FluidRecipeCapability.CAP).stream()
+                            .filter(IFluidHandler.class::isInstance).findFirst().map(IFluidHandler.class::cast)
+                            .orElse(VoidFluidHandler.INSTANCE);
                     addOutput(handler);
                     outputIndex++;
                 } else if (part.getBlockPos().getY() > y) {
                     fluidOutputs.add(VoidFluidHandler.INSTANCE);
                 } else {
                     BlockPos p = part.getBlockPos();
-                    pState.setError(new PatternStringError(Component.translatable("gtceu.predicate_error.distillery.unexpected_hatch", p.getX(), p.getY(), p.getZ()))); // TODO: Tweak this
+                    pState.setError(new PatternStringError(
+                            Component.translatable("gtceu.predicate_error.distillery.unexpected_hatch", p.getX(), p.getY(), p.getZ()))); // TODO:
+                                                                                                                                         // Tweak
+                                                                                                                                         // this
                     // GTCEu.LOGGER.error(
                     // "The Distillation Tower at {} has a fluid export hatch with an unexpected Y position",
                     // getBlockPos());
@@ -86,7 +96,9 @@ public class FlashFurnaceMachine extends WorkableElectricMultiblockMachine {
                 }
             }
         } else {
-            pState.setError(new PatternStringError(Component.translatable("gtceu.predicate_error.distillery.missing_outputs"))); // TODO: Tweak this
+            pState.setError(new PatternStringError(Component.translatable("gtceu.predicate_error.distillery.missing_outputs"))); // TODO:
+                                                                                                                                 // Tweak
+                                                                                                                                 // this
             invalidateStructure(substructureName);
         }
     }
@@ -104,6 +116,7 @@ public class FlashFurnaceMachine extends WorkableElectricMultiblockMachine {
     }
 
     public static class FlashFurnaceLogic extends RecipeLogic {
+
         @Nullable
         @SaveField
         @SyncToClient
@@ -142,7 +155,8 @@ public class FlashFurnaceMachine extends WorkableElectricMultiblockMachine {
             var result = RecipeHelper.handleRecipe(getMachine(), recipe, IO.IN, recipe.inputs, Collections.emptyMap(), false, true);
             if (!result.isSuccess()) return result;
             if (!applyFluidOutputs(recipe, IFluidHandler.FluidAction.SIMULATE, getMachine().getVoidingMode())) {
-                return ActionResult.fail(Component.translatable("gtceu.recipe_logic.insufficient_out").append(": ").append(FluidRecipeCapability.CAP.getName()), FluidRecipeCapability.CAP, IO.OUT);
+                return ActionResult.fail(Component.translatable("gtceu.recipe_logic.insufficient_out").append(": ")
+                        .append(FluidRecipeCapability.CAP.getName()), FluidRecipeCapability.CAP, IO.OUT);
             }
             return ActionResult.SUCCESS;
         }
@@ -179,11 +193,14 @@ public class FlashFurnaceMachine extends WorkableElectricMultiblockMachine {
                 workingRecipe = null;
                 return ActionResult.SUCCESS;
             }
-            return ActionResult.fail(Component.translatable("gtceu.recipe_logic.insufficient_out").append(": ").append(FluidRecipeCapability.CAP.getName()), FluidRecipeCapability.CAP, IO.OUT);
+            return ActionResult.fail(
+                    Component.translatable("gtceu.recipe_logic.insufficient_out").append(": ").append(FluidRecipeCapability.CAP.getName()),
+                    FluidRecipeCapability.CAP, IO.OUT);
         }
 
         private boolean applyFluidOutputs(GTRecipe recipe, IFluidHandler.FluidAction action, VoidingMode voidMode) {
-            var fluids = recipe.getOutputContents(FluidRecipeCapability.CAP).stream().map(Content::content).map(FluidRecipeCapability.CAP::of).toList();
+            var fluids = recipe.getOutputContents(FluidRecipeCapability.CAP).stream().map(Content::content)
+                    .map(FluidRecipeCapability.CAP::of).toList();
             // Distillery recipes should output to the first non-void handler
             boolean valid = true;
             var outputs = getMachine().getFluidOutputs();

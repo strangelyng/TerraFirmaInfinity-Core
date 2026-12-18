@@ -3,6 +3,7 @@ package net.terrafirmainfinity.core.common.machine;
 import net.terrafirmainfinity.core.common.machine.multiblock.multi.*;
 
 public class InfinityMulti {
+
     public static void init() {
         IndustrialArcFurnace.init();
         ElectrolyticCell.init();

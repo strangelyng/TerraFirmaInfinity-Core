@@ -11,6 +11,7 @@ import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 import static net.terrafirmainfinity.core.common.data.material.InfinityMaterials.*;
 
 public class InfinityAlloyMaterials {
+
     public static void register() {
         Ferrosilicon = InfinityRegistrate.material("ferrosilicon", builder -> builder
                 .dust()

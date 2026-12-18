@@ -1,17 +1,21 @@
 package net.terrafirmainfinity.core.common.data.recipe.misc;
 
+import net.terrafirmainfinity.core.common.InfinityBlocks;
+import net.terrafirmainfinity.core.common.data.InfinityMachines;
+
 import com.gregtechceu.gtceu.api.data.chemical.material.stack.MaterialEntry;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
-import com.simibubi.create.AllBlocks;
+
 import net.minecraft.data.recipes.RecipeOutput;
-import net.terrafirmainfinity.core.common.InfinityBlocks;
-import net.terrafirmainfinity.core.common.data.InfinityMachines;
+
+import com.simibubi.create.AllBlocks;
 
 public class InfinityMachineRecipes {
+
     public static void init(RecipeOutput provider) {
         // Crates & Drums
         VanillaRecipeHelper.addShapedRecipe(provider, true, "bismuth_bronze_crate", InfinityMachines.BISMUTH_BRONZE_CRATE.asStack(),

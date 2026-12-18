@@ -5,12 +5,13 @@ import com.gregtechceu.gtceu.api.data.chemical.material.properties.HazardPropert
 import com.gregtechceu.gtceu.api.fluids.FluidBuilder;
 import com.gregtechceu.gtceu.common.data.GTMedicalConditions;
 
-import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
-import static net.terrafirmainfinity.core.common.data.material.InfinityMaterials.*;
 import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags.*;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
+import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
+import static net.terrafirmainfinity.core.common.data.material.InfinityMaterials.*;
 
 public class InfinityIntegrationMaterials {
+
     public static void register() {
         // Embers
         Dawnstone = InfinityRegistrate.material("dawnstone", builder -> builder

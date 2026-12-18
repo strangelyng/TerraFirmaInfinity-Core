@@ -3,6 +3,7 @@ package net.terrafirmainfinity.core.common.data;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconType;
 
 public class InfinityMaterialIconType {
+
     public static final MaterialIconType toolHeadChisel = new MaterialIconType("toolHeadChisel");
     public static final MaterialIconType toolHeadKnife = new MaterialIconType("toolHeadKnife");
     public static final MaterialIconType toolHeadMace = new MaterialIconType("toolHeadMace");
