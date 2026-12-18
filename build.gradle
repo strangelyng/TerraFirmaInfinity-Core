@@ -3,6 +3,7 @@ plugins {
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.143'
     id 'idea'
+    id 'com.diffplug.spotless' version '8.1.0'
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -28,6 +29,7 @@ sourceSets {
     }
 }
 
+apply from: 'gradle/scripts/spotless.gradle'
 apply from: 'gradle/scripts/repositories.gradle'
 apply from: 'gradle/scripts/dependencies.gradle'
 
