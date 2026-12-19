@@ -21,10 +21,7 @@ import net.neoforged.neoforge.fluids.FluidType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 
-import java.util.Locale;
-
-import static com.gregtechceu.gtceu.api.GTValues.LVT;
-import static com.gregtechceu.gtceu.api.GTValues.MAX;
+import static com.gregtechceu.gtceu.api.GTValues.*;
 import static com.gregtechceu.gtceu.common.data.machines.GTMachineUtils.*;
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createTieredHullMachineModel;
 import static com.gregtechceu.gtceu.utils.FormattingUtil.toEnglishName;
@@ -35,12 +32,13 @@ public class GTMachineUtilsMixin {
     /**
      * @author Strangelyng
      * @reason Not my favorite, but there doesn't seem to be a builtin method to modify default capacity of super chests
+     *         Default Value: 1000000 * (long) Math.pow(2, tier - 1)
      */
     @Overwrite
     public static MachineEntry<MachineDefinition>[] registerQuantumChests(GTRegistrate registrate, String name, int... tiers) {
         return registerTieredMachines(registrate, name,
                 (holder, tier) -> new QuantumChestMachine(holder, tier,
-                        tier == MAX ? Long.MAX_VALUE : 1000000 * (long) Math.pow(2, tier - 1)),
+                        tier == MAX ? Long.MAX_VALUE : 256000 * (long) Math.pow(2, tier - 1)),
                 (tier, builder) -> builder
                         .langValue(toEnglishName(name) + " " + LVT[tier])
                         .block()
@@ -56,7 +54,7 @@ public class GTMachineUtilsMixin {
                         .tooltips(Component.translatable("gtceu.machine.quantum_chest.tooltip"),
                                 Component.translatable("gtceu.universal.tooltip.item_storage_total",
                                         FormattingUtil
-                                                .formatNumbers(tier == MAX ? Long.MAX_VALUE : 1000000 * (long) Math.pow(2, tier - 1))))
+                                                .formatNumbers(tier == MAX ? Long.MAX_VALUE : 256000 * (long) Math.pow(2, tier - 1))))
                         .register(),
                 tiers);
     }
@@ -64,16 +62,17 @@ public class GTMachineUtilsMixin {
     /**
      * @author Strangelyng
      * @reason Not my favorite, but there doesn't seem to be a builtin method to modify default capacity of super tanks
+     *         Default Value: 4000 * FluidType.BUCKET_VOLUME * (long) Math.pow(2, tier - 1);
      */
     @Overwrite
     public static MachineEntry<MachineDefinition>[] registerQuantumTanks(GTRegistrate registrate, String name, int... tiers) {
         MachineEntry<MachineDefinition>[] definitions = new MachineEntry[GTValues.TIER_COUNT];
         for (int tier : tiers) {
-            long maxAmount = 1000 * FluidType.BUCKET_VOLUME * (long) Math.pow(2, tier - 1);
-            var register = registrate
-                    .machine(GTValues.VN[tier].toLowerCase(Locale.ROOT) + "_" + name,
-                            holder -> new QuantumTankMachine(holder, tier, maxAmount))
-                    .langValue(toEnglishName(name) + " " + LVT[tier]).item(QuantumTankMachineItem::new).build().block()
+            long maxAmount = 512 * FluidType.BUCKET_VOLUME * (long) Math.pow(2, tier - 1);
+            var register = registrate.machine(VNL[tier] + "_" + name, holder -> new QuantumTankMachine(holder, tier, maxAmount))
+                    .langValue(toEnglishName(name) + " " + LVT[tier])
+                    .item(QuantumTankMachineItem::new).build()
+                    .block()
                     .properties(Block.Properties::dynamicShape).build().rotationState(RotationState.ALL).allowExtendedFacing(true)
                     .model(createTieredHullMachineModel(GTCEu.id("block/machine/template/quantum/quantum_tank"))
                             .andThen(b -> b.addDynamicRenderer(DynamicRenderHelper::createQuantumTankRender)))

@@ -59,14 +59,14 @@ public class InfinityMachines {
 
     // ULV Quantum Containers
     public static final MachineEntry<MachineDefinition> ULV_SUPER_CHEST = InfinityRegistrate.machine("ulv_super_chest",
-            (holder) -> new QuantumChestMachine(holder, GTValues.ULV, 10000L))
+            (holder) -> new QuantumChestMachine(holder, GTValues.ULV, 128000L))
             .langValue("Basic Super Chest")
             .rotationState(RotationState.ALL)
             .allowExtendedFacing(true)
             .tooltipBuilder(CHEST_TOOLTIPS)
             .tooltips(Component.translatable("gtceu.machine.quantum_chest.tooltip"),
                     Component.translatable("gtceu.universal.tooltip.item_storage_total",
-                            FormattingUtil.formatNumbers(10000)))
+                            FormattingUtil.formatNumbers(128000)))
             .model(GTMachineModels.createTieredHullMachineModel(GTCEu.id("block/machine/template/quantum/quantum_chest"))
                     .andThen(b -> b.addDynamicRenderer(DynamicRenderHelper::createQuantumChestRender)))
             .hasBER(true)
@@ -76,7 +76,7 @@ public class InfinityMachines {
     public static final MachineEntry<MachineDefinition> ULV_SUPER_TANK = registerULVSuperTank();
 
     private static MachineEntry<MachineDefinition> registerULVSuperTank() {
-        long maxAmount = 500 * FluidType.BUCKET_VOLUME;
+        long maxAmount = 256 * FluidType.BUCKET_VOLUME;
         return InfinityRegistrate.machine("ulv_super_tank",
                 holder -> new QuantumTankMachine(holder, GTValues.ULV, maxAmount))
                 .langValue("Basic Super Tank")

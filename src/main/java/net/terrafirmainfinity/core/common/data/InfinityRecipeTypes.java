@@ -8,7 +8,6 @@ import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.machine.steam.SimpleSteamMachine;
-import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
@@ -192,65 +191,5 @@ public class InfinityRecipeTypes {
             .setIconSupplier(() -> InfinityMachines.FUEL_HATCH[GTValues.LV].asStack())
             .register();
 
-    private static void setMaxIOSize(GTRecipeType type, int itemInputs, int itemOutputs, int fluidInputs, int fluidOutputs) {
-        type.maxInputs.put(ItemRecipeCapability.CAP, itemInputs);
-        type.maxOutputs.put(ItemRecipeCapability.CAP, itemOutputs);
-        type.maxInputs.put(FluidRecipeCapability.CAP, fluidInputs);
-        type.maxOutputs.put(FluidRecipeCapability.CAP, fluidOutputs);
-    }
-
-    public static void init() {
-        // spotless:off
-        /*
-        // TODO: Arc Furnace Overhaul
-        var type = GTRecipeTypes.ARC_FURNACE_RECIPES.get();
-        var builder = new GTRecipeTypeUILayout.Builder(type);
-        builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW)
-                .setMachineLayoutGridBuilder(ItemRecipeCapability.CAP, IO.OUT,
-                        (machine, layout) -> {
-                            int slots = layout.getRecipeType().getMaxOutputs(ItemRecipeCapability.CAP);
-                            if (machine instanceof ITieredMachine tieredMachine) {
-                                if (tieredMachine.getTier() < GTValues.EV) {
-                                    slots = 4;
-                                }
-                            }
-                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), true, 's');
-                        })
-                .setMachineLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((machine, layout) -> {
-                            int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
-                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
-                        }))
-                .setRecipeViewerLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((layout) -> {
-                            int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
-                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
-                        }));
-        GTRecipeTypes.ARC_FURNACE_RECIPES.setUiLayout(builder.build());
-
-        // TODO: Electrolyzer Overhaul
-        type = GTRecipeTypes.ELECTROLYZER_RECIPES.get();
-        builder = new GTRecipeTypeUILayout.Builder(type);
-        builder.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT)
-                .setMachineLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((machine, layout) -> {
-                    int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
-                    return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
-                }))
-                .setRecipeViewerLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((layout) -> {
-                    int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
-                    return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
-                }))
-                .setItemSlotsOverlay(IO.IN, 0, 1, InfinityGuiTextures.ELECTRODE_OVERLAY_1)
-                .setItemSlotsOverlay(IO.IN, 2, 3, GTGuiTextures.CANISTER_OVERLAY)
-                .setFluidSlotOverlay(IO.IN, 0, GTGuiTextures.LIGHTNING_OVERLAY_2);
-        GTRecipeTypes.ELECTROLYZER_RECIPES.setUiLayout(builder.build());
-        */
-        // spotless:on
-    }
-
-    public static void configure() {
-        setMaxIOSize(ARC_FURNACE_RECIPES.get(), 4, 9, 1, 1);
-
-        setMaxIOSize(CANNER_RECIPES.get(), 3, 2, 1, 1);
-
-        setMaxIOSize(ELECTROLYZER_RECIPES.get(), 4, 3, 1, 3);
-    }
+    public static void init() {}
 }
