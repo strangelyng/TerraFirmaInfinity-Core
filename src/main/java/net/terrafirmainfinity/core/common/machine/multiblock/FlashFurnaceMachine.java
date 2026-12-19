@@ -85,20 +85,13 @@ public class FlashFurnaceMachine extends WorkableElectricMultiblockMachine {
                 } else {
                     BlockPos p = part.getBlockPos();
                     pState.setError(new PatternStringError(
-                            Component.translatable("gtceu.predicate_error.distillery.unexpected_hatch", p.getX(), p.getY(), p.getZ()))); // TODO:
-                                                                                                                                         // Tweak
-                                                                                                                                         // this
-                    // GTCEu.LOGGER.error(
-                    // "The Distillation Tower at {} has a fluid export hatch with an unexpected Y position",
-                    // getBlockPos());
+                            Component.translatable("gtceu.predicate_error.distillery.unexpected_hatch", p.getX(), p.getY(), p.getZ())));
                     invalidateStructure(substructureName);
                     return;
                 }
             }
         } else {
-            pState.setError(new PatternStringError(Component.translatable("gtceu.predicate_error.distillery.missing_outputs"))); // TODO:
-                                                                                                                                 // Tweak
-                                                                                                                                 // this
+            pState.setError(new PatternStringError(Component.translatable("gtceu.predicate_error.distillery.missing_outputs")));
             invalidateStructure(substructureName);
         }
     }

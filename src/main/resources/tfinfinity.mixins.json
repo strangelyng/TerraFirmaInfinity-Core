@@ -9,7 +9,8 @@
     "gtceu.GTToolItemMixin",
     "gtceu.GTToolTypeMixin",
     "gtceu.OreRecipeHandlerMixin",
-    "gtceu.RecyclingRecipesMixin"
+    "gtceu.RecyclingRecipesMixin",
+    "tfc.MoldBlockInventoryMixin"
   ],
   "client": [
   ],
