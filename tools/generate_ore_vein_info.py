@@ -18,6 +18,8 @@ def write_to_ore_vein_info_recipes(vein_dict: dict):
 
         file.write("public class OreVeinDictionary {" + "\n")
 
+        file.write("    // spotless:off" + "\n")
+
         file.write("    public static final OreVeinInfoRecipe[] RECIPES = {" + "\n")
 
         for vein_key, vein_data in vein_dict.items():
@@ -114,5 +116,7 @@ def write_to_ore_vein_info_recipes(vein_dict: dict):
             file.write("\n")
 
         file.write("    };" + "\n")
+
+        file.write("    // spotless:on" + "\n")
 
         file.write("}" + "\n")
