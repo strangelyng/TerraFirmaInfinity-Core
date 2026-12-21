@@ -23,6 +23,7 @@ public class InfinityToolTypes {
     // TODO: Propick
 
     public static final GTToolType CHISEL = GTToolType.builder("chisel")
+            .lang("%s Chisel")
             .idFormat("%s_chisel")
             .toolTag(GTToolType.ToolItemTagType.MATCH, TFCTags.Items.TOOLS_CHISEL)
             .harvestTag(TFCTags.Blocks.MINEABLE_WITH_CHISEL)
@@ -35,6 +36,7 @@ public class InfinityToolTypes {
     // TODO: Javelin
 
     public static final GTToolType MACE = GTToolType.builder("mace")
+            .lang("%s Mace")
             .idFormat("%s_mace")
             .toolTag(GTToolType.ToolItemTagType.MATCH, Tags.Items.TOOLS_MACE)
             .definition(b -> b.attacking().attackDamage(5.0f).attackSpeed(-3.4f).behaviors(MaceBehavior.INSTANCE))
@@ -45,6 +47,7 @@ public class InfinityToolTypes {
     // New Electric Tool Tiers
 
     public static final GTToolType CHAINSAW_MV = GTToolType.builder("mv_chainsaw")
+            .lang("%s Chainsaw (MV)")
             .idFormat("mv_%s_chainsaw")
             .toolTag(GTToolType.ToolItemTagType.MATCH, ItemTags.AXES)
             .toolTag(GTToolType.ToolItemTagType.MATCH, CustomTags.TOOLS_CHAINSAW)
@@ -63,6 +66,7 @@ public class InfinityToolTypes {
             .build();
 
     public static final GTToolType CHAINSAW_EV = GTToolType.builder("ev_chainsaw")
+            .lang("%s Chainsaw (EV)")
             .idFormat("ev_%s_chainsaw")
             .toolTag(GTToolType.ToolItemTagType.MATCH, ItemTags.AXES)
             .toolTag(GTToolType.ToolItemTagType.MATCH, CustomTags.TOOLS_CHAINSAW)
@@ -81,6 +85,7 @@ public class InfinityToolTypes {
             .build();
 
     public static final GTToolType WRENCH_MV = GTToolType.builder("mv_wrench")
+            .lang("%s Wrench (MV)")
             .idFormat("mv_%s_wrench")
             .toolTag(GTToolType.ToolItemTagType.CRAFTING, CustomTags.CRAFTING_WRENCHES)
             .toolTag(GTToolType.ToolItemTagType.MATCH, CustomTags.TOOLS_WRENCH)
@@ -100,6 +105,7 @@ public class InfinityToolTypes {
             .build();
 
     public static final GTToolType WRENCH_EV = GTToolType.builder("ev_wrench")
+            .lang("%s Wrench (EV)")
             .idFormat("ev_%s_wrench")
             .toolTag(GTToolType.ToolItemTagType.CRAFTING, CustomTags.CRAFTING_WRENCHES)
             .toolTag(GTToolType.ToolItemTagType.MATCH, CustomTags.TOOLS_WRENCH)
@@ -119,6 +125,7 @@ public class InfinityToolTypes {
             .build();
 
     public static final GTToolType WIRE_CUTTER_MV = GTToolType.builder("mv_wirecutter")
+            .lang("%s Wire Cutter (MV)")
             .idFormat("mv_%s_wire_cutter")
             .toolTag(GTToolType.ToolItemTagType.CRAFTING, CustomTags.CRAFTING_WIRE_CUTTERS)
             .toolTag(GTToolType.ToolItemTagType.MATCH, CustomTags.TOOLS_WIRE_CUTTER)
@@ -135,6 +142,7 @@ public class InfinityToolTypes {
             .build();
 
     public static final GTToolType WIRE_CUTTER_EV = GTToolType.builder("ev_wirecutter")
+            .lang("%s Wire Cutter (EV)")
             .idFormat("ev_%s_wire_cutter")
             .toolTag(GTToolType.ToolItemTagType.CRAFTING, CustomTags.CRAFTING_WIRE_CUTTERS)
             .toolTag(GTToolType.ToolItemTagType.MATCH, CustomTags.TOOLS_WIRE_CUTTER)
@@ -151,6 +159,7 @@ public class InfinityToolTypes {
             .build();
 
     public static final GTToolType BUZZSAW_MV = GTToolType.builder("mv_buzzsaw")
+            .lang("%s Buzzsaw (MV)")
             .idFormat("mv_%s_buzzsaw")
             .toolTag(GTToolType.ToolItemTagType.CRAFTING, CustomTags.CRAFTING_SAWS)
             .toolTag(GTToolType.ToolItemTagType.MATCH, CustomTags.TOOLS_SAW)
@@ -164,6 +173,7 @@ public class InfinityToolTypes {
             .build();
 
     public static final GTToolType BUZZSAW_HV = GTToolType.builder("hv_buzzsaw")
+            .lang("%s Buzzsaw (HV)")
             .idFormat("hv_%s_buzzsaw")
             .toolTag(GTToolType.ToolItemTagType.CRAFTING, CustomTags.CRAFTING_SAWS)
             .toolTag(GTToolType.ToolItemTagType.MATCH, CustomTags.TOOLS_SAW)
@@ -177,6 +187,7 @@ public class InfinityToolTypes {
             .build();
 
     public static final GTToolType BUZZSAW_EV = GTToolType.builder("ev_buzzsaw")
+            .lang("%s Buzzsaw (EV)")
             .idFormat("ev_%s_buzzsaw")
             .toolTag(GTToolType.ToolItemTagType.CRAFTING, CustomTags.CRAFTING_SAWS)
             .toolTag(GTToolType.ToolItemTagType.MATCH, CustomTags.TOOLS_SAW)
@@ -190,6 +201,7 @@ public class InfinityToolTypes {
             .build();
 
     public static final GTToolType BUZZSAW_IV = GTToolType.builder("iv_buzzsaw")
+            .lang("%s Buzzsaw (IV)")
             .idFormat("iv_%s_buzzsaw")
             .toolTag(GTToolType.ToolItemTagType.CRAFTING, CustomTags.CRAFTING_SAWS)
             .toolTag(GTToolType.ToolItemTagType.MATCH, CustomTags.TOOLS_SAW)
@@ -203,6 +215,7 @@ public class InfinityToolTypes {
             .build();
 
     public static final GTToolType SCREWDRIVER_MV = GTToolType.builder("mv_screwdriver")
+            .lang("%s Screwdriver (MV)")
             .idFormat("mv_%s_screwdriver")
             .toolTag(GTToolType.ToolItemTagType.CRAFTING, CustomTags.CRAFTING_SCREWDRIVERS)
             .toolTag(GTToolType.ToolItemTagType.MATCH, CustomTags.TOOLS_SCREWDRIVER)
@@ -219,6 +232,7 @@ public class InfinityToolTypes {
             .build();
 
     public static final GTToolType SCREWDRIVER_EV = GTToolType.builder("ev_screwdriver")
+            .lang("%s Screwdriver (EV)")
             .idFormat("ev_%s_screwdriver")
             .toolTag(GTToolType.ToolItemTagType.CRAFTING, CustomTags.CRAFTING_SCREWDRIVERS)
             .toolTag(GTToolType.ToolItemTagType.MATCH, CustomTags.TOOLS_SCREWDRIVER)

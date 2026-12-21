@@ -11,7 +11,7 @@ import com.gregtechceu.gtceu.common.data.machines.GTMachineUtils;
 import com.gregtechceu.gtceu.common.item.QuantumTankMachineItem;
 import com.gregtechceu.gtceu.common.machine.storage.QuantumChestMachine;
 import com.gregtechceu.gtceu.common.machine.storage.QuantumTankMachine;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.GTCommonComponents;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.Overwrite;
 import static com.gregtechceu.gtceu.api.GTValues.*;
 import static com.gregtechceu.gtceu.common.data.machines.GTMachineUtils.*;
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.createTieredHullMachineModel;
-import static com.gregtechceu.gtceu.utils.FormattingUtil.toEnglishName;
+import static com.gregtechceu.gtceu.utils.lang.FormattingUtil.toEnglishName;
 
 @Mixin(GTMachineUtils.class)
 public class GTMachineUtilsMixin {
@@ -40,7 +40,7 @@ public class GTMachineUtilsMixin {
                 (holder, tier) -> new QuantumChestMachine(holder, tier,
                         tier == MAX ? Long.MAX_VALUE : 256000 * (long) Math.pow(2, tier - 1)),
                 (tier, builder) -> builder
-                        .langValue(toEnglishName(name) + " " + LVT[tier])
+                        .lang(toEnglishName(name) + " " + LVT[tier])
                         .block()
                         .properties(BlockBehaviour.Properties::dynamicShape)
                         .build()
@@ -50,11 +50,12 @@ public class GTMachineUtilsMixin {
                                 .andThen(
                                         b -> b.addDynamicRenderer(DynamicRenderHelper::createQuantumChestRender)))
                         .hasBER(true)
-                        .tooltipBuilder(CHEST_TOOLTIPS)
-                        .tooltips(Component.translatable("gtceu.machine.quantum_chest.tooltip"),
-                                Component.translatable("gtceu.universal.tooltip.item_storage_total",
-                                        FormattingUtil
-                                                .formatNumbers(tier == MAX ? Long.MAX_VALUE : 256000 * (long) Math.pow(2, tier - 1))))
+                        .tooltip(t -> {
+                            t.tooltip(TANK_TOOLTIP);
+                            t.tooltip(Component.translatable("machine.gtceu.quantum_tank.tooltip"));
+                            t.tooltip(GTCommonComponents.Tooltips
+                                    .itemCapacity(tier == MAX ? Long.MAX_VALUE : 4000000 * (long) Math.pow(2, tier - 1)));
+                        })
                         .register(),
                 tiers);
     }
@@ -70,16 +71,18 @@ public class GTMachineUtilsMixin {
         for (int tier : tiers) {
             long maxAmount = 512 * FluidType.BUCKET_VOLUME * (long) Math.pow(2, tier - 1);
             var register = registrate.machine(VNL[tier] + "_" + name, holder -> new QuantumTankMachine(holder, tier, maxAmount))
-                    .langValue(toEnglishName(name) + " " + LVT[tier])
+                    .lang(toEnglishName(name) + " " + LVT[tier])
                     .item(QuantumTankMachineItem::new).build()
                     .block()
                     .properties(Block.Properties::dynamicShape).build().rotationState(RotationState.ALL).allowExtendedFacing(true)
                     .model(createTieredHullMachineModel(GTCEu.id("block/machine/template/quantum/quantum_tank"))
                             .andThen(b -> b.addDynamicRenderer(DynamicRenderHelper::createQuantumTankRender)))
-                    .hasBER(true).tooltipBuilder(TANK_TOOLTIPS)
-                    .tooltips(Component.translatable("gtceu.machine.quantum_tank.tooltip"),
-                            Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity",
-                                    FormattingUtil.formatNumbers(maxAmount)))
+                    .hasBER(true)
+                    .tooltip(t -> {
+                        t.tooltip(TANK_TOOLTIP);
+                        t.tooltip(Component.translatable("machine.gtceu.quantum_tank.tooltip"));
+                        t.tooltip(GTCommonComponents.Tooltips.fluidStorageCapacity(maxAmount));
+                    })
                     .tier(tier).onRegister(d -> QuantumTankMachine.TANK_CAPACITY.put(d, maxAmount)).register();
             definitions[tier] = register;
         }

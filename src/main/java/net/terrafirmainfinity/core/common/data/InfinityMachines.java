@@ -25,8 +25,8 @@ import com.gregtechceu.gtceu.common.machine.storage.QuantumChestMachine;
 import com.gregtechceu.gtceu.common.machine.storage.QuantumTankMachine;
 import com.gregtechceu.gtceu.common.mui.GTGuiTheme;
 import com.gregtechceu.gtceu.common.mui.GTSingleblockMachinePanels;
-import com.gregtechceu.gtceu.data.lang.LangHandler;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.GTCommonComponents;
+import com.gregtechceu.gtceu.utils.lang.LangUtil;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -43,7 +43,7 @@ import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 public class InfinityMachines {
 
     static {
-        InfinityRegistrate.creativeModeTab(() -> InfinityCore.INFINITY_CREATIVE_TAB);
+        InfinityRegistrate.creativeModeTab(() -> InfinityCreativeModeTabs.INFINITY_CORE);
     }
 
     // Additional Bronze Containers
@@ -60,13 +60,14 @@ public class InfinityMachines {
     // ULV Quantum Containers
     public static final MachineEntry<MachineDefinition> ULV_SUPER_CHEST = InfinityRegistrate.machine("ulv_super_chest",
             (holder) -> new QuantumChestMachine(holder, GTValues.ULV, 128000L))
-            .langValue("Basic Super Chest")
+            .lang("Basic Super Chest")
             .rotationState(RotationState.ALL)
             .allowExtendedFacing(true)
-            .tooltipBuilder(CHEST_TOOLTIPS)
-            .tooltips(Component.translatable("gtceu.machine.quantum_chest.tooltip"),
-                    Component.translatable("gtceu.universal.tooltip.item_storage_total",
-                            FormattingUtil.formatNumbers(128000)))
+            .tooltip(t -> {
+                t.tooltip(CHEST_TOOLTIP);
+                t.tooltip(Component.translatable("machine.gtceu.quantum_chest.tooltip"));
+                t.tooltip(GTCommonComponents.Tooltips.itemCapacity(128000));
+            })
             .model(GTMachineModels.createTieredHullMachineModel(GTCEu.id("block/machine/template/quantum/quantum_chest"))
                     .andThen(b -> b.addDynamicRenderer(DynamicRenderHelper::createQuantumChestRender)))
             .hasBER(true)
@@ -79,13 +80,14 @@ public class InfinityMachines {
         long maxAmount = 256 * FluidType.BUCKET_VOLUME;
         return InfinityRegistrate.machine("ulv_super_tank",
                 holder -> new QuantumTankMachine(holder, GTValues.ULV, maxAmount))
-                .langValue("Basic Super Tank")
+                .lang("Basic Super Tank")
                 .rotationState(RotationState.ALL)
                 .allowExtendedFacing(true)
-                .tooltipBuilder(TANK_TOOLTIPS)
-                .tooltips(Component.translatable("gtceu.machine.quantum_tank.tooltip"),
-                        Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity",
-                                FormattingUtil.formatNumbers(maxAmount)))
+                .tooltip(t -> {
+                    t.tooltip(TANK_TOOLTIP);
+                    t.tooltip(Component.translatable("machine.gtceu.quantum_tank.tooltip"));
+                    t.tooltip(GTCommonComponents.Tooltips.fluidStorageCapacity(maxAmount));
+                })
                 .model(GTMachineModels.createTieredHullMachineModel(GTCEu.id("block/machine/template/quantum/quantum_tank"))
                         .andThen(b -> b.addDynamicRenderer(DynamicRenderHelper::createQuantumTankRender)))
                 .hasBER(true)
@@ -102,23 +104,30 @@ public class InfinityMachines {
             "roaster", InfinityRecipeTypes.ROASTER_RECIPES);
 
     public static final MachineEntry<MachineDefinition>[] ROASTER = new SimpleMachineBuilder(InfinityRegistrate, "roaster",
-            InfinityRecipeTypes.ROASTER_RECIPES).tankScalingFunction(hvCappedTankSizeFunction).register();
+            InfinityRecipeTypes.ROASTER_RECIPES).tankScalingFunction(hvCappedTankSizeFunction)
+            .tooltipLang("Gas Collector via Ore Processing", LV, MV, HV, EV)
+            .tooltipLang("Gas Collector via Ore Processing", IV, LuV, ZPM)
+            .tooltipLang("Sulfide roast, anyone?").register();
 
     public static final MachineEntry<MachineDefinition>[] LOOM = new SimpleMachineBuilder(InfinityRegistrate, "loom",
-            InfinityRecipeTypes.LOOM_RECIPES).register();
+            InfinityRecipeTypes.LOOM_RECIPES)
+            .tooltipLang("Weaving Cloth from Threads", LV, MV, HV, EV)
+            .tooltipLang("Weaving Cloth from Threads")
+            .tooltipLang("Something something... String Theory?").register();
 
     // Machine Parts
     public static final MachineEntry<MachineDefinition>[] ELECTRODE_HOLDER = registerTieredMachines(InfinityRegistrate,
             "electrode_holder",
             ElectrodeHolderPartMachine::new,
             (tier, builder) -> builder
-                    .langValue("%s Electrode Holder".formatted(VNF[tier]))
+                    .lang("%s Electrode Holder".formatted(VNF[tier]))
                     .rotationState(RotationState.ALL)
                     .abilities(InfinityPartAbility.ELECTRODE_HOLDER)
                     .modelProperty(IS_FORMED, false)
                     .overlayTieredHullModel(InfinityCore.id("block/machine/part/electrode_holder"))
-                    .tooltips(LangHandler.getMultiLang("tfinfinity.machine.electrode_holder.tooltip"))
-                    .tooltips(Component.translatable("gtceu.part_sharing.disabled"))
+                    .tooltips(LangUtil.getFromMultiLang("machine.tfinfinity.electrode_holder.tooltip", 0),
+                            LangUtil.getFromMultiLang("machine.tfinfinity.electrode_holder.tooltip", 1),
+                            GTCommonComponents.PART_SHARING_DISABLED)
                     .register(),
             GTValues.tiersBetween(LV, GTCEuAPI.isHighTier() ? OpV : UV));
 
@@ -126,15 +135,14 @@ public class InfinityMachines {
             "fuel_bus",
             FuelBusPartMachine::new,
             (tier, builder) -> builder
-                    .langValue("%s Fuel Bus".formatted(VNF[tier]))
+                    .lang("%s Fuel Bus".formatted(VNF[tier]))
                     .rotationState(RotationState.ALL)
                     .abilities(InfinityPartAbility.FUEL_BUS)
                     .modelProperty(IS_FORMED, false)
                     .overlayTieredHullModel(GTCEu.id("block/machine/part/item_passthrough_hatch"))
-                    .tooltips(Component.translatable("tfinfinity.machine.fuel_bus.tooltip"))
-                    .tooltips(Component.translatable("gtceu.universal.tooltip.item_storage_capacity",
-                            (1 + Math.min(9, tier)) * (1 + Math.min(9, tier))))
-                    .tooltips(Component.translatable("gtceu.part_sharing.disabled"))
+                    .tooltips(Component.translatable("machine.tfinfinity.fuel_bus.tooltip"),
+                            GTCommonComponents.Tooltips.itemSlots((1 + Math.min(9, tier)) * (1 + Math.min(9, tier))),
+                            GTCommonComponents.PART_SHARING_DISABLED)
                     .register(),
             GTValues.tiersBetween(ULV, GTCEuAPI.isHighTier() ? OpV : UV));
 
@@ -143,16 +151,15 @@ public class InfinityMachines {
             "fuel_hatch",
             FuelHatchPartMachine::new,
             (tier, builder) -> builder
-                    .langValue("%s Fuel Hatch".formatted(VNF[tier]))
+                    .lang("%s Fuel Hatch".formatted(VNF[tier]))
                     .rotationState(RotationState.ALL)
                     .abilities(InfinityPartAbility.FUEL_HATCH)
                     .modelProperty(IS_FORMED, false)
                     .overlayTieredHullModel(GTCEu.id("block/machine/part/fluid_passthrough_hatch"))
-                    .tooltips(Component.translatable("tfinfinity.machine.fuel_hatch.tooltip"))
-                    .tooltips(Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity",
-                            FormattingUtil.formatNumbers(
-                                    FluidHatchPartMachine.getTankCapacity(FuelHatchPartMachine.INITIAL_TANK_CAPACITY, tier))))
-                    .tooltips(Component.translatable("gtceu.part_sharing.disabled"))
+                    .tooltips(Component.translatable("machine.tfinfinity.fuel_hatch.tooltip"),
+                            GTCommonComponents.Tooltips.fluidStorageCapacity(
+                                    FluidHatchPartMachine.getTankCapacity(FuelHatchPartMachine.INITIAL_TANK_CAPACITY, tier)),
+                            GTCommonComponents.PART_SHARING_DISABLED)
                     .register(),
             GTValues.tiersBetween(ULV, GTCEuAPI.isHighTier() ? OpV : UV));
 

@@ -7,45 +7,44 @@ import net.terrafirmainfinity.core.integration.emi.VolcanoFissureDictionary;
 import net.terrafirmainfinity.core.util.InfinityUtil;
 
 import com.gregtechceu.gtceu.data.lang.LangHandler;
-import com.gregtechceu.gtceu.data.lang.MachineLang;
+
+import net.neoforged.neoforge.common.data.LanguageProvider;
 
 import com.tterrag.registrate.providers.RegistrateLangProvider;
+import org.jetbrains.annotations.NotNull;
 
+import java.lang.reflect.Field;
 import java.util.Locale;
+import java.util.Map;
 
 public class InfinityLangHandler extends LangHandler {
 
     public static void init(RegistrateLangProvider provider) {
         // Materials
         // replaceMaterialLang(provider, "dawnstone", "Aurichalcum");
-        provider.add("metaitem.tool.tooltip.electrode.efficiency", "Electrode Efficiency: §9%d%%");
-        provider.add("tfinfinity.machine.electrode_holder.tooltip.0", "Electrode Holder for Multiblocks");
-        provider.add("tfinfinity.machine.electrode_holder.tooltip.1", "Do not touch while active");
-        provider.add("tfinfinity.machine.fuel_hatch.tooltip", "Liquid Fuel Input for Multiblocks");
-        provider.add("tfinfinity.machine.fuel_bus.tooltip", "Solid Fuel Input for Multiblocks");
-        provider.add("tfinfinity.recipe_logic.missing_electrode", "Missing Electrode");
+        provider.add("item.tfinfinity.electrode.tooltip.efficiency", "Electrode Efficiency: §9%d%%");
+        provider.add("machine.tfinfinity.electrode_holder.tooltip.0", "Electrode Holder for Multiblocks");
+        provider.add("machine.tfinfinity.electrode_holder.tooltip.1", "Do not touch while active");
+        provider.add("machine.tfinfinity.fuel_hatch.tooltip", "Liquid Fuel Input for Multiblocks");
+        provider.add("machine.tfinfinity.fuel_bus.tooltip", "Solid Fuel Input for Multiblocks");
 
-        provider.add("tfinfinity.machine.rotary_kiln.tooltip.0", "Bulk Roaster");
-        provider.add("tfinfinity.machine.rotary_kiln.tooltip.1", "Consumes Solid or Liquid Fuels in a Fuel Bus or Hatch");
+        provider.add("gui.tfinfinity.machine.electrode.missing_electrode", "Missing Electrode");
+        provider.add("gui.tfinfinity.machine.electrode.efficiency", "Electrode Efficiency: %s%%");
+        provider.add("gui.tfinfinity.machine.electrode.electrode_durability", "Electrode Durability: %s%%");
 
-        provider.add("tfinfinity.machine.electric_rotary_kiln.tooltip.0", "Electrical Bulk Roaster");
-        provider.add("tfinfinity.machine.electric_rotary_kiln.tooltip.1",
-                "§6Cupronickel §7coils are §f25%%§7 slower. Every coil after §bKanthal§7 increases speed by §f50%%§7.");
+        provider.add("gui.tfinfinity.machine.fuel.burn_time", "Burn Time Remaining: %d");
+        provider.add("gui.tfinfinity.machine.fuel.hatch_consumption", "Consumes %dmb/%dt");
+        provider.add("gui.tfinfinity.machine.fuel.bus_consumption", "Consumes %dx fuel every %d ticks");
 
-        provider.add("tfinfinity.multiblock.burn_time", "Burn Time Remaining: %d");
-        provider.add("tfinfinity.multiblock.fuel_rate.hatch", "Consumes %dmb/%dt");
-        provider.add("tfinfinity.multiblock.fuel_rate.bus", "Consumes %dx fuel every %d ticks");
+        provider.add("gui.tfinfinity.recipe.crucible.material", "Crucible: %s");
+        provider.add("gui.tfinfinity.machine.induction_furnace.operating_temperature", "Safe Operating Temp: %s");
 
-        provider.add("tfinfinity.multiblock.crucible.material", "Crucible: %s");
-        provider.add("tfinfinity.multiblock.crucible.operating_temperature", "Safe Operating Temp: %s");
+        provider.add("block.tfinfinity.crucible.tooltip.heat", "§cMax Operating Temperature: §f%d K");
 
-        provider.add("tfinfinity.recipe.crucible.material", "Crucible: %s");
-        provider.add("block.tfinfinity.crucible.tooltip_heat", "§cMax Operating Temperature: §f%d K");
-
+        // Items
         addToolClassLang(provider, "Chisel");
         addToolClassLang(provider, "Mace");
 
-        // Items
         replaceToolLang(provider, "chisel", "%s Chisel");
         replaceToolLang(provider, "mace", "%s Mace");
 
@@ -72,17 +71,7 @@ public class InfinityLangHandler extends LangHandler {
         provider.add("tfinfinity.tooltip.ore_prospector_mode_vein", "per-vein");
         provider.add("tfinfinity.tooltip.ore_prospector_mode_block", "per-block");
 
-        // Machines & Recipe Types
-        MachineLang.standardTooltips(provider, "tfinfinity.machine", "roaster",
-                "Gas Collector via Ore Processing",
-                "Gas Collector via Ore Processing",
-                "Sulfide roast, anyone?");
-
-        MachineLang.standardTooltips(provider, "tfinfinity.machine", "loom",
-                "Weaving Cloth from Threads",
-                "Weaving Cloth from Threads",
-                "Something something... String Theory?");
-
+        // Materials
         provider.add("fluid.gtceu.salt", "Molten Salt");
 
         // InfinityEmiPlugin
@@ -165,11 +154,24 @@ public class InfinityLangHandler extends LangHandler {
         replace(provider, "tfinfinity.ore_vein.surface_bauxite_tropical", "Surface Bauxite (Tropical)");
     }
 
+    public static void addToolClassLang(RegistrateLangProvider provider, String toolClass) {
+        provider.add("item.gtceu.tool.class." + toolClass.toLowerCase(Locale.ROOT).replace(' ', '_'), toolClass);
+    }
+
     public static void replaceToolLang(RegistrateLangProvider provider, String id, String name) {
         replace(provider, "item.gtceu.tool." + id, name);
     }
 
-    public static void addToolClassLang(RegistrateLangProvider provider, String toolClass) {
-        provider.add("gtceu.tool.class." + toolClass.toLowerCase(Locale.ROOT).replace(' ', '_'), toolClass);
+    public static void replace(@NotNull RegistrateLangProvider provider, @NotNull String key, @NotNull String value) {
+        try {
+            // the regular lang mappings
+            Field field = LanguageProvider.class.getDeclaredField("data");
+            field.setAccessible(true);
+            // noinspection unchecked
+            Map<String, String> map = (Map<String, String>) field.get(provider);
+            map.put(key, value);
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            throw new RuntimeException("Error replacing entry in datagen.", e);
+        }
     }
 }

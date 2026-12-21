@@ -6,7 +6,7 @@ import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeViewerWidget;
 import com.gregtechceu.gtceu.api.recipe.gui.RecipeUIModifier;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -62,7 +62,7 @@ public class InfinityRecipeUIModifiers {
     };
 
     private static TextWidget createCrucibleTextWidget(ICrucibleType crucibleType) {
-        return new TextWidget<>(Text.lang("tfinfinity.recipe.crucible.material",
+        return new TextWidget<>(Text.lang("gui.tfinfinity.recipe.crucible.material",
                 Component.translatable(crucibleType.getMaterial().value().getUnlocalizedName())
                         .getString()));
     }
@@ -82,7 +82,7 @@ public class InfinityRecipeUIModifiers {
             temp = recipe.data.getInt("ebf_temp");
 
             widget.textComponents.child(new TextWidget<>(
-                    Text.lang("gtceu.recipe.temperature", FormattingUtil.formatTemperature(temp))));
+                    Text.lang("gui.gtceu.recipe.temperature", FormattingUtil.formatTemperature(temp))));
 
             return temp;
         }

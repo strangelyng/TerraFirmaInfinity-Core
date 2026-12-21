@@ -2,6 +2,7 @@ package net.terrafirmainfinity.core.common;
 
 import net.terrafirmainfinity.core.InfinityCore;
 import net.terrafirmainfinity.core.api.InfinityAPI;
+import net.terrafirmainfinity.core.common.data.InfinityCreativeModeTabs;
 import net.terrafirmainfinity.core.common.data.InfinityCrucibleBlock;
 import net.terrafirmainfinity.core.common.data.InfinityTagPrefix;
 import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
@@ -64,7 +65,7 @@ import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 public class InfinityBlocks {
 
     static {
-        InfinityRegistrate.creativeModeTab(() -> InfinityCore.INFINITY_CREATIVE_TAB);
+        InfinityRegistrate.creativeModeTab(() -> InfinityCreativeModeTabs.INFINITY_CORE);
     }
 
     public static final BlockEntry<Block> HERMETIC_CASING_ULV = InfinityRegistrate
@@ -166,9 +167,10 @@ public class InfinityBlocks {
 
     // Coils
 
-    private static BlockEntry<CoilBlock> createCoilBlock(ICoilType coilType) {
+    private static BlockEntry<CoilBlock> createCoilBlock(ICoilType coilType, String lang) {
         BlockEntry<CoilBlock> coilBlock = InfinityRegistrate
                 .block("%s_coil_block".formatted(coilType.getName()), p -> new CoilBlock(p, coilType))
+                .lang(lang)
                 .initialProperties(() -> Blocks.IRON_BLOCK)
                 .addLayer(() -> RenderType::cutoutMipped)
                 .blockstate(GTModels.createCoilModel(coilType))
@@ -183,9 +185,9 @@ public class InfinityBlocks {
     // Crucibles
 
     public static final BlockEntry<InfinityCrucibleBlock> ALUMINA_CRUCIBLE = createCrucibleBlock(
-            InfinityCrucibleBlock.CrucibleType.ALUMINA);
+            InfinityCrucibleBlock.CrucibleType.ALUMINA, "Alumina Crucible");
 
-    private static BlockEntry<InfinityCrucibleBlock> createCrucibleBlock(ICrucibleType crucibleType) {
+    private static BlockEntry<InfinityCrucibleBlock> createCrucibleBlock(ICrucibleType crucibleType, String lang) {
         BlockEntry<InfinityCrucibleBlock> crucibleBlock = InfinityRegistrate
                 .block("%s_crucible".formatted(crucibleType.getName()), p -> new InfinityCrucibleBlock(ExtendedProperties.of()
                         .mapColor(MapColor.METAL)
@@ -194,6 +196,7 @@ public class InfinityBlocks {
                         .blockEntity(TFCBlockEntities.CRUCIBLE)
                         .serverTicks(CrucibleBlockEntity::serverTick),
                         crucibleType))
+                .lang(lang)
                 .initialProperties(TFCBlocks.CRUCIBLE::get)
                 .loot((table, block) -> table.add(block, LootTable.lootTable()
                         .withPool(table.applyExplosionCondition(

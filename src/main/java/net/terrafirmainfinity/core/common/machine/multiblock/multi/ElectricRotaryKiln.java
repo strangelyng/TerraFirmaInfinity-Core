@@ -80,8 +80,9 @@ public class ElectricRotaryKiln {
             })
             .workableCasingModel(InfinityCore.id("block/casings/solid/machine_casing_steel_plated_bricks"),
                     GTCEu.id("block/multiblock/blast_furnace"))
-            .tooltips(Component.translatable("tfinfinity.machine.electric_rotary_kiln.tooltip.0"),
-                    Component.translatable("tfinfinity.machine.electric_rotary_kiln.tooltip.1"))
+            .tooltipLang("Electrical Bulk Roaster",
+                    "§6Cupronickel§r coils are §f25%%§r slower. Every coil after §bKanthal§r increases speed by §f50%%§r.")
+            .defaultTooltip()
             .additionalDisplay((controller, syncManager) -> {
                 if (!(controller instanceof CoilWorkableElectricMultiblockMachine coilMachine))
                     return Collections.emptyList();
@@ -91,7 +92,7 @@ public class ElectricRotaryKiln {
                         () -> new IntSyncValue(() -> coilMachine.getCoilTier()));
 
                 return Collections.singletonList(Text
-                        .dynamic(() -> Component.translatable("gtceu.multiblock.pyrolyse_oven.speed",
+                        .dynamic(() -> Component.translatable("gui.gtceu.machine.pyrolyse_oven.processing_speed",
                                 coilTier.getIntValue() == 0 ? 75 : 50 * (coilTier.getIntValue() + 1)))
                         .asWidget().setEnabledIf(w -> isFormed.getBoolValue()));
             })

@@ -22,8 +22,6 @@ import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 
-import net.minecraft.network.chat.Component;
-
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
@@ -75,8 +73,9 @@ public class RotaryKiln {
             })
             .workableCasingModel(InfinityCore.id("block/casings/solid/machine_casing_steel_plated_bricks"),
                     InfinityCore.id("block/machines/roaster"))
-            .tooltips(Component.translatable("tfinfinity.machine.rotary_kiln.tooltip.0"),
-                    Component.translatable("tfinfinity.machine.rotary_kiln.tooltip.1"))
+            .tooltipLang("Bulk Roaster",
+                    "Consumes Solid or Liquid Fuels in a Fuel Bus or Hatch.")
+            .defaultTooltip()
             .register();
 
     private static ModifierFunction parallelProcessing(MetaMachine machine, GTRecipe recipe) {

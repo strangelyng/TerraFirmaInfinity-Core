@@ -17,7 +17,7 @@ import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.common.block.CoilBlock;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.dries007.tfc.common.blocks.devices.CrucibleBlock;
 
@@ -245,20 +245,20 @@ public class InductionFurnaceMachine extends WorkableElectricMultiblockMachine {
 
         widgets.addAll(super.getWidgetsForDisplay(syncManager));
 
-        widgets.add(Text.dynamic(() -> Component.translatable("gtceu.multiblock.large_boiler.temperature",
+        widgets.add(Text.dynamic(() -> Component.translatable("gui.gtceu.machine.large_boiler.temperature",
                 currentTemperature.getIntValue(), targetTemperature.getIntValue()).withStyle(ChatFormatting.WHITE)).asWidget()
                 .setEnabledIf(w -> isFormed.getBoolValue()));
 
         widgets.add(Text.dynamic(() -> {
             Component material = Component.translatable(crucibleMaterial.getStringValue()).withStyle(ChatFormatting.GRAY);
-            return Component.translatable("tfinfinity.multiblock.crucible.material", material)
+            return Component.translatable("gui.tfinfinity.recipe.crucible.material", material)
                     .withStyle(ChatFormatting.GRAY);
         }).asWidget().setEnabledIf(w -> isFormed.getBoolValue()));
 
         widgets.add(Text.dynamic(() -> {
             Component temp = Component.literal(FormattingUtil.formatNumbers(operatingTemperature.getIntValue()) + "K")
                     .withStyle(ChatFormatting.RED);
-            return Component.translatable("tfinfinity.multiblock.crucible.operating_temperature", temp)
+            return Component.translatable("gui.tfinfinity.machine.induction_furnace.operating_temperature", temp)
                     .withStyle(ChatFormatting.GRAY);
         }).asWidget().setEnabledIf(w -> isFormed.getBoolValue()));
 

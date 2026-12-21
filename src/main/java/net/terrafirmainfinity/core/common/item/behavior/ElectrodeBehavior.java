@@ -25,9 +25,7 @@ public class ElectrodeBehavior implements IMaterialPartItem, ISubItemHandler {
     @Override
     public void fillItemCategory(Item item, CreativeModeTab category, NonNullList<ItemStack> items) {
         for (Material material : GTRegistries.MATERIALS) {
-            if (!material.hasProperty(InfinityPropertyKeys.ELECTRODE)) {
-                continue;
-            }
+            if (!material.hasProperty(InfinityPropertyKeys.ELECTRODE)) continue;
 
             var electrodeStack = new ItemStack(item);
             var behavior = ElectrodeBehavior.getBehavior(electrodeStack);
@@ -67,7 +65,7 @@ public class ElectrodeBehavior implements IMaterialPartItem, ISubItemHandler {
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag isAdvanced) {
         IMaterialPartItem.super.appendHoverText(stack, context, tooltipComponents, isAdvanced);
         tooltipComponents
-                .add(Component.translatable("metaitem.tool.tooltip.electrode.efficiency", getElectrodeEfficiency(stack)));
+                .add(Component.translatable("item.tfinfinity.electrode.tooltip.efficiency", getElectrodeEfficiency(stack)));
     }
 
     @Nullable

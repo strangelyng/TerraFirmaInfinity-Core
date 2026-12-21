@@ -35,7 +35,7 @@ public class InfinityCrucibleBlock extends CrucibleBlock {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, tooltip, tooltipFlag);
-        tooltip.add(Component.translatable("block.tfinfinity.crucible.tooltip_heat", crucibleType.getOperatingTemperature()));
+        tooltip.add(Component.translatable("block.tfinfinity.crucible.tooltip.heat", crucibleType.getOperatingTemperature()));
     }
 
     public enum CrucibleType implements StringRepresentable, ICrucibleType {

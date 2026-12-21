@@ -25,6 +25,7 @@ import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
 import com.gregtechceu.gtceu.utils.GTUtil;
 import com.gregtechceu.gtceu.utils.ISubscription;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 
@@ -98,7 +99,8 @@ public class ElectrodeHolderPartMachine extends TieredPartMachine implements IMu
     @Override
     public boolean onWorking(WorkableMultiblockMachine controller) {
         if (!hasElectrode()) {
-            return false;
+            controller.recipeLogic.setWaiting(Component.translatable("gui.tfinfinity.machine.electrode.missing_electrode"));
+            return true;
         }
         if (getOffsetTimer() % 20 == 0) {
             var numMaintenanceProblems = 0;
@@ -188,14 +190,12 @@ public class ElectrodeHolderPartMachine extends TieredPartMachine implements IMu
         int electrodeEfficiency = getElectrodeEfficiency();
         if (electrodeEfficiency == -1) return -1;
         int holderEfficiency = getHolderEfficiency();
-        if (holderEfficiency == -1) return -1;
         return Math.max(getBaseEfficiency(), electrodeEfficiency * holderEfficiency / 100);
     }
 
     public int getHolderEfficiency() {
         int tierDifference = getTierDifference();
-        if (tierDifference == -1) return -1;
-        return 100 + 10 * tierDifference;
+        return Math.max(100 + 5 * tierDifference, 100);
     }
 
     public int getElectrodeEfficiency() {

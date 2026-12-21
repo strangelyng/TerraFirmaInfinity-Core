@@ -12,7 +12,7 @@ import com.gregtechceu.gtceu.api.machine.trait.multiblock.MultiblockMachineTrait
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -136,7 +136,7 @@ public class FuelTrait extends MultiblockMachineTrait implements IRecipeLogicMod
                 fuelInput.consumeFuel(fuelConsumption, false);
                 return true;
             } else {
-                RecipeLogic.putFailureReason(this, recipe, Component.translatable("gtceu.recipe_logic.insufficient_fuel"));
+                RecipeLogic.putFailureReason(this, recipe, Component.translatable("gui.gtceu.recipe.insufficient_fuel"));
                 return false;
             }
         }
@@ -149,11 +149,11 @@ public class FuelTrait extends MultiblockMachineTrait implements IRecipeLogicMod
 
         if (burnTime <= 0) {
             if (!fuelInput.isReadyForRecipe()) {
-                getMachine().recipeLogic.setWaiting(Component.translatable("gtceu.recipe_logic.insufficient_fuel"));
+                getMachine().recipeLogic.setWaiting(Component.translatable("gui.gtceu.recipe.insufficient_fuel"));
             } else {
                 compareCachedFuels();
                 if (fuelDuration < 1 || !fuelInput.consumeFuel(fuelConsumption, true)) {
-                    getMachine().recipeLogic.setWaiting(Component.translatable("gtceu.recipe_logic.insufficient_fuel"));
+                    getMachine().recipeLogic.setWaiting(Component.translatable("gui.gtceu.recipe.insufficient_fuel"));
                     return true;
                 }
                 addBurnTime(fuelDuration);
@@ -222,7 +222,7 @@ public class FuelTrait extends MultiblockMachineTrait implements IRecipeLogicMod
         return Text.dynamic(() -> {
             Component time = Component.literal(FormattingUtil.formatTime(burnTime.getIntValue()))
                     .withStyle(ChatFormatting.YELLOW);
-            return Component.translatable("tfinfinity.multiblock.burn_time", time)
+            return Component.translatable("gui.tfinfinity.machine.fuel.burn_time", time)
                     .withStyle(ChatFormatting.GRAY);
         }).asWidget()
                 .setEnabledIf(widget -> !liquidFueled.getBoolValue());
@@ -243,7 +243,7 @@ public class FuelTrait extends MultiblockMachineTrait implements IRecipeLogicMod
 
             String type = liquidFueled.getBoolValue() ? "hatch" : "bus";
 
-            return Component.translatable("tfinfinity.multiblock.fuel_rate." + type, amount, rate)
+            return Component.translatable("gui.tfinfinity.machine.fuel." + type + "_consumption", amount, rate)
                     .withStyle(ChatFormatting.GRAY);
         }).asWidget()
                 .setEnabledIf(widget -> (fuelConsumption.getIntValue() > 0 && fuelDuration.getIntValue() > 0));

@@ -31,7 +31,6 @@ import net.dries007.tfc.common.blocks.TFCBlocks;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -47,25 +46,15 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 import com.mojang.logging.LogUtils;
-import com.tterrag.registrate.util.entry.RegistryEntry;
 import org.slf4j.Logger;
 
 @Mod(InfinityCore.MOD_ID)
 public class InfinityCore {
 
     public static final String MOD_ID = "tfinfinity";
+    public static final String NAME = "TerraFirmaInfinity";
     public static final Logger LOGGER = LogUtils.getLogger();
     public static GTRegistrate InfinityRegistrate = GTRegistrate.create(MOD_ID);
-
-    public static RegistryEntry<CreativeModeTab, CreativeModeTab> INFINITY_CREATIVE_TAB = InfinityRegistrate.defaultCreativeTab(
-            InfinityCore.MOD_ID,
-            builder -> builder
-                    .title(InfinityRegistrate
-                            .addLang("itemGroup", InfinityCore.id("creative_tab"),
-                                    "TerraFirmaInfinity (Coremod)"))
-                    .icon(InfinityItems.STEAM_MOTOR::asStack)
-                    .build())
-            .register();
 
     public InfinityCore(IEventBus modBus, ModContainer modContainer) {
         InfinityCoreDatagen.init();
@@ -112,6 +101,7 @@ public class InfinityCore {
         InfinityTagPrefix.init();
 
         InfinityCovers.init();
+        InfinityCreativeModeTabs.init();
 
         InfinityBlocks.init();
         InfinityItems.init();

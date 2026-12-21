@@ -52,6 +52,8 @@ public class SpiralSeparator {
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
                     GTCEu.id("block/machines/ore_washer"))
+            .tooltipLang("Ore Sorting by Gravity and Water")
+            .defaultTooltip()
             .register();
 
     private static ModifierFunction parallelProcessing(MetaMachine machine, GTRecipe recipe) {

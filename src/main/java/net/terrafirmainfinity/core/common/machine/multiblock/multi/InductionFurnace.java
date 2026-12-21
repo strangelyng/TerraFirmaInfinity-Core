@@ -62,6 +62,9 @@ public class InductionFurnace {
             })
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
                     GTCEu.id("block/machines/polarizer"))
+            .tooltipLang("Using Magnetic Fields to Heat Metal",
+                    "Requires a steady supply of coolant (Water) to maintain coil integrity.")
+            .defaultTooltip()
             .register();
 
     public static void init() {}

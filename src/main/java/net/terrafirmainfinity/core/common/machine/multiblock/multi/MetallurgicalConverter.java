@@ -51,6 +51,8 @@ public class MetallurgicalConverter {
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
                     GTCEu.id("block/multiblock/blast_furnace"))
+            .tooltipLang("Bulk Steel Processing")
+            .defaultTooltip()
             .register();
 
     public static ModifierFunction recipeModifier(MetaMachine machine, GTRecipe recipe) {

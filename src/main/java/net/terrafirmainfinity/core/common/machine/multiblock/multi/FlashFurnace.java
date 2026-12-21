@@ -73,6 +73,8 @@ public class FlashFurnace {
             .partSorter(Comparator.comparingInt(p -> p.getBlockPos().getY()))
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_heatproof"),
                     GTCEu.id("block/multiblock/blast_furnace"))
+            .tooltipLang("Matte Refinery")
+            .defaultTooltip()
             .register();
 
     public static void init() {}

@@ -37,6 +37,8 @@ public class ElectrolyticCell {
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
                     GTCEu.id("block/machines/electrolyzer"))
+            .tooltipLang("Advanced Electrolytic Processing")
+            .defaultTooltip()
             .register();
 
     public static void init() {}
