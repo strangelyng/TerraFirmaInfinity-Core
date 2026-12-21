@@ -40,7 +40,7 @@ public class InfinityCrucibleBlock extends CrucibleBlock {
 
     public enum CrucibleType implements StringRepresentable, ICrucibleType {
 
-        FIRECLAY("fire_clay", 1400, GTMaterials.Fireclay, Helpers.identifier("block/devices/crucible")),
+        FIRECLAY("fireclay", 1400, GTMaterials.Fireclay, Helpers.identifier("block/devices/crucible")),
         ALUMINA("alumina", 1900, InfinityMaterials.Alumina, InfinityCore.id("block/alumina_crucible"));
 
         @NotNull

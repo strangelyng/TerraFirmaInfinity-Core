@@ -33,7 +33,8 @@ public class InfinityItems {
     // Covers
     public static ItemEntry<ComponentItem> COVER_AIR_VENT = InfinityRegistrate
             .item("air_vent_cover", ComponentItem::new)
-            .lang("Air Vent Cover")
+            .transform(nameAndTooltip("Air Vent Cover",
+                    "Fills attached containers with dimensional Airs as §fCover§r."))
             .onRegister(attach(new CoverPlaceBehavior(InfinityCovers.AIR_VENT)))
             .register();
 

@@ -5,6 +5,7 @@ import net.terrafirmainfinity.core.api.InfinityAPI;
 import net.terrafirmainfinity.core.common.data.InfinityCreativeModeTabs;
 import net.terrafirmainfinity.core.common.data.InfinityCrucibleBlock;
 import net.terrafirmainfinity.core.common.data.InfinityTagPrefix;
+import net.terrafirmainfinity.core.common.data.block.DamagedCrucibleBlock;
 import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
 import net.terrafirmainfinity.core.common.data.block.LateriteBlock;
 import net.terrafirmainfinity.core.common.data.models.InfinityModels;
@@ -62,6 +63,7 @@ import java.util.Locale;
 
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
+@SuppressWarnings("unused")
 public class InfinityBlocks {
 
     static {
@@ -119,6 +121,20 @@ public class InfinityBlocks {
                         InfinityCore.id("block/casings/unique/electrode_assembly"),
                         GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
                         GTCEu.id("block/casings/solid/machine_casing_solid_steel")));
+            });
+
+    public static final BlockEntry<Block> INDUCTION_COIL_ASSEMBLY = createCasingBlock("induction_coil_assembly",
+            (ctx, prov) -> {
+                prov.simpleBlock(ctx.getEntry(), prov.models().cubeColumn(ctx.getName(),
+                        InfinityCore.id("block/casings/unique/induction_coil_side"),
+                        InfinityCore.id("block/casings/unique/induction_coil_top")));
+            });
+
+    public static final BlockEntry<Block> INDUCTION_COIL_DAMAGED = createCasingBlock("damaged_induction_coil_assembly",
+            (ctx, prov) -> {
+                prov.simpleBlock(ctx.getEntry(), prov.models().cubeColumn(ctx.getName(),
+                        InfinityCore.id("block/casings/unique/induction_coil_damaged"),
+                        InfinityCore.id("block/casings/unique/induction_coil_top")));
             });
 
     private static BlockEntry<Block> createCasingBlock(String name, ResourceLocation texture) {
@@ -183,9 +199,14 @@ public class InfinityBlocks {
     }
 
     // Crucibles
-
     public static final BlockEntry<InfinityCrucibleBlock> ALUMINA_CRUCIBLE = createCrucibleBlock(
             InfinityCrucibleBlock.CrucibleType.ALUMINA, "Alumina Crucible");
+
+    public static final BlockEntry<DamagedCrucibleBlock> DAMAGED_FIRECLAY_CRUCIBLE = createDamagedCrucibleBlock(
+            InfinityCrucibleBlock.CrucibleType.FIRECLAY, "Damaged Fire Clay Crucible");
+
+    public static final BlockEntry<DamagedCrucibleBlock> DAMAGED_ALUMINA_CRUCIBLE = createDamagedCrucibleBlock(
+            InfinityCrucibleBlock.CrucibleType.ALUMINA, "Damaged Alumina Crucible");
 
     private static BlockEntry<InfinityCrucibleBlock> createCrucibleBlock(ICrucibleType crucibleType, String lang) {
         BlockEntry<InfinityCrucibleBlock> crucibleBlock = InfinityRegistrate
@@ -222,6 +243,21 @@ public class InfinityBlocks {
                 .register();
         InfinityAPI.CRUCIBLES.put(crucibleType, crucibleBlock);
         return crucibleBlock;
+    }
+
+    private static BlockEntry<DamagedCrucibleBlock> createDamagedCrucibleBlock(ICrucibleType crucibleType, String lang) {
+        BlockEntry<DamagedCrucibleBlock> damagedCrucibleBlock = InfinityRegistrate
+                .block("damaged_%s_crucible".formatted(crucibleType.getName()), DamagedCrucibleBlock::new)
+                .lang(lang)
+                .initialProperties(TFCBlocks.CRUCIBLE::get)
+                .addLayer(() -> RenderType::cutoutMipped)
+                .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .blockstate(InfinityModels.createDamagedCrucibleModel(crucibleType))
+                .item(BlockItem::new)
+                .build()
+                .register();
+        InfinityAPI.DAMAGED_CRUCIBLES.put(crucibleType, damagedCrucibleBlock);
+        return damagedCrucibleBlock;
     }
 
     // Laterites

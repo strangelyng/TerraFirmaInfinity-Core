@@ -1,7 +1,9 @@
 package net.terrafirmainfinity.core.common.machine.multiblock;
 
 import net.terrafirmainfinity.core.api.InfinityAPI;
+import net.terrafirmainfinity.core.common.InfinityBlocks;
 import net.terrafirmainfinity.core.common.data.InfinityCrucibleBlock;
+import net.terrafirmainfinity.core.common.data.block.DamagedCrucibleBlock;
 import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
 
 import com.gregtechceu.gtceu.api.GTValues;
@@ -16,7 +18,6 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
-import com.gregtechceu.gtceu.common.block.CoilBlock;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.dries007.tfc.common.blocks.devices.CrucibleBlock;
@@ -25,8 +26,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
@@ -171,7 +173,6 @@ public class InductionFurnaceMachine extends WorkableElectricMultiblockMachine {
         updateHeatSubscription();
     }
 
-    // TODO: FINISH THIS
     protected void damageCoils(int timesToRun) {
         for (int i = 0; i < timesToRun; i++) {
             BlockPos cruciblePos = getBlockPos().relative(getFrontFacing().getOpposite(), 2).above();
@@ -183,19 +184,20 @@ public class InductionFurnaceMachine extends WorkableElectricMultiblockMachine {
 
             BlockPos targetPos = cruciblePos.offset(offset);
 
-            if (level.getBlockState(targetPos).getBlock() instanceof CoilBlock) {
-                level.setBlockAndUpdate(targetPos, Blocks.COBBLESTONE.defaultBlockState()); // Make this an actual damaged block
-                // Add sounds/effects
+            if (level.getBlockState(targetPos).getBlock().defaultBlockState().is(InfinityBlocks.INDUCTION_COIL_ASSEMBLY)) {
+                level.setBlockAndUpdate(targetPos, InfinityBlocks.INDUCTION_COIL_DAMAGED.getDefaultState());
+                this.level.playSound(null, targetPos, SoundEvents.NETHERITE_BLOCK_BREAK, SoundSource.BLOCKS, 1.2f, 1.0f);
             }
         }
     }
 
     protected void damageCrucible() {
         BlockPos cruciblePos = getBlockPos().relative(getFrontFacing().getOpposite(), 2).above();
+        DamagedCrucibleBlock damagedCrucibleBlock = InfinityAPI.DAMAGED_CRUCIBLES.get(getCrucibleType()).get();
 
         if (level.getBlockState(cruciblePos).getBlock() instanceof CrucibleBlock) {
-            level.setBlockAndUpdate(cruciblePos, Blocks.COBBLESTONE.defaultBlockState()); // Make this an actual damaged block
-            // Add sounds/effects
+            level.setBlockAndUpdate(cruciblePos, damagedCrucibleBlock.defaultBlockState());
+            level.playSound(null, cruciblePos, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
         }
     }
 

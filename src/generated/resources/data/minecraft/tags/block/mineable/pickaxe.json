@@ -1,6 +1,8 @@
 {
   "values": [
     "tfinfinity:alumina_crucible",
+    "tfinfinity:damaged_fireclay_crucible",
+    "tfinfinity:damaged_alumina_crucible",
     "tfinfinity:anthracite"
   ]
 }

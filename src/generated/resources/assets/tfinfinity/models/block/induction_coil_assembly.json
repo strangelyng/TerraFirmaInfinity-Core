@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "tfinfinity:block/casings/unique/induction_coil_top",
+    "side": "tfinfinity:block/casings/unique/induction_coil_side"
+  }
+}

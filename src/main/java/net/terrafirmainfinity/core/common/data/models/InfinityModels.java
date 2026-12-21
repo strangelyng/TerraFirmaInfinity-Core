@@ -2,6 +2,7 @@ package net.terrafirmainfinity.core.common.data.models;
 
 import net.terrafirmainfinity.core.InfinityCore;
 import net.terrafirmainfinity.core.common.data.InfinityCrucibleBlock;
+import net.terrafirmainfinity.core.common.data.block.DamagedCrucibleBlock;
 import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
 
 import com.gregtechceu.gtceu.GTCEu;
@@ -90,6 +91,29 @@ public class InfinityModels {
             builder.part().modelFile(connection).rotationY(0).addModel().condition(BlockStateProperties.EAST, true);
             builder.part().modelFile(connection).rotationY(90).addModel().condition(BlockStateProperties.SOUTH, true);
             builder.part().modelFile(connection).rotationY(180).addModel().condition(BlockStateProperties.WEST, true);
+        };
+    }
+
+    public static NonNullBiConsumer<DataGenContext<Block, DamagedCrucibleBlock>, RegistrateBlockstateProvider> createDamagedCrucibleModel(ICrucibleType crucibleType) {
+        return (ctx, prov) -> {
+            String name = ctx.getName();
+            Block block = ctx.getEntry();
+
+            ResourceLocation textureLocation = crucibleType.getTexture();
+
+            ResourceLocation sideTexture = ResourceLocation.fromNamespaceAndPath(textureLocation.getNamespace(),
+                    textureLocation.getPath() + "/side");
+            ResourceLocation topTexture = ResourceLocation.fromNamespaceAndPath(textureLocation.getNamespace(),
+                    textureLocation.getPath() + "/top");
+
+            ModelFile base = prov.models()
+                    .withExistingParent("block/" + name,
+                            ResourceLocation.fromNamespaceAndPath(InfinityCore.MOD_ID, "block/crucible_damaged"))
+                    .texture("side", sideTexture)
+                    .texture("top", topTexture)
+                    .texture("particle", sideTexture);
+
+            prov.simpleBlock(block, base);
         };
     }
 

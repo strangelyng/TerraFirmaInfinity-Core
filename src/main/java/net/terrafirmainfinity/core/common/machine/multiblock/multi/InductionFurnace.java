@@ -1,6 +1,7 @@
 package net.terrafirmainfinity.core.common.machine.multiblock.multi;
 
 import net.terrafirmainfinity.core.api.InfinityAPI;
+import net.terrafirmainfinity.core.common.InfinityBlocks;
 import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
 import net.terrafirmainfinity.core.common.machine.multiblock.InductionFurnaceMachine;
 
@@ -55,7 +56,7 @@ public class InductionFurnace {
                                 .and(maintenance)
                                 .and(energyPredicate))
                         .where('G', blocks(AllBlocks.METAL_GIRDER.get()))
-                        .where('I', blocks(GTBlocks.COIL_CUPRONICKEL.get())) // Placeholder: Induction Coil Assembly
+                        .where('I', blocks(InfinityBlocks.INDUCTION_COIL_ASSEMBLY.get()))
                         .where('C', crucibles())
                         .where('#', air())
                         .build();

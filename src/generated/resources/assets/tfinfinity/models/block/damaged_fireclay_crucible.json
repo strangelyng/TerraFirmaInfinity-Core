@@ -1,0 +1,8 @@
+{
+  "parent": "tfinfinity:block/crucible_damaged",
+  "textures": {
+    "particle": "tfc:block/devices/crucible/side",
+    "side": "tfc:block/devices/crucible/side",
+    "top": "tfc:block/devices/crucible/top"
+  }
+}

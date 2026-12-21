@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "tfinfinity:block/induction_coil_assembly"
+    }
+  }
+}

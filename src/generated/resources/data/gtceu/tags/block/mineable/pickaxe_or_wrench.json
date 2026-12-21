@@ -7,6 +7,8 @@
     "tfinfinity:lead_machine_casing",
     "tfinfinity:lead_pipe_casing",
     "tfinfinity:stainless_steel_pipe_casing",
-    "tfinfinity:electrode_assembly"
+    "tfinfinity:electrode_assembly",
+    "tfinfinity:induction_coil_assembly",
+    "tfinfinity:damaged_induction_coil_assembly"
   ]
 }

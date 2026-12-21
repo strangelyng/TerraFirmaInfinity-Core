@@ -1,6 +1,7 @@
 package net.terrafirmainfinity.core;
 
 import net.terrafirmainfinity.core.api.InfinityAPI;
+import net.terrafirmainfinity.core.api.sync_system.data_transformers.InfinityValueTransformers;
 import net.terrafirmainfinity.core.client.InfinityCoreClient;
 import net.terrafirmainfinity.core.common.InfinityBlocks;
 import net.terrafirmainfinity.core.common.InfinityItems;
@@ -64,6 +65,7 @@ public class InfinityCore {
         InfinityRegistrate.registerEventListeners(modBus);
 
         InfinityParticles.init(modBus);
+        InfinityValueTransformers.init();
 
         if (FMLEnvironment.dist.isClient()) {
             InfinityCoreClient.init(modBus);
