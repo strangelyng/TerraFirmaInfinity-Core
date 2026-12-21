@@ -79,8 +79,8 @@ public class InductionFurnaceMachine extends WorkableElectricMultiblockMachine {
     }
 
     @Override
-    public InductionFurnaceMachine.InductionFurnaceRecipeLogic getRecipeLogic() {
-        return (InductionFurnaceMachine.InductionFurnaceRecipeLogic) super.getRecipeLogic();
+    public InductionFurnaceRecipeLogic getRecipeLogic() {
+        return (InductionFurnaceRecipeLogic) super.getRecipeLogic();
     }
 
     @Override

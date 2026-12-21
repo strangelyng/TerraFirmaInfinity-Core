@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.ITieredMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
@@ -30,8 +31,13 @@ public class ElectrodeMachine extends WorkableElectricMultiblockMachine implemen
     private final int tier;
 
     public ElectrodeMachine(BlockEntityCreationInfo info, int tier) {
-        super(info);
+        super(info, new ElectrodeMachineRecipeLogic());
         this.tier = tier;
+    }
+
+    @Override
+    public ElectrodeMachineRecipeLogic getRecipeLogic() {
+        return (ElectrodeMachineRecipeLogic) super.getRecipeLogic();
     }
 
     private @Nullable ElectrodeHolderPartMachine getElectrodeHolder() {
@@ -48,10 +54,18 @@ public class ElectrodeMachine extends WorkableElectricMultiblockMachine implemen
         return electrodeHolder != null && electrodeHolder.hasElectrode();
     }
 
-    public int getTotalEfficiency() {
+    public int getHolderEfficiency() {
+        var electrodeHolder = getElectrodeHolder();
+        if (electrodeHolder != null) {
+            return electrodeHolder.getHolderEfficiency();
+        }
+        return -1;
+    }
+
+    public int getElectrodeEfficiency() {
         var electrodeHolder = getElectrodeHolder();
         if (electrodeHolder != null && electrodeHolder.hasElectrode()) {
-            return electrodeHolder.getTotalEfficiency();
+            return electrodeHolder.getElectrodeEfficiency();
         }
         return -1;
     }
@@ -69,19 +83,26 @@ public class ElectrodeMachine extends WorkableElectricMultiblockMachine implemen
         BooleanSyncValue isFormed = syncManager.getOrCreateSyncHandler("isFormed", BooleanSyncValue.class,
                 () -> new BooleanSyncValue(this::isFormed));
         BooleanSyncValue hasElectrode = new BooleanSyncValue(this::hasElectrode);
-        IntSyncValue efficiency = new IntSyncValue(this::getTotalEfficiency);
+        IntSyncValue holderEfficiency = new IntSyncValue(this::getHolderEfficiency);
+        IntSyncValue efficiency = new IntSyncValue(this::getElectrodeEfficiency);
         IntSyncValue electrodeDurability = new IntSyncValue(this::getElectrodeDurabilityPercent);
         syncManager.syncValue("hasElectrode", hasElectrode);
+        syncManager.syncValue("holderEfficiency", holderEfficiency);
         syncManager.syncValue("efficiency", efficiency);
         syncManager.syncValue("electrodeDurability", electrodeDurability);
         var hasNoElectrodeWarning = Text.lang("gui.tfinfinity.machine.electrode.missing_electrode").withStyle(ChatFormatting.RED).asWidget()
                 .setEnabledIf(w -> isFormed.getBoolValue() && !hasElectrode.getBoolValue());
-        var electrodeEfficiencyDisplay = Text
-                .dynamic(() -> Component.translatable("gui.tfinfinity.machine.electrode.efficiency", efficiency.getIntValue())).asWidget()
+        var electrodeEfficiencyDisplay = Text.dynamic(
+                () -> Component.translatable("gui.tfinfinity.machine.electrode.efficiency", efficiency.getIntValue())).asWidget()
                 .setEnabledIf(w -> isFormed.getBoolValue() && hasElectrode.getBoolValue());
         var electrodeDurabilityDisplay = Text.dynamic(
                 () -> Component.translatable("gui.tfinfinity.machine.electrode.electrode_durability", electrodeDurability.getIntValue()))
-                .asWidget().setEnabledIf(w -> isFormed.getBoolValue() && hasElectrode.getBoolValue());
+                .asWidget()
+                .setEnabledIf(w -> isFormed.getBoolValue() && hasElectrode.getBoolValue());
+        var holderEfficiencyDisplay = Text.dynamic(
+                () -> Component.translatable("gui.tfinfinity.machine.electrode.durability_usage", holderEfficiency.getIntValue()))
+                .asWidget()
+                .setEnabledIf(w -> isFormed.getBoolValue() && hasElectrode.getBoolValue() && holderEfficiency.getIntValue() < 100);
         List<IWidget> widgets = new ArrayList<>();
         widgets.add(GTMultiblockTextUtil.addEnergyTierLine(this, syncManager));
         widgets.add(GTMultiblockTextUtil.addEnergyUsageLine(this, syncManager));
@@ -92,10 +113,29 @@ public class ElectrodeMachine extends WorkableElectricMultiblockMachine implemen
         widgets.add(hasNoElectrodeWarning);
         widgets.add(electrodeEfficiencyDisplay);
         widgets.add(electrodeDurabilityDisplay);
+        widgets.add(holderEfficiencyDisplay);
         widgets.addAll(getDefinition().getAdditionalDisplay().getAdditionalWidgets(this, syncManager));
         widgets.add(GTMultiblockTextUtil.addOutputLines(this, syncManager));
         widgets.addAll(GTMultiblockTextUtil.addRecipeFailReasonLines(this, syncManager));
         return widgets;
+    }
+
+    public static class ElectrodeMachineRecipeLogic extends RecipeLogic {
+
+        public ElectrodeMachineRecipeLogic() {
+            super();
+        }
+
+        @Override
+        protected void regressRecipe() {
+            if (regressWhenWaiting) {
+                if (progress > 2) {
+                    this.progress = progress - 2;
+                } else {
+                    this.progress = 1;
+                }
+            }
+        }
     }
 
     public static ModifierFunction recipeModifier(MetaMachine machine, GTRecipe recipe) {
@@ -105,8 +145,8 @@ public class ElectrodeMachine extends WorkableElectricMultiblockMachine implemen
         var electrodeHolder = electrodeMachine.getElectrodeHolder();
         if (electrodeHolder == null)
             return ModifierFunction.cancel(Component.translatable("gui.tfinfinity.machine.electrode.missing_electrode"));
-        double holderEfficiency = electrodeHolder.getTotalEfficiency() / 100.0;
-        double energyMultiplier = 1 - (holderEfficiency - 1);
+        double electrodeEfficiency = electrodeMachine.getElectrodeEfficiency() / 100.0;
+        double energyMultiplier = 1 - (electrodeEfficiency - 1);
         return ModifierFunction.builder().eutMultiplier(energyMultiplier).build();
     }
 

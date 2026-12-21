@@ -4,6 +4,7 @@ import net.terrafirmainfinity.core.common.InfinityItems;
 import net.terrafirmainfinity.core.common.item.behavior.ElectrodeBehavior;
 import net.terrafirmainfinity.core.common.ui.InfinityGuiTextures;
 
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
@@ -47,8 +48,11 @@ public class ElectrodeHolderPartMachine extends TieredPartMachine implements IMu
     @SyncToClient
     @Nullable
     public Material electrodeMaterial = null; // 0 = no electrode
+
     @Nullable
     protected ISubscription electrodeInvSubs;
+
+    public int holderEfficiency = 100;
 
     public ElectrodeHolderPartMachine(BlockEntityCreationInfo info, int tier) {
         super(info, tier);
@@ -57,11 +61,18 @@ public class ElectrodeHolderPartMachine extends TieredPartMachine implements IMu
     }
 
     @Override
+    public void addedToController(MultiblockControllerMachine controller, String substructureName) {
+        super.addedToController(controller, substructureName);
+        setHolderEfficiency();
+    }
+
+    @Override
     public void onLoad() {
         super.onLoad();
         if (!isRemote()) {
             electrodeInvSubs = this.inventory.addChangedListener(this::onElectrodeInventoryChanged);
         }
+        scheduleForNextServerTick(this::setHolderEfficiency);
     }
 
     @Override
@@ -102,7 +113,7 @@ public class ElectrodeHolderPartMachine extends TieredPartMachine implements IMu
             controller.recipeLogic.setWaiting(Component.translatable("gui.tfinfinity.machine.electrode.missing_electrode"));
             return true;
         }
-        if (getOffsetTimer() % 20 == 0) {
+        if (getOffsetTimer() % 20 == 0 && GTValues.RNG.nextInt(100) < getHolderEfficiency()) {
             var numMaintenanceProblems = 0;
             for (var part : getControllers().first().getParts()) {
                 if (part instanceof MaintenanceHatchPartMachine maintenance) {
@@ -186,23 +197,19 @@ public class ElectrodeHolderPartMachine extends TieredPartMachine implements IMu
         return super.modifyRecipe(recipe);
     }
 
-    public int getTotalEfficiency() {
-        int electrodeEfficiency = getElectrodeEfficiency();
-        if (electrodeEfficiency == -1) return -1;
-        int holderEfficiency = getHolderEfficiency();
-        return Math.max(getBaseEfficiency(), electrodeEfficiency * holderEfficiency / 100);
+    public void setHolderEfficiency() {
+        this.holderEfficiency = Math.max(100 - (10 * Math.max(0, getTierDifference())), 10);
     }
 
     public int getHolderEfficiency() {
-        int tierDifference = getTierDifference();
-        return Math.max(100 + 5 * tierDifference, 100);
+        return this.holderEfficiency;
     }
 
     public int getElectrodeEfficiency() {
         var stack = getElectrodeStack();
         var behavior = ElectrodeBehavior.getBehavior(stack);
         if (behavior != null) {
-            return behavior.getElectrodeEfficiency(stack);
+            return Math.max(getBaseEfficiency(), behavior.getElectrodeEfficiency(stack));
         }
         return -1;
     }

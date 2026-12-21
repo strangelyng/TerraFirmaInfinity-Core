@@ -46,7 +46,7 @@ public class IndustrialArcFurnace {
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
                     GTCEu.id("block/machines/arc_furnace"))
             .tooltipLang("Lightning in a Bottle",
-                    "Each Electrode Holder above §bMV§r adds §f5%% energy usage efficiency.")
+                    "Each Electrode Holder above §bMV§r adds §f10%% to electrode duration.")
             .defaultTooltip()
             .register();
 

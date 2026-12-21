@@ -31,6 +31,7 @@ public class InfinityLangHandler extends LangHandler {
         provider.add("gui.tfinfinity.machine.electrode.missing_electrode", "Missing Electrode");
         provider.add("gui.tfinfinity.machine.electrode.efficiency", "Electrode Efficiency: %s%%");
         provider.add("gui.tfinfinity.machine.electrode.electrode_durability", "Electrode Durability: %s%%");
+        provider.add("gui.tfinfinity.machine.electrode.durability_usage", "Durability Consumption Rate: %s%%");
 
         provider.add("gui.tfinfinity.machine.fuel.burn_time", "Burn Time Remaining: %d");
         provider.add("gui.tfinfinity.machine.fuel.hatch_consumption", "Consumes %dmb/%dt");
