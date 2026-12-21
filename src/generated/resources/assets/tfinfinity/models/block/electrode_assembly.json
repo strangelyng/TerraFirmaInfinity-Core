@@ -1,8 +1,7 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "bottom": "gtceu:block/casings/solid/machine_casing_solid_steel",
-    "side": "tfinfinity:block/casings/unique/electrode_assembly",
-    "top": "gtceu:block/casings/solid/machine_casing_solid_steel"
+    "end": "gtceu:block/casings/solid/machine_casing_solid_steel",
+    "side": "tfinfinity:block/casings/unique/electrode_assembly"
   }
 }

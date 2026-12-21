@@ -19,7 +19,7 @@
   "block.tfinfinity.lead_machine_casing": "Lead Machine Casing",
   "block.tfinfinity.lead_pipe_casing": "Lead Pipe Casing",
   "block.tfinfinity.stainless_steel_pipe_casing": "Stainless Steel Pipe Casing",
-  "block.tfinfinity.ulv_hermetic_casing": "Hermetic Casing",
+  "block.tfinfinity.ulv_hermetic_casing": "Basic Hermetic Casing",
   "emi.category.tfinfinity.ore_vein_info": "Ore Vein Info",
   "fluid.gtceu.salt": "Molten Salt",
   "gui.tfinfinity.machine.electrode.efficiency": "Electrode Efficiency: %s%%",

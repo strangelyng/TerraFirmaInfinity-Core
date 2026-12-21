@@ -16,7 +16,6 @@ import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.block.ICoilType;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
-import com.gregtechceu.gtceu.api.registry.registrate.provider.GTBlockstateProvider;
 import com.gregtechceu.gtceu.common.block.CoilBlock;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.models.GTModels;
@@ -56,6 +55,7 @@ import net.neoforged.neoforge.common.Tags;
 
 import com.eerussianguy.beneath.common.items.BeneathItems;
 import com.tterrag.registrate.providers.DataGenContext;
+import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 
@@ -70,17 +70,9 @@ public class InfinityBlocks {
         InfinityRegistrate.creativeModeTab(() -> InfinityCreativeModeTabs.INFINITY_CORE);
     }
 
-    public static final BlockEntry<Block> HERMETIC_CASING_ULV = InfinityRegistrate
-            .block("ulv_hermetic_casing", Block::new)
-            .lang("Hermetic Casing")
-            .initialProperties(() -> Blocks.IRON_BLOCK)
-            .properties(p -> p.isValidSpawn(((state, level, pos, entity) -> false)))
-            .addLayer(() -> RenderType::cutoutMipped)
-            .blockstate(GTModels.createHermeticCasingModel(GTValues.VN[GTValues.ULV].toLowerCase(Locale.ROOT)))
-            .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
-            .item(BlockItem::new)
-            .build()
-            .register();
+    public static final BlockEntry<Block> HERMETIC_CASING_ULV = createCasingBlock("ulv_hermetic_casing",
+            "Basic Hermetic Casing",
+            GTModels.createHermeticCasingModel(GTValues.VN[GTValues.ULV].toLowerCase(Locale.ROOT)));
 
     // Machine Casing Blocks
     public static final BlockEntry<Block> CASING_STEEL_BRICKS = createCasingBlock("hp_steam_machine_casing",
@@ -88,101 +80,73 @@ public class InfinityBlocks {
             InfinityCore.id("block/casings/solid/machine_casing_steel_plated_bricks"));
 
     public static final BlockEntry<Block> CASING_LEAD_BRICKS = createCasingBlock("dwarven_machine_casing",
+            "Dwarven Machine Casing",
             InfinityCore.id("block/casings/solid/machine_casing_lead_plated_bricks"));
 
-    public static final BlockEntry<Block> LEAD_BRICKS_HULL = InfinityRegistrate
-            .block("lead_brick_casing", Block::new)
-            .lang("Bricked Lead Casing")
-            .initialProperties(() -> Blocks.IRON_BLOCK)
-            .blockstate(InfinityModels.createDwarvenCasingModel("bricked_lead"))
-            .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
-            .item(BlockItem::new)
-            .build()
-            .register();
+    public static final BlockEntry<Block> LEAD_BRICKS_HULL = createCasingBlock("lead_brick_casing",
+            "Bricked Lead Casing",
+            InfinityModels.createDwarvenCasingModel("bricked_lead"));
 
-    public static final BlockEntry<Block> LEAD_HULL = InfinityRegistrate
-            .block("lead_machine_casing", Block::new)
-            .initialProperties(() -> Blocks.IRON_BLOCK)
-            .blockstate(InfinityModels.createDwarvenCasingModel("lead"))
-            .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
-            .item(BlockItem::new)
-            .build()
-            .register();
+    public static final BlockEntry<Block> LEAD_HULL = createCasingBlock("lead_machine_casing",
+            "Lead Machine Casing",
+            InfinityModels.createDwarvenCasingModel("lead"));
 
     public static final BlockEntry<Block> CASING_LEAD_PIPE = createCasingBlock("lead_pipe_casing",
+            "Lead Pipe Casing",
             InfinityCore.id("block/casings/pipe/machine_casing_pipe_lead"));
 
     public static final BlockEntry<Block> CASING_STAINLESS_STEEL_PIPE = createCasingBlock("stainless_steel_pipe_casing",
+            "Stainless Steel Pipe Casing",
             InfinityCore.id("block/casings/pipe/machine_casing_pipe_stainless_steel"));
 
     public static final BlockEntry<Block> ELECTRODE_ASSEMBLY = createCasingBlock("electrode_assembly",
-            (ctx, prov) -> {
-                prov.simpleBlock(ctx.getEntry(), prov.models().cubeBottomTop(ctx.getName(),
-                        InfinityCore.id("block/casings/unique/electrode_assembly"),
-                        GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
-                        GTCEu.id("block/casings/solid/machine_casing_solid_steel")));
-            });
+            "Electrode Assembly",
+            InfinityModels.cubeColumn(
+                    InfinityCore.id("block/casings/unique/electrode_assembly"),
+                    GTCEu.id("block/casings/solid/machine_casing_solid_steel")));
 
     public static final BlockEntry<Block> INDUCTION_COIL_ASSEMBLY = createCasingBlock("induction_coil_assembly",
-            (ctx, prov) -> {
-                prov.simpleBlock(ctx.getEntry(), prov.models().cubeColumn(ctx.getName(),
-                        InfinityCore.id("block/casings/unique/induction_coil_side"),
-                        InfinityCore.id("block/casings/unique/induction_coil_top")));
-            });
+            "Induction Coil Assembly",
+            InfinityModels.cubeColumn(
+                    InfinityCore.id("block/casings/unique/induction_coil_side"),
+                    InfinityCore.id("block/casings/unique/induction_coil_top")));
 
     public static final BlockEntry<Block> INDUCTION_COIL_DAMAGED = createCasingBlock("damaged_induction_coil_assembly",
-            (ctx, prov) -> {
-                prov.simpleBlock(ctx.getEntry(), prov.models().cubeColumn(ctx.getName(),
-                        InfinityCore.id("block/casings/unique/induction_coil_damaged"),
-                        InfinityCore.id("block/casings/unique/induction_coil_top")));
-            });
-
-    private static BlockEntry<Block> createCasingBlock(String name, ResourceLocation texture) {
-        return createCasingBlock(name, null, texture);
-    }
-
-    private static BlockEntry<Block> createCasingBlock(String name,
-                                                       NonNullBiConsumer<DataGenContext<Block, ? extends Block>, GTBlockstateProvider> modelProvider) {
-        return createCasingBlock(name, null, modelProvider);
-    }
+            "Damaged Induction Coil Assembly",
+            InfinityModels.cubeColumn(
+                    InfinityCore.id("block/casings/unique/induction_coil_damaged"),
+                    InfinityCore.id("block/casings/unique/induction_coil_top")));
 
     private static BlockEntry<Block> createCasingBlock(String name, String lang, ResourceLocation texture) {
-        var builder = InfinityRegistrate
-                .block(name, Block::new);
-
-        if (lang != null) builder.lang(lang);
-
-        builder
+        return InfinityRegistrate
+                .block(name, Block::new)
+                .lang(lang)
                 .initialProperties(() -> Blocks.IRON_BLOCK)
                 .properties(p -> p.isValidSpawn((state, level, pos, value) -> false))
                 .addLayer(() -> RenderType::cutoutMipped)
                 .exBlockstate(GTModels.cubeAllModel(texture))
                 .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
-                .item(BlockItem::new).build();
-
-        return builder.register();
+                .item(BlockItem::new)
+                .build()
+                .register();
     }
 
     private static BlockEntry<Block> createCasingBlock(String name, String lang,
-                                                       NonNullBiConsumer<DataGenContext<Block, ? extends Block>, GTBlockstateProvider> modelProvider) {
-        var builder = InfinityRegistrate
-                .block(name, Block::new);
-
-        if (lang != null) builder.lang(lang);
-
-        builder
+                                                       NonNullBiConsumer<DataGenContext<Block, Block>, RegistrateBlockstateProvider> modelProvider) {
+        return InfinityRegistrate
+                .block(name, Block::new)
+                .lang(lang)
                 .initialProperties(() -> Blocks.IRON_BLOCK)
                 .properties(p -> p.isValidSpawn((state, level, pos, value) -> false))
                 .addLayer(() -> RenderType::cutoutMipped)
-                .exBlockstate(modelProvider)
+                .blockstate(modelProvider)
                 .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
-                .item(BlockItem::new).build();
-
-        return builder.register();
+                .item(BlockItem::new)
+                .build()
+                .register();
     }
 
     // Coils
-
     private static BlockEntry<CoilBlock> createCoilBlock(ICoilType coilType, String lang) {
         BlockEntry<CoilBlock> coilBlock = InfinityRegistrate
                 .block("%s_coil_block".formatted(coilType.getName()), p -> new CoilBlock(p, coilType))

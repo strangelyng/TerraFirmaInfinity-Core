@@ -28,6 +28,15 @@ import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.tieredHul
 
 public class InfinityModels {
 
+    public static NonNullBiConsumer<DataGenContext<Block, Block>, RegistrateBlockstateProvider> cubeColumn(ResourceLocation side,
+                                                                                                           ResourceLocation top) {
+        return (ctx, prov) -> {
+            prov.simpleBlock(ctx.getEntry(), prov.models().cubeColumn(ctx.getName(),
+                    side,
+                    top));
+        };
+    }
+
     public static NonNullBiConsumer<DataGenContext<Block, Block>, RegistrateBlockstateProvider> createDwarvenCasingModel(String material) {
         return (ctx, prov) -> {
             prov.simpleBlock(ctx.getEntry(), prov.models().cubeBottomTop(ctx.getName(),
