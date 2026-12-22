@@ -8,6 +8,11 @@
     "tfinfinity:mv_ember_emitter",
     "tfinfinity:hv_ember_emitter",
     "tfinfinity:ev_ember_emitter",
+    "tfinfinity:steam_ember_receptor",
+    "tfinfinity:lv_ember_receptor",
+    "tfinfinity:mv_ember_receptor",
+    "tfinfinity:hv_ember_receptor",
+    "tfinfinity:ev_ember_receptor",
     "tfinfinity:anthracite"
   ]
 }

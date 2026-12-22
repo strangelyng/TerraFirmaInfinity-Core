@@ -103,7 +103,8 @@ public enum InfinityEmberProvider implements IBlockComponentProvider, IServerDat
             tooltip.add(Component.translatable(Embers.MODID + ".jade.ember.volatile").withStyle(ChatFormatting.WHITE));
         }
         if (ember.contains(EMBER_TRANSFER, Tag.TAG_DOUBLE)) {
-            tooltip.add(Component.translatable("tfinfinity.jade.ember.transfer").withStyle(ChatFormatting.GRAY));
+            double transfer = ember.getDouble(EMBER_TRANSFER);
+            tooltip.add(Component.translatable("tfinfinity.jade.ember.transfer", format(transfer)).withStyle(ChatFormatting.GRAY));
         }
     }
 

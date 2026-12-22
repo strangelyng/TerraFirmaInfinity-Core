@@ -18,11 +18,16 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 import com.rekindled.embers.api.capabilities.EmbersCapabilities;
 import net.terrafirmainfinity.core.embers.blockentity.InfinityEmberEmitterBlockEntity;
+import net.terrafirmainfinity.core.embers.blockentity.InfinityEmberReceptorBlockEntity;
 
 public class InfinityEmberCapabilities {
 
     public static void register(RegisterCapabilitiesEvent event) {
         for (BlockEntityEntry<InfinityEmberEmitterBlockEntity> entry : InfinityBlockEntities.INFINITY_EMBER_EMITTER_BE.values()) {
+            event.registerBlockEntity(EmbersCapabilities.EMBER_BLOCK_CAPABILITY, entry.get(), (be, dir) -> be.capability);
+        }
+
+        for (BlockEntityEntry<InfinityEmberReceptorBlockEntity> entry : InfinityBlockEntities.INFINITY_EMBER_RECEPTOR_BE.values()) {
             event.registerBlockEntity(EmbersCapabilities.EMBER_BLOCK_CAPABILITY, entry.get(), (be, dir) -> be.capability);
         }
 

@@ -10,6 +10,7 @@ import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
 import net.terrafirmainfinity.core.common.data.block.LateriteBlock;
 import net.terrafirmainfinity.core.common.data.models.InfinityModels;
 import net.terrafirmainfinity.core.embers.InfinityEmberEmitterBlock;
+import net.terrafirmainfinity.core.embers.blockentity.InfinityEmberReceptorBlock;
 import net.terrafirmainfinity.core.utils.lang.InfinityFormatting;
 
 import com.gregtechceu.gtceu.GTCEu;
@@ -232,6 +233,7 @@ public class InfinityBlocks {
     // Embers
     public static final int MAX_EMBER_TIER = GTValues.EV;
     public static final Map<Integer, BlockEntry<InfinityEmberEmitterBlock>> EMBER_EMITTER_BLOCKS = registerEmberEmitters();
+    public static final Map<Integer, BlockEntry<InfinityEmberReceptorBlock>> EMBER_RECEPTOR_BLOCKS = registerEmberReceptors();
 
     private static Map<Integer, BlockEntry<InfinityEmberEmitterBlock>> registerEmberEmitters() {
         Map<Integer, BlockEntry<InfinityEmberEmitterBlock>> emitters = new Int2ObjectOpenHashMap<>();
@@ -255,6 +257,29 @@ public class InfinityBlocks {
                     .register());
         }
         return emitters;
+    }
+
+    private static Map<Integer, BlockEntry<InfinityEmberReceptorBlock>> registerEmberReceptors() {
+        Map<Integer, BlockEntry<InfinityEmberReceptorBlock>> receptors = new Int2ObjectOpenHashMap<>();
+        for (int i = 0; i <= MAX_EMBER_TIER; i++) {
+            final int tier = i;
+            final String key = (i == 0 ? "steam" : GTValues.VN[i].toLowerCase(Locale.ROOT));
+            final String tierName = (i == 0 ? "Steam" : GTValues.VN[i]);
+            receptors.put(i, InfinityRegistrate.block(key + "_ember_receptor", p -> new InfinityEmberReceptorBlock(p, tier))
+                    .lang(tierName + " Ember Receptor")
+                    .initialProperties(RegistryManager.EMBER_RECEIVER::get)
+                    .exBlockstate((ctx, prov) -> prov.directionalBlock(ctx.getEntry(),
+                            prov.models()
+                                    .withExistingParent("block/" + ctx.getName(),
+                                            ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/ember_receiver"))
+                                    .texture("0", InfinityCore.id("block/puff_tex_" + key))
+                                    .texture("particle", InfinityCore.id("block/puff_tex_" + key))))
+                    .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                    .item(BlockItem::new)
+                    .build()
+                    .register());
+        }
+        return receptors;
     }
 
     // Laterites

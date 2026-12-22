@@ -1,0 +1,7 @@
+{
+  "parent": "embers:block/ember_receiver",
+  "textures": {
+    "0": "tfinfinity:block/puff_tex_lv",
+    "particle": "tfinfinity:block/puff_tex_lv"
+  }
+}
