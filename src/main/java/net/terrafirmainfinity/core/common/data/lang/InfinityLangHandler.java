@@ -20,6 +20,8 @@ import java.util.Map;
 public class InfinityLangHandler extends LangHandler {
 
     public static void init(RegistrateLangProvider provider) {
+        provider.add("config.jade.plugin_tfinfinity.ember_details", "Ember Details");
+
         // Materials
         // replaceMaterialLang(provider, "dawnstone", "Aurichalcum");
         provider.add("item.tfinfinity.electrode.tooltip.efficiency", "Electrode Efficiency: §9%d%%");
@@ -41,6 +43,19 @@ public class InfinityLangHandler extends LangHandler {
         provider.add("gui.tfinfinity.machine.induction_furnace.operating_temperature", "Safe Operating Temp: %s");
 
         provider.add("block.tfinfinity.crucible.tooltip.heat", "§cMax Operating Temperature: §f%d K");
+
+        provider.add("common.tfinfinity.ember_capacity", "Ember Capacity: ");
+        provider.add("common.tfinfinity.max_ember_consumption", "Max Ember Consumption: ");
+        provider.add("common.tfinfinity.ember", "\uD83D\uDD25");
+        provider.add("common.tfinfinity.ember_per_tick", "\uD83D\uDD25/t");
+        provider.add("gui.tfinfinity.recipe.total_ember", "Total Ember:");
+        provider.add("gui.tfinfinity.recipe.ember_usage", "Ember Usage:");
+        provider.add("gui.tfinfinity.recipe.ember_generation", "Ember Generation:");
+
+        provider.add("machine.tfinfinity.ember_hatch.import.tooltip", "Ember Input for Multiblocks");
+        provider.add("machine.tfinfinity.ember_hatch.export.tooltip", "Ember Output for Multiblocks");
+
+        provider.add("gui.tfinfinity.machine.ember_hatch.capacity", "%d / %d Ember");
 
         // Items
         addToolClassLang(provider, "Chisel");

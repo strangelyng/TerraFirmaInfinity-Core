@@ -11,3 +11,4 @@ A core mod for handling integrations and additions to the TerraFirmaInfinity mod
 
 ### Credits
 - Special thanks to the TerraFirmaGreg team, the EMI ore vein info tab and prospecting rework are based on their implementation in TerraFirmaGreg-Core - Modern, which is licensed under the [GNU Lesser General Public License 3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+- Special thanks to Ghostipedia, the GregTech-Embers integration is based on the implementation in the core mod for the CosmicFrontiers modpack, which is licensed under the [GNU Lesser General Public License 3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).

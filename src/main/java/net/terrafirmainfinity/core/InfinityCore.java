@@ -1,6 +1,8 @@
 package net.terrafirmainfinity.core;
 
 import net.terrafirmainfinity.core.api.InfinityAPI;
+import net.terrafirmainfinity.core.api.capability.recipe.InfinityRecipeCapabilities;
+import net.terrafirmainfinity.core.api.recipe.lookup.MapEmberIngredient;
 import net.terrafirmainfinity.core.api.sync_system.data_transformers.InfinityValueTransformers;
 import net.terrafirmainfinity.core.client.InfinityCoreClient;
 import net.terrafirmainfinity.core.common.InfinityBlocks;
@@ -18,11 +20,13 @@ import net.terrafirmainfinity.core.common.network.packets.OreHighlightVeinPacket
 import net.terrafirmainfinity.core.common.ui.InfinityGuiTextures;
 import net.terrafirmainfinity.core.config.InfinityConfig;
 import net.terrafirmainfinity.core.integration.create.CustomArmInteractionPoints;
+import net.terrafirmainfinity.core.integration.embers.InfinityEmberCapabilities;
 
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
 import com.gregtechceu.gtceu.api.events.ContentModificationEvent;
+import com.gregtechceu.gtceu.api.recipe.lookup.ingredient.MapIngredientTypeManager;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.common.mui.GTMuiWidgets;
@@ -107,6 +111,8 @@ public class InfinityCore {
 
         InfinityBlocks.init();
         InfinityItems.init();
+
+        InfinityRecipeCapabilities.init();
 
         InfinityRecipeTypes.init();
 
@@ -193,7 +199,7 @@ public class InfinityCore {
     @SubscribeEvent
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-
+            MapIngredientTypeManager.registerMapIngredient(Double.class, MapEmberIngredient::convertToMapIngredient);
         });
     }
 
@@ -203,7 +209,9 @@ public class InfinityCore {
     }
 
     @SubscribeEvent
-    public void registerCapabilities(RegisterCapabilitiesEvent event) {}
+    public void registerCapabilities(RegisterCapabilitiesEvent event) {
+        InfinityEmberCapabilities.register(event);
+    }
 
     @SubscribeEvent
     public void addBlocksToBlockEntityType(BlockEntityTypeAddBlocksEvent event) {

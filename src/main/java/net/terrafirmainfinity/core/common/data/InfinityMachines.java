@@ -1,16 +1,17 @@
 package net.terrafirmainfinity.core.common.data;
 
 import net.terrafirmainfinity.core.InfinityCore;
-import net.terrafirmainfinity.core.common.machine.part.ElectrodeHolderPartMachine;
-import net.terrafirmainfinity.core.common.machine.part.FuelBusPartMachine;
-import net.terrafirmainfinity.core.common.machine.part.FuelHatchPartMachine;
-import net.terrafirmainfinity.core.common.machine.part.InfinityPartAbility;
+import net.terrafirmainfinity.core.common.machine.part.*;
+import net.terrafirmainfinity.core.utils.lang.InfinityCommonComponents;
+import net.terrafirmainfinity.core.utils.lang.InfinityFormatting;
 
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
+import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
 import com.gregtechceu.gtceu.api.machine.steam.SimpleSteamMachine;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
@@ -162,6 +163,11 @@ public class InfinityMachines {
                     .register(),
             GTValues.tiersBetween(ULV, GTCEuAPI.isHighTier() ? OpV : UV));
 
+    public static final MachineEntry<MachineDefinition>[] EMBER_IMPORT_HATCH = registerEmberHatches(IO.IN, GTValues.tiersBetween(ULV, EV),
+            InfinityPartAbility.IMPORT_EMBER);
+    public static final MachineEntry<MachineDefinition>[] EMBER_EXPORT_HATCH = registerEmberHatches(IO.OUT, GTValues.tiersBetween(ULV, EV),
+            InfinityPartAbility.EXPORT_EMBER);
+
     // Helper Methods
     private static Pair<MachineEntry<MachineDefinition>, MachineEntry<MachineDefinition>> registerSimpleSteamMachines(String name,
                                                                                                                       DeferredHolder<RecipeType<?>, GTRecipeType> recipeType) {
@@ -170,6 +176,34 @@ public class InfinityMachines {
                 .themeId(i -> i > 0 ? GTGuiTheme.STEEL.getId() : GTGuiTheme.BRONZE.getId()).ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
                 .modelProperty(GTMachineModelProperties.VENT_DIRECTION, RelativeDirection.BACK)
                 .workableSteamHullModel(pressure, InfinityCore.id("block/machines/" + name)).register());
+    }
+
+    private static MachineEntry<MachineDefinition>[] registerEmberHatches(IO io, int[] tiers, PartAbility... abilities) {
+        String name = io == IO.IN ? "input" : "output";
+        String machineId = "ember_" + name + "_hatch";
+        return registerTieredMachines(InfinityRegistrate, machineId, (holder, tier) -> new EmberHatchPartMachine(holder, tier, io),
+                (tier, builder) -> {
+                    String prefix = tier == GTValues.ULV ? "Steam" : VNF[tier];
+                    builder.lang(prefix + ' ' + InfinityFormatting.snakecaseToTitle(machineId))
+                            .rotationState(RotationState.ALL)
+                            .modelProperty(IS_FORMED, false)
+                            .abilities(abilities);
+
+                    if (tier == GTValues.ULV) {
+                        builder.overlaySteamHullModel(machineId);
+                    } else {
+                        builder.overlayTieredHullModel(machineId);
+                    }
+                    if (io == IO.IN) {
+                        builder.tooltips(Component.translatable("machine.tfinfinity.ember_hatch.import.tooltip"),
+                                InfinityCommonComponents.emberStorageCapacity(EmberHatchPartMachine.getMaxCapacity(tier)),
+                                InfinityCommonComponents.maxEmberConsumption(EmberHatchPartMachine.getMaxConsumption(tier)));
+                    } else {
+                        builder.tooltips(Component.translatable("machine.tfinfinity.ember_hatch.export.tooltip"),
+                                InfinityCommonComponents.emberStorageCapacity(EmberHatchPartMachine.getMaxCapacity(tier)));
+                    }
+                    return builder.register();
+                }, tiers);
     }
 
     public static void init() {}
