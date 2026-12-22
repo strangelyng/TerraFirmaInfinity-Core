@@ -6,7 +6,7 @@ import net.terrafirmainfinity.core.common.data.material.InfinityElements;
 import net.terrafirmainfinity.core.common.data.material.InfinityMaterialFlags;
 import net.terrafirmainfinity.core.common.data.material.InfinityMaterialIconSet;
 import net.terrafirmainfinity.core.common.data.material.InfinityMaterials;
-import net.terrafirmainfinity.core.util.InfinityKJSHelper;
+import net.terrafirmainfinity.core.utils.InfinityKJSHelper;
 
 import dev.latvian.mods.kubejs.plugin.ClassFilter;
 import dev.latvian.mods.kubejs.plugin.KubeJSPlugin;

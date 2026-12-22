@@ -1,4 +1,4 @@
-package net.terrafirmainfinity.core.util;
+package net.terrafirmainfinity.core.utils;
 
 import net.terrafirmainfinity.core.common.data.InfinityMaps;
 

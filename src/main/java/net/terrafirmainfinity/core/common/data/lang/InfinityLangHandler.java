@@ -4,7 +4,7 @@ import net.terrafirmainfinity.core.integration.emi.HotSpringsDictionary;
 import net.terrafirmainfinity.core.integration.emi.OreVeinDictionary;
 import net.terrafirmainfinity.core.integration.emi.OreVeinInfoRecipe;
 import net.terrafirmainfinity.core.integration.emi.VolcanoFissureDictionary;
-import net.terrafirmainfinity.core.util.InfinityUtil;
+import net.terrafirmainfinity.core.utils.lang.InfinityFormatting;
 
 import com.gregtechceu.gtceu.data.lang.LangHandler;
 
@@ -124,19 +124,19 @@ public class InfinityLangHandler extends LangHandler {
         for (OreVeinInfoRecipe veinInfoRecipe : OreVeinDictionary.RECIPES) {
             String veinName = veinInfoRecipe.getKey();
 
-            provider.add("tfinfinity.ore_vein." + veinName, InfinityUtil.snakecaseToTitle(veinName));
+            provider.add("tfinfinity.ore_vein." + veinName, InfinityFormatting.snakecaseToTitle(veinName));
         }
 
         for (OreVeinInfoRecipe hotSpringInfoRecipe : HotSpringsDictionary.RECIPES) {
             String veinName = hotSpringInfoRecipe.getKey();
 
-            provider.add("tfinfinity.ore_vein." + veinName, InfinityUtil.snakecaseToTitle(veinName));
+            provider.add("tfinfinity.ore_vein." + veinName, InfinityFormatting.snakecaseToTitle(veinName));
         }
 
         for (OreVeinInfoRecipe volcanoFissureInfoRecipe : VolcanoFissureDictionary.RECIPES) {
             String veinName = volcanoFissureInfoRecipe.getKey();
 
-            provider.add("tfinfinity.ore_vein." + veinName, InfinityUtil.snakecaseToTitle(veinName));
+            provider.add("tfinfinity.ore_vein." + veinName, InfinityFormatting.snakecaseToTitle(veinName));
         }
 
         replace(provider, "tfinfinity.ore_vein.deep_lct_deposit", "Deep Li-Ce-Ta Deposit");

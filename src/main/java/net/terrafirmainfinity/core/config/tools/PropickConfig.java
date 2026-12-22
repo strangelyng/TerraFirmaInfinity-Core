@@ -5,7 +5,7 @@
  */
 package net.terrafirmainfinity.core.config.tools;
 
-import net.terrafirmainfinity.core.util.InfinityUtil;
+import net.terrafirmainfinity.core.utils.lang.InfinityFormatting;
 
 import net.dries007.tfc.config.ConfigBuilder;
 
@@ -22,11 +22,11 @@ public record PropickConfig(Supplier<Integer> searchLength, Supplier<Integer> se
     public static PropickConfig build(ConfigBuilder builder, String name, int searchLength, int searchWidth) {
         return new PropickConfig(
                 builder.comment("Length of search area.")
-                        .define(String.format("%sOreProspectorLength", InfinityUtil.snakecaseToCamel(name)),
+                        .define(String.format("%sOreProspectorLength", InfinityFormatting.snakecaseToCamel(name)),
                                 searchLength, 0, 200),
                 builder.comment("Half the width of the search area.",
                         "Example: If you want a 20x20 set the value to 10")
-                        .define(String.format("%sOreProspectorHalfWidth", InfinityUtil.snakecaseToCamel(name)),
+                        .define(String.format("%sOreProspectorHalfWidth", InfinityFormatting.snakecaseToCamel(name)),
                                 searchWidth, 0, 50));
     }
 }

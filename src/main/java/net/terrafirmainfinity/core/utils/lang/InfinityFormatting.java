@@ -1,6 +1,6 @@
-package net.terrafirmainfinity.core.util;
+package net.terrafirmainfinity.core.utils.lang;
 
-public class InfinityUtil {
+public class InfinityFormatting {
 
     public static String capitalize(String str) {
         return Character.toUpperCase(str.charAt(0)) + str.substring(1);

@@ -5,7 +5,7 @@
  */
 package net.terrafirmainfinity.core.config.tools;
 
-import net.terrafirmainfinity.core.util.InfinityUtil;
+import net.terrafirmainfinity.core.utils.lang.InfinityFormatting;
 
 import net.dries007.tfc.config.ConfigBuilder;
 
@@ -26,10 +26,10 @@ public record RenderingPropickConfig(PropickConfig inner, Supplier<Boolean> prec
                 PropickConfig.build(builder, name, searchLength, searchWidth),
                 builder.comment(
                         String.format("Should the %s Prospector's Pick render particles per vein (vague)?",
-                                InfinityUtil.snakecaseToTitle(name)),
+                                InfinityFormatting.snakecaseToTitle(name)),
                         "Setting false will render particles per block (precise).",
                         String.format("Default: %s", preciselyRenderVein))
                         .define(String.format("%sProspectorRender",
-                                InfinityUtil.snakecaseToCamel(name)), preciselyRenderVein));
+                                InfinityFormatting.snakecaseToCamel(name)), preciselyRenderVein));
     }
 }

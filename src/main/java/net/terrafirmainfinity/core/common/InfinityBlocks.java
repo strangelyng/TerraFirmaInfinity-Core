@@ -9,7 +9,7 @@ import net.terrafirmainfinity.core.common.data.block.DamagedCrucibleBlock;
 import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
 import net.terrafirmainfinity.core.common.data.block.LateriteBlock;
 import net.terrafirmainfinity.core.common.data.models.InfinityModels;
-import net.terrafirmainfinity.core.util.InfinityUtil;
+import net.terrafirmainfinity.core.utils.lang.InfinityFormatting;
 
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
@@ -239,7 +239,7 @@ public class InfinityBlocks {
                 .block("laterite/" + material,
                         p -> new LateriteBlock(BlockBehaviour.Properties.of().mapColor(color).strength(3.0F).sound(SoundType.GRAVEL),
                                 () -> BuiltInRegistries.BLOCK.get(InfinityCore.id("laterite/" + material + "_grass"))))
-                .lang("Laterite " + InfinityUtil.capitalize(material))
+                .lang("Laterite " + InfinityFormatting.capitalize(material))
                 .blockstate((ctx, prov) -> prov.simpleBlock(ctx.get(), prov.models().cubeAll("block/" + ctx.getName(),
                         InfinityCore.id("block/" + ctx.getName()))))
                 .tag(BlockTags.MINEABLE_WITH_SHOVEL, TFCTags.Blocks.CAN_LANDSLIDE,
@@ -256,7 +256,7 @@ public class InfinityBlocks {
                         p -> new ConnectedGrassBlock(
                                 BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).randomTicks().strength(3.0F).sound(SoundType.GRASS),
                                 dirtBlock, null, null))
-                .lang("Laterite " + InfinityUtil.capitalize(material) + " Grass")
+                .lang("Laterite " + InfinityFormatting.capitalize(material) + " Grass")
                 .blockstate(InfinityModels.createTFCConnectedGrassModel())
                 .addLayer(() -> RenderType::cutoutMipped)
                 .tag(BlockTags.MINEABLE_WITH_SHOVEL, TFCTags.Blocks.CAN_LANDSLIDE,
