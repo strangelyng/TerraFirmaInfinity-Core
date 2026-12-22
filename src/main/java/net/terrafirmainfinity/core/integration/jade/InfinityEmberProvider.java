@@ -8,6 +8,7 @@
 package net.terrafirmainfinity.core.integration.jade;
 
 import net.terrafirmainfinity.core.common.machine.part.EmberHatchPartMachine;
+import net.terrafirmainfinity.core.embers.IInfinityEmberStats;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 
@@ -41,6 +42,7 @@ public enum InfinityEmberProvider implements IBlockComponentProvider, IServerDat
     private static final String EMBER_AMOUNT = "Amount";
     private static final String EMBER_CAPACITY = "Capacity";
     private static final String EMBER_VOLATILE = "Volatile";
+    private static final String EMBER_TRANSFER = "Transfer";
 
     private static final int EMBER_BAR_START = 0xFFFF7A00;
     private static final int EMBER_BAR_END = 0xFFD94A00;
@@ -66,6 +68,9 @@ public enum InfinityEmberProvider implements IBlockComponentProvider, IServerDat
         embersData.putDouble(EMBER_AMOUNT, cap.getEmber());
         embersData.putDouble(EMBER_CAPACITY, cap.getEmberCapacity());
         embersData.putBoolean(EMBER_VOLATILE, cap.acceptsVolatile());
+        if (accessor.getBlockEntity() instanceof IInfinityEmberStats stats) {
+            embersData.putDouble(EMBER_TRANSFER, stats.transfer());
+        }
 
         CompoundTag root = new CompoundTag();
         root.put(EMBER, embersData);
@@ -97,9 +102,15 @@ public enum InfinityEmberProvider implements IBlockComponentProvider, IServerDat
         if (ember.getBoolean(EMBER_VOLATILE)) {
             tooltip.add(Component.translatable(Embers.MODID + ".jade.ember.volatile").withStyle(ChatFormatting.WHITE));
         }
+        if (ember.contains(EMBER_TRANSFER, Tag.TAG_DOUBLE)) {
+            tooltip.add(Component.translatable("tfinfinity.jade.ember.transfer").withStyle(ChatFormatting.GRAY));
+        }
     }
 
     private static boolean isInfinityEmberBlock(BlockAccessor accessor) {
+        if (accessor.getBlockEntity() instanceof IInfinityEmberStats) {
+            return true;
+        }
         return MetaMachine.getMachine(accessor.getLevel(), accessor.getPosition()) instanceof EmberHatchPartMachine;
     }
 

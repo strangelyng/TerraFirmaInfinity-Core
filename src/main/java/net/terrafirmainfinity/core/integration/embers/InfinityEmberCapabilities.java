@@ -5,6 +5,8 @@
  */
 package net.terrafirmainfinity.core.integration.embers;
 
+import com.tterrag.registrate.util.entry.BlockEntityEntry;
+import net.terrafirmainfinity.core.common.data.InfinityBlockEntities;
 import net.terrafirmainfinity.core.common.data.InfinityMachines;
 import net.terrafirmainfinity.core.common.machine.part.EmberHatchPartMachine;
 
@@ -15,10 +17,15 @@ import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 import com.rekindled.embers.api.capabilities.EmbersCapabilities;
+import net.terrafirmainfinity.core.embers.blockentity.InfinityEmberEmitterBlockEntity;
 
 public class InfinityEmberCapabilities {
 
     public static void register(RegisterCapabilitiesEvent event) {
+        for (BlockEntityEntry<InfinityEmberEmitterBlockEntity> entry : InfinityBlockEntities.INFINITY_EMBER_EMITTER_BE.values()) {
+            event.registerBlockEntity(EmbersCapabilities.EMBER_BLOCK_CAPABILITY, entry.get(), (be, dir) -> be.capability);
+        }
+
         registerHatches(event, InfinityMachines.EMBER_IMPORT_HATCH);
         registerHatches(event, InfinityMachines.EMBER_EXPORT_HATCH);
     }

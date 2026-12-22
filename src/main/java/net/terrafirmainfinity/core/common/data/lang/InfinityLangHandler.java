@@ -46,6 +46,7 @@ public class InfinityLangHandler extends LangHandler {
 
         provider.add("common.tfinfinity.ember_capacity", "Ember Capacity: ");
         provider.add("common.tfinfinity.max_ember_consumption", "Max Ember Consumption: ");
+        provider.add("common.tfinfinity.ember_transfer", "Ember Transfer: ");
         provider.add("common.tfinfinity.ember", "\uD83D\uDD25");
         provider.add("common.tfinfinity.ember_per_tick", "\uD83D\uDD25/t");
         provider.add("gui.tfinfinity.recipe.total_ember", "Total Ember:");
@@ -56,6 +57,8 @@ public class InfinityLangHandler extends LangHandler {
         provider.add("machine.tfinfinity.ember_hatch.export.tooltip", "Ember Output for Multiblocks");
 
         provider.add("gui.tfinfinity.machine.ember_hatch.capacity", "%d / %d Ember");
+
+        provider.add("tfinfinity.jade.ember.transfer", "Transfer: %d");
 
         // Items
         addToolClassLang(provider, "Chisel");

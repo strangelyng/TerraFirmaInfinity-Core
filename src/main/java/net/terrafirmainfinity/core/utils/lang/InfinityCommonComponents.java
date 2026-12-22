@@ -20,6 +20,12 @@ public class InfinityCommonComponents {
         return Component.empty().append(comp).append(embers(capacityEmbers).withStyle(ChatFormatting.WHITE));
     }
 
+    public static MutableComponent emberTransfer(double amount) {
+        MutableComponent comp = Component.translatable("common.tfinfinity.ember_transfer").withStyle(ChatFormatting.GOLD);
+
+        return Component.empty().append(comp).append(embers(amount).withStyle(ChatFormatting.WHITE));
+    }
+
     public static MutableComponent embers(double amount) {
         return FormattingUtil.prepend("common.tfinfinity.ember", FormattingUtil.formatNumbers(amount));
     }

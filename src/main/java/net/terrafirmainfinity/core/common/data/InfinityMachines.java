@@ -40,6 +40,7 @@ import static com.gregtechceu.gtceu.api.GTValues.*;
 import static com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.*;
 import static com.gregtechceu.gtceu.common.data.machines.GTMachineUtils.*;
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
+import static net.terrafirmainfinity.core.common.InfinityBlocks.MAX_EMBER_TIER;
 
 public class InfinityMachines {
 
@@ -163,9 +164,11 @@ public class InfinityMachines {
                     .register(),
             GTValues.tiersBetween(ULV, GTCEuAPI.isHighTier() ? OpV : UV));
 
-    public static final MachineEntry<MachineDefinition>[] EMBER_IMPORT_HATCH = registerEmberHatches(IO.IN, GTValues.tiersBetween(ULV, EV),
+    public static final MachineEntry<MachineDefinition>[] EMBER_IMPORT_HATCH = registerEmberHatches(IO.IN,
+            GTValues.tiersBetween(ULV, MAX_EMBER_TIER),
             InfinityPartAbility.IMPORT_EMBER);
-    public static final MachineEntry<MachineDefinition>[] EMBER_EXPORT_HATCH = registerEmberHatches(IO.OUT, GTValues.tiersBetween(ULV, EV),
+    public static final MachineEntry<MachineDefinition>[] EMBER_EXPORT_HATCH = registerEmberHatches(IO.OUT,
+            GTValues.tiersBetween(ULV, MAX_EMBER_TIER),
             InfinityPartAbility.EXPORT_EMBER);
 
     // Helper Methods

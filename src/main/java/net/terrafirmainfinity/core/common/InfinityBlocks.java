@@ -9,6 +9,7 @@ import net.terrafirmainfinity.core.common.data.block.DamagedCrucibleBlock;
 import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
 import net.terrafirmainfinity.core.common.data.block.LateriteBlock;
 import net.terrafirmainfinity.core.common.data.models.InfinityModels;
+import net.terrafirmainfinity.core.embers.InfinityEmberEmitterBlock;
 import net.terrafirmainfinity.core.utils.lang.InfinityFormatting;
 
 import com.gregtechceu.gtceu.GTCEu;
@@ -54,12 +55,16 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.common.Tags;
 
 import com.eerussianguy.beneath.common.items.BeneathItems;
+import com.rekindled.embers.Embers;
+import com.rekindled.embers.RegistryManager;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 
 import java.util.Locale;
+import java.util.Map;
 
 import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 
@@ -222,6 +227,34 @@ public class InfinityBlocks {
                 .register();
         InfinityAPI.DAMAGED_CRUCIBLES.put(crucibleType, damagedCrucibleBlock);
         return damagedCrucibleBlock;
+    }
+
+    // Embers
+    public static final int MAX_EMBER_TIER = GTValues.EV;
+    public static final Map<Integer, BlockEntry<InfinityEmberEmitterBlock>> EMBER_EMITTER_BLOCKS = registerEmberEmitters();
+
+    private static Map<Integer, BlockEntry<InfinityEmberEmitterBlock>> registerEmberEmitters() {
+        Map<Integer, BlockEntry<InfinityEmberEmitterBlock>> emitters = new Int2ObjectOpenHashMap<>();
+        for (int i = 0; i <= MAX_EMBER_TIER; i++) {
+            final int tier = i;
+            final String key = (i == 0 ? "steam" : GTValues.VN[i].toLowerCase(Locale.ROOT));
+            final String tierName = (i == 0 ? "Steam" : GTValues.VN[i]);
+            emitters.put(i, InfinityRegistrate.block(key + "_ember_emitter", p -> new InfinityEmberEmitterBlock(p, tier))
+                    .lang(tierName + " Ember Emitter")
+                    .initialProperties(RegistryManager.EMBER_EMITTER::get)
+                    .exBlockstate((ctx, prov) -> prov.directionalBlock(ctx.getEntry(),
+                            prov.models()
+                                    .withExistingParent("block/" + ctx.getName(),
+                                            ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/ember_emitter"))
+                                    .texture("0", InfinityCore.id("block/puff_plating_" + key))
+                                    .texture("1", InfinityCore.id("block/puff_tex_" + key))
+                                    .texture("particle", InfinityCore.id("block/puff_tex_" + key))))
+                    .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                    .item(BlockItem::new)
+                    .build()
+                    .register());
+        }
+        return emitters;
     }
 
     // Laterites

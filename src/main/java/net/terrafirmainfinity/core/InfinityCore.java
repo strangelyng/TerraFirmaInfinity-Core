@@ -115,6 +115,8 @@ public class InfinityCore {
         InfinityBlocks.init();
         InfinityItems.init();
 
+        InfinityBlockEntities.init();
+
         InfinityRecipeCapabilities.init();
 
         InfinityRecipeTypes.init();
