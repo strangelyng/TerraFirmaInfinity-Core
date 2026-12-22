@@ -1,836 +1,143 @@
 {
-  "variants": {
-    "back=false,facing=down,front=false,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=false,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=false,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=false,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=false,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=false,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=false,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=false,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=true,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=true,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=true,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=true,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=true,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=true,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=true,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=down,front=true,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=false,facing=east,front=false,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=false,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=false,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=false,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=false,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=false,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=false,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=false,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=true,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=true,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=true,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=true,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=true,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=true,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=true,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=east,front=true,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=false,facing=north,front=false,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=false,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=false,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=false,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=false,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=false,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=false,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=false,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=true,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=true,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=true,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=true,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=true,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=true,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=true,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=north,front=true,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=false,facing=south,front=false,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=false,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=false,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=false,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=false,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=false,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=false,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=false,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=true,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=true,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=true,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=true,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=true,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=true,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=true,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=south,front=true,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=false,facing=up,front=false,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=false,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=false,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=false,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=false,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=false,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=false,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=false,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=true,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=true,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=true,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=true,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=true,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=true,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=true,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=up,front=true,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=false,facing=west,front=false,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=false,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=false,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=false,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=false,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=false,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=false,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=false,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=true,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=true,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=true,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=true,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=true,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=true,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=true,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=false,facing=west,front=true,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=down,front=false,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=false,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=false,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=false,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=false,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=false,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=false,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=false,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=true,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=true,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=true,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=true,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=true,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=true,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=true,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=down,front=true,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 180
-    },
-    "back=true,facing=east,front=false,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=false,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=false,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=false,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=false,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=false,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=false,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=false,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=true,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=true,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=true,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=true,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=true,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=true,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=true,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=east,front=true,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 90
-    },
-    "back=true,facing=north,front=false,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=false,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=false,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=false,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=false,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=false,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=false,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=false,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=true,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=true,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=true,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=true,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=true,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=true,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=true,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=north,front=true,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90
-    },
-    "back=true,facing=south,front=false,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=false,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=false,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=false,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=false,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=false,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=false,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=false,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=true,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=true,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=true,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=true,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=true,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=true,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=true,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=south,front=true,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 180
-    },
-    "back=true,facing=up,front=false,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=false,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=false,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=false,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=false,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=false,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=false,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=false,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=true,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=true,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=true,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=true,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=true,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=true,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=true,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=up,front=true,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter"
-    },
-    "back=true,facing=west,front=false,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=false,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=false,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=false,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=false,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=false,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=false,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=false,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=true,left=false,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=true,left=false,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=true,left=false,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=true,left=false,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=true,left=true,right=false,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=true,left=true,right=false,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=true,left=true,right=true,waterlogged=false": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
-    },
-    "back=true,facing=west,front=true,left=true,right=true,waterlogged=true": {
-      "model": "tfinfinity:block/mv_ember_emitter",
-      "x": 90,
-      "y": 270
+  "multipart": [
+    {
+      "apply": {
+        "model": "tfinfinity:block/mv_ember_emitter"
+      },
+      "when": {
+        "facing": "up"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfinfinity:block/mv_ember_emitter",
+        "x": 180
+      },
+      "when": {
+        "facing": "down"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfinfinity:block/mv_ember_emitter",
+        "x": 90
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfinfinity:block/mv_ember_emitter",
+        "x": 90,
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfinfinity:block/mv_ember_emitter",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfinfinity:block/mv_ember_emitter",
+        "x": 90,
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end"
+      },
+      "when": {
+        "facing": "north|south|east|west",
+        "front": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end_2",
+        "x": 180
+      },
+      "when": {
+        "facing": "north|south|east|west",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end",
+        "x": 90,
+        "y": 180
+      },
+      "when": {
+        "back": "true",
+        "facing": "east|west"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end",
+        "x": 90,
+        "y": 180
+      },
+      "when": {
+        "facing": "up|down",
+        "front": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end_2",
+        "x": 90
+      },
+      "when": {
+        "facing": "east|west",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end_2",
+        "x": 90
+      },
+      "when": {
+        "facing": "up|down",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "back": "true",
+        "facing": "up|down|north|south"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end_2",
+        "x": 90,
+        "y": 270
+      },
+      "when": {
+        "facing": "up|down|north|south",
+        "left": "true"
+      }
     }
-  }
+  ]
 }

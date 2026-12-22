@@ -244,13 +244,7 @@ public class InfinityBlocks {
             emitters.put(i, InfinityRegistrate.block(key + "_ember_emitter", p -> new InfinityEmberEmitterBlock(p, tier))
                     .lang(tierName + " Ember Emitter")
                     .initialProperties(RegistryManager.EMBER_EMITTER::get)
-                    .exBlockstate((ctx, prov) -> prov.directionalBlock(ctx.getEntry(),
-                            prov.models()
-                                    .withExistingParent("block/" + ctx.getName(),
-                                            ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/ember_emitter"))
-                                    .texture("0", InfinityCore.id("block/puff_plating_" + key))
-                                    .texture("1", InfinityCore.id("block/puff_tex_" + key))
-                                    .texture("particle", InfinityCore.id("block/puff_tex_" + key))))
+                    .exBlockstate(InfinityModels.createEmberEmitterModel(key))
                     .tag(BlockTags.MINEABLE_WITH_PICKAXE)
                     .item(BlockItem::new)
                     .build()

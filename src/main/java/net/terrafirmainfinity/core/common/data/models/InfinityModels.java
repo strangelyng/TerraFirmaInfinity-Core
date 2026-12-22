@@ -7,10 +7,12 @@ import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
 
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.registry.registrate.builder.MachineBuilder;
+import com.gregtechceu.gtceu.api.registry.registrate.provider.GTBlockstateProvider;
 
 import net.dries007.tfc.TerraFirmaCraft;
 import net.dries007.tfc.common.blocks.soil.ConnectedGrassBlock;
 
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -18,6 +20,8 @@ import net.neoforged.neoforge.client.model.generators.BlockModelProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 
+import com.rekindled.embers.Embers;
+import com.rekindled.embers.block.EmberEmitterBlock;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
@@ -123,6 +127,81 @@ public class InfinityModels {
                     .texture("particle", sideTexture);
 
             prov.simpleBlock(block, base);
+        };
+    }
+
+    public static NonNullBiConsumer<DataGenContext<Block, ? extends Block>, GTBlockstateProvider> createEmberEmitterModel(String tierKey) {
+        return (ctx, prov) -> {
+            String name = ctx.getName();
+            Block block = ctx.getEntry();
+
+            ModelFile model = prov.models()
+                    .withExistingParent("block/" + name,
+                            ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/ember_emitter"))
+                    .texture("0", InfinityCore.id("block/puff_plating_" + tierKey))
+                    .texture("1", InfinityCore.id("block/puff_tex_" + tierKey))
+                    .texture("particle", InfinityCore.id("block/puff_tex_" + tierKey));
+
+            ModelFile pipeEnd = prov.models().getExistingFile(ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/fluid_pipe_end"));
+            ModelFile pipeEnd2 = prov.models()
+                    .getExistingFile(ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/fluid_pipe_end_2"));
+
+            MultiPartBlockStateBuilder builder = prov.getMultipartBuilder(block);
+
+            builder.part().modelFile(model)
+                    .addModel().condition(BlockStateProperties.FACING, Direction.UP);
+            builder.part().modelFile(model).rotationX(180)
+                    .addModel().condition(BlockStateProperties.FACING, Direction.DOWN);
+            builder.part().modelFile(model).rotationX(90)
+                    .addModel().condition(BlockStateProperties.FACING, Direction.NORTH);
+            builder.part().modelFile(model).rotationX(90).rotationY(180)
+                    .addModel().condition(BlockStateProperties.FACING, Direction.SOUTH);
+            builder.part().modelFile(model).rotationX(90).rotationY(90)
+                    .addModel().condition(BlockStateProperties.FACING, Direction.EAST);
+            builder.part().modelFile(model).rotationX(90).rotationY(270)
+                    .addModel().condition(BlockStateProperties.FACING, Direction.WEST);
+
+            builder.part().modelFile(pipeEnd)
+                    .addModel()
+                    .condition(BlockStateProperties.FACING, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST)
+                    .condition(EmberEmitterBlock.DIRECTIONS[0], true);
+
+            builder.part().modelFile(pipeEnd2).rotationX(180)
+                    .addModel()
+                    .condition(BlockStateProperties.FACING, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST)
+                    .condition(EmberEmitterBlock.DIRECTIONS[1], true);
+
+            // Pair
+            builder.part().modelFile(pipeEnd).rotationX(90).rotationY(180)
+                    .addModel()
+                    .condition(BlockStateProperties.FACING, Direction.EAST, Direction.WEST)
+                    .condition(EmberEmitterBlock.DIRECTIONS[2], true);
+
+            builder.part().modelFile(pipeEnd).rotationX(90).rotationY(180)
+                    .addModel()
+                    .condition(BlockStateProperties.FACING, Direction.UP, Direction.DOWN).condition(EmberEmitterBlock.DIRECTIONS[0], true);
+            // End Pair
+
+            // Pair
+            builder.part().modelFile(pipeEnd2).rotationX(90)
+                    .addModel()
+                    .condition(BlockStateProperties.FACING, Direction.EAST, Direction.WEST)
+                    .condition(EmberEmitterBlock.DIRECTIONS[3], true);
+
+            builder.part().modelFile(pipeEnd2).rotationX(90)
+                    .addModel()
+                    .condition(BlockStateProperties.FACING, Direction.UP, Direction.DOWN).condition(EmberEmitterBlock.DIRECTIONS[1], true);
+            // End Pair
+
+            builder.part().modelFile(pipeEnd).rotationX(90).rotationY(90)
+                    .addModel()
+                    .condition(BlockStateProperties.FACING, Direction.UP, Direction.DOWN, Direction.NORTH, Direction.SOUTH)
+                    .condition(EmberEmitterBlock.DIRECTIONS[2], true);
+
+            builder.part().modelFile(pipeEnd2).rotationX(90).rotationY(270)
+                    .addModel()
+                    .condition(BlockStateProperties.FACING, Direction.UP, Direction.DOWN, Direction.NORTH, Direction.SOUTH)
+                    .condition(EmberEmitterBlock.DIRECTIONS[3], true);
         };
     }
 
