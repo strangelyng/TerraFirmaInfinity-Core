@@ -3,6 +3,8 @@
   "package": "net.terrafirmainfinity.core.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ae2.BlockDefinitionAccessor",
+    "embers.CompatRegistryObjectAccessor",
     "gtceu.GTMachineUtilsMixin",
     "gtceu.GTRecipeCategoryMixin",
     "gtceu.GTRecipeEMICategoryMixin",

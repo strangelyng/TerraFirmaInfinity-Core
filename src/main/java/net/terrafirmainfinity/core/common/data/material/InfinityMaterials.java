@@ -2,6 +2,8 @@ package net.terrafirmainfinity.core.common.data.material;
 
 import net.terrafirmainfinity.core.common.data.InfinityPropertyKeys;
 import net.terrafirmainfinity.core.common.data.material.property.ElectrodeProperty;
+import net.terrafirmainfinity.core.mixin.ae2.BlockDefinitionAccessor;
+import net.terrafirmainfinity.core.mixin.embers.CompatRegistryObjectAccessor;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
@@ -20,8 +22,9 @@ import net.dries007.tfc.common.items.Powder;
 import net.dries007.tfc.common.items.TFCItems;
 import net.dries007.tfc.util.Metal;
 
+import net.minecraft.core.Holder;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
 
@@ -415,48 +418,48 @@ public class InfinityMaterials {
         rawOre.value().removeIgnored(Gold.value());
 
         /// SET IGNORED ///
-        ingot.setIgnored(Kaolinite, () -> TFCItems.KAOLIN_CLAY);
+        ingot.setIgnored(Kaolinite, TFCItems.KAOLIN_CLAY.holder());
 
         // Create Materials
-        ingot.setIgnored(Brass, () -> AllItems.BRASS_INGOT);
-        plate.setIgnored(Brass, () -> AllItems.BRASS_SHEET);
-        nugget.setIgnored(Brass, () -> AllItems.BRASS_NUGGET);
-        block.setIgnored(Brass, () -> AllBlocks.BRASS_BLOCK);
+        ingot.setIgnored(Brass, AllItems.BRASS_INGOT);
+        plate.setIgnored(Brass, AllItems.BRASS_SHEET);
+        nugget.setIgnored(Brass, AllItems.BRASS_NUGGET);
+        block.setIgnoredBlock(Brass, AllBlocks.BRASS_BLOCK);
 
-        // plate.setIgnored(Copper, () -> AllItems.COPPER_SHEET);
-        nugget.setIgnored(Copper, () -> AllItems.COPPER_NUGGET);
+        // plate.setIgnored(Copper, AllItems.COPPER_SHEET);
+        nugget.setIgnored(Copper, AllItems.COPPER_NUGGET);
 
-        ingot.setIgnored(Zinc, () -> AllItems.ZINC_INGOT);
-        nugget.setIgnored(Zinc, () -> AllItems.ZINC_NUGGET);
-        block.setIgnored(Zinc, () -> AllBlocks.ZINC_BLOCK);
+        ingot.setIgnored(Zinc, AllItems.ZINC_INGOT);
+        nugget.setIgnored(Zinc, AllItems.ZINC_NUGGET);
+        block.setIgnoredBlock(Zinc, AllBlocks.ZINC_BLOCK);
 
         // Malum Materials
         ingot.setIgnored(HallowedGold, MalumItems.HALLOWED_GOLD_INGOT);
         nugget.setIgnored(HallowedGold, MalumItems.HALLOWED_GOLD_NUGGET);
-        block.setIgnored(HallowedGold, MalumBlocks.BLOCK_OF_HALLOWED_GOLD);
+        block.setIgnoredBlock(HallowedGold, MalumBlocks.BLOCK_OF_HALLOWED_GOLD);
 
         ingot.setIgnored(MalignantPewter, MalumItems.MALIGNANT_PEWTER_INGOT);
         plate.setIgnored(MalignantPewter, MalumItems.MALIGNANT_PEWTER_PLATING);
         nugget.setIgnored(MalignantPewter, MalumItems.MALIGNANT_PEWTER_NUGGET);
-        block.setIgnored(MalignantPewter, MalumBlocks.BLOCK_OF_MALIGNANT_PEWTER);
+        block.setIgnoredBlock(MalignantPewter, MalumBlocks.BLOCK_OF_MALIGNANT_PEWTER);
 
         ingot.setIgnored(SoulstainedSteel, MalumItems.SOUL_STAINED_STEEL_INGOT);
         plate.setIgnored(SoulstainedSteel, MalumItems.SOUL_STAINED_STEEL_PLATING);
         nugget.setIgnored(SoulstainedSteel, MalumItems.SOUL_STAINED_STEEL_NUGGET);
-        block.setIgnored(SoulstainedSteel, MalumBlocks.BLOCK_OF_SOUL_STAINED_STEEL);
+        block.setIgnoredBlock(SoulstainedSteel, MalumBlocks.BLOCK_OF_SOUL_STAINED_STEEL);
 
         // TFC Materials
-        block.setIgnored(Kaolinite, () -> TFCBlocks.RED_KAOLIN_CLAY);
-        block.setIgnored(Kaolinite, () -> TFCBlocks.PINK_KAOLIN_CLAY);
-        block.setIgnored(Kaolinite, () -> TFCBlocks.WHITE_KAOLIN_CLAY);
-        dustSmall.setIgnored(Kaolinite, () -> TFCItems.POWDERS.get(Powder.KAOLINITE));
+        block.setIgnoredBlock(Kaolinite, TFCBlocks.RED_KAOLIN_CLAY.holder());
+        block.setIgnoredBlock(Kaolinite, TFCBlocks.PINK_KAOLIN_CLAY.holder());
+        block.setIgnoredBlock(Kaolinite, TFCBlocks.WHITE_KAOLIN_CLAY.holder());
+        dustSmall.setIgnored(Kaolinite, TFCItems.POWDERS.get(Powder.KAOLINITE).holder());
 
         block.modifyMaterialAmount(Kaolinite, 4);
 
-        dustSmall.setIgnored(CalciumCarbonate, () -> TFCItems.POWDERS.get(Powder.FLUX));
-        dustSmall.setIgnored(Quicklime, () -> TFCItems.POWDERS.get(Powder.LIME));
-        dustSmall.setIgnored(SodaAsh, () -> TFCItems.POWDERS.get(Powder.SODA_ASH));
-        dustSmall.setIgnored(Potash, () -> TFCItems.POWDERS.get(Powder.WOOD_ASH));
+        dustSmall.setIgnored(CalciumCarbonate, TFCItems.POWDERS.get(Powder.FLUX).holder());
+        dustSmall.setIgnored(Quicklime, TFCItems.POWDERS.get(Powder.LIME).holder());
+        dustSmall.setIgnored(SodaAsh, TFCItems.POWDERS.get(Powder.SODA_ASH).holder());
+        dustSmall.setIgnored(Potash, TFCItems.POWDERS.get(Powder.WOOD_ASH).holder());
 
         Arrays.stream(DyeColor.values()).forEach(dyeColor -> {
             MaterialRegistryEntry dyeMaterial = DYE_MATERIALS.get(dyeColor);
@@ -464,37 +467,37 @@ public class InfinityMaterials {
             GTFluids.handleNonMaterialFluids(dyeMaterial.value(), dyeFluid);
         });
 
-        dustSmall.setIgnored(Charcoal, () -> TFCItems.POWDERS.get(Powder.CHARCOAL));
-        dustSmall.setIgnored(Coke, () -> TFCItems.POWDERS.get(Powder.COKE));
-        dustSmall.setIgnored(Salt, () -> TFCItems.POWDERS.get(Powder.SALT));
+        dustSmall.setIgnored(Charcoal, TFCItems.POWDERS.get(Powder.CHARCOAL).holder());
+        dustSmall.setIgnored(Coke, TFCItems.POWDERS.get(Powder.COKE).holder());
+        dustSmall.setIgnored(Salt, TFCItems.POWDERS.get(Powder.SALT).holder());
 
-        excludeAllGems(Lignite, () -> TFCItems.ORES.get(Ore.LIGNITE));
-        excludeAllGems(Coal, () -> TFCItems.ORES.get(Ore.BITUMINOUS_COAL));
+        excludeAllGems(Lignite, TFCItems.ORES.get(Ore.LIGNITE).holder());
+        excludeAllGems(Coal, TFCItems.ORES.get(Ore.BITUMINOUS_COAL).holder());
         excludeAllGemsButNormal(Coke);
-        excludeAllGems(Anthracite, () -> BeneathItems.CURSECOAL);
+        excludeAllGems(Anthracite, BeneathItems.CURSECOAL.holder());
         excludeAllGems(Glass);
 
         ingot.value().removeIgnored(Iron.value());
         ingot.setIgnored(Iron, // Iron to Cast Iron
-                () -> TFCItems.METAL_ITEMS.get(Metal.CAST_IRON).get(Metal.ItemType.INGOT));
+                TFCItems.METAL_ITEMS.get(Metal.CAST_IRON).get(Metal.ItemType.INGOT).holder());
 
         ingot.setIgnored(PigIron,
-                () -> TFCItems.METAL_ITEMS.get(Metal.PIG_IRON).get(Metal.ItemType.INGOT));
+                TFCItems.METAL_ITEMS.get(Metal.PIG_IRON).get(Metal.ItemType.INGOT).holder());
 
         ingot.setIgnored(WeakSteel,
-                () -> TFCItems.METAL_ITEMS.get(Metal.WEAK_STEEL).get(Metal.ItemType.INGOT));
+                TFCItems.METAL_ITEMS.get(Metal.WEAK_STEEL).get(Metal.ItemType.INGOT).holder());
         ingot.setIgnored(BlackSteel,
-                () -> TFCItems.METAL_ITEMS.get(Metal.BLACK_STEEL).get(Metal.ItemType.INGOT));
+                TFCItems.METAL_ITEMS.get(Metal.BLACK_STEEL).get(Metal.ItemType.INGOT).holder());
 
         ingot.setIgnored(WeakBlueSteel,
-                () -> TFCItems.METAL_ITEMS.get(Metal.WEAK_BLUE_STEEL).get(Metal.ItemType.INGOT));
+                TFCItems.METAL_ITEMS.get(Metal.WEAK_BLUE_STEEL).get(Metal.ItemType.INGOT).holder());
         ingot.setIgnored(BlueSteel,
-                () -> TFCItems.METAL_ITEMS.get(Metal.BLUE_STEEL).get(Metal.ItemType.INGOT));
+                TFCItems.METAL_ITEMS.get(Metal.BLUE_STEEL).get(Metal.ItemType.INGOT).holder());
 
         ingot.setIgnored(WeakRedSteel,
-                () -> TFCItems.METAL_ITEMS.get(Metal.WEAK_RED_STEEL).get(Metal.ItemType.INGOT));
+                TFCItems.METAL_ITEMS.get(Metal.WEAK_RED_STEEL).get(Metal.ItemType.INGOT).holder());
         ingot.setIgnored(RedSteel,
-                () -> TFCItems.METAL_ITEMS.get(Metal.RED_STEEL).get(Metal.ItemType.INGOT));
+                TFCItems.METAL_ITEMS.get(Metal.RED_STEEL).get(Metal.ItemType.INGOT).holder());
 
         // TFC Tool Materials
         var tfcMetals = new HashMap<MaterialRegistryEntry, Metal>();
@@ -510,27 +513,27 @@ public class InfinityMaterials {
 
         tfcMetals.forEach((material, metal) -> {
             var metalItems = TFCItems.METAL_ITEMS.get(metal);
-            toolHeadPickaxe.setIgnored(material, () -> metalItems.get(Metal.ItemType.PICKAXE_HEAD));
-            toolHeadAxe.setIgnored(material, () -> metalItems.get(Metal.ItemType.AXE_HEAD));
-            toolHeadShovel.setIgnored(material, () -> metalItems.get(Metal.ItemType.SHOVEL_HEAD));
-            toolHeadHoe.setIgnored(material, () -> metalItems.get(Metal.ItemType.HOE_HEAD));
-            toolHeadChisel.setIgnored(material, () -> metalItems.get(Metal.ItemType.CHISEL_HEAD));
-            toolHeadHammer.setIgnored(material, () -> metalItems.get(Metal.ItemType.HAMMER_HEAD));
-            toolHeadSaw.setIgnored(material, () -> metalItems.get(Metal.ItemType.SAW_BLADE));
-            toolHeadKnife.setIgnored(material, () -> metalItems.get(Metal.ItemType.KNIFE_BLADE));
-            toolHeadScythe.setIgnored(material, () -> metalItems.get(Metal.ItemType.SCYTHE_BLADE));
-            toolHeadSword.setIgnored(material, () -> metalItems.get(Metal.ItemType.SWORD_BLADE));
-            toolHeadMace.setIgnored(material, () -> metalItems.get(Metal.ItemType.MACE_HEAD));
+            toolHeadPickaxe.setIgnored(material, metalItems.get(Metal.ItemType.PICKAXE_HEAD).holder());
+            toolHeadAxe.setIgnored(material, metalItems.get(Metal.ItemType.AXE_HEAD).holder());
+            toolHeadShovel.setIgnored(material, metalItems.get(Metal.ItemType.SHOVEL_HEAD).holder());
+            toolHeadHoe.setIgnored(material, metalItems.get(Metal.ItemType.HOE_HEAD).holder());
+            toolHeadChisel.setIgnored(material, metalItems.get(Metal.ItemType.CHISEL_HEAD).holder());
+            toolHeadHammer.setIgnored(material, metalItems.get(Metal.ItemType.HAMMER_HEAD).holder());
+            toolHeadSaw.setIgnored(material, metalItems.get(Metal.ItemType.SAW_BLADE).holder());
+            toolHeadKnife.setIgnored(material, metalItems.get(Metal.ItemType.KNIFE_BLADE).holder());
+            toolHeadScythe.setIgnored(material, metalItems.get(Metal.ItemType.SCYTHE_BLADE).holder());
+            toolHeadSword.setIgnored(material, metalItems.get(Metal.ItemType.SWORD_BLADE).holder());
+            toolHeadMace.setIgnored(material, metalItems.get(Metal.ItemType.MACE_HEAD).holder());
 
-            lampUnfinished.setIgnored(material, () -> metalItems.get(Metal.ItemType.UNFINISHED_LAMP));
+            lampUnfinished.setIgnored(material, metalItems.get(Metal.ItemType.UNFINISHED_LAMP).holder());
 
             var metalBlocks = TFCBlocks.METALS.get(metal);
-            anvil.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.ANVIL));
-            bars.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.BARS));
-            chain.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.CHAIN));
-            grate.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.GRATE));
-            lamp.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.LAMP));
-            trapdoor.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.TRAPDOOR));
+            anvil.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.ANVIL).holder());
+            bars.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.BARS).holder());
+            chain.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.CHAIN).holder());
+            grate.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.GRATE).holder());
+            lamp.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.LAMP).holder());
+            trapdoor.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.TRAPDOOR).holder());
         });
 
         // TFC All Materials
@@ -547,12 +550,12 @@ public class InfinityMaterials {
 
         tfcMetals.forEach((material, metal) -> {
             var metalItems = TFCItems.METAL_ITEMS.get(metal);
-            ingotDouble.setIgnored(material, () -> metalItems.get(Metal.ItemType.DOUBLE_INGOT));
+            ingotDouble.setIgnored(material, metalItems.get(Metal.ItemType.DOUBLE_INGOT).holder());
 
             var metalBlocks = TFCBlocks.METALS.get(metal);
-            blockPlated.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.BLOCK));
-            slabPlated.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.BLOCK_SLAB));
-            stairsPlated.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.BLOCK_STAIRS));
+            blockPlated.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.BLOCK).holder());
+            slabPlated.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.BLOCK_SLAB).holder());
+            stairsPlated.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.BLOCK_STAIRS).holder());
         });
 
         var oxidizableMetals = new HashMap<MaterialRegistryEntry, Metal>();
@@ -563,9 +566,9 @@ public class InfinityMaterials {
         oxidizableMetals.forEach((material, metal) -> {
             var metalBlocks = TFCBlocks.METALS.get(metal);
 
-            grateExposed.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.EXPOSED_GRATE));
-            grateWeathered.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.WEATHERED_GRATE));
-            grateOxidized.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.OXIDIZED_GRATE));
+            grateExposed.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.EXPOSED_GRATE).holder());
+            grateWeathered.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.WEATHERED_GRATE).holder());
+            grateOxidized.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.OXIDIZED_GRATE).holder());
         });
 
         oxidizableMetals.put(Brass, Metal.BRASS);
@@ -575,22 +578,22 @@ public class InfinityMaterials {
         oxidizableMetals.forEach((material, metal) -> {
             var metalBlocks = TFCBlocks.METALS.get(metal);
 
-            blockPlatedExposed.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.EXPOSED_BLOCK));
-            slabPlatedExposed.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.EXPOSED_BLOCK_SLAB));
-            stairsPlatedExposed.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.EXPOSED_BLOCK_STAIRS));
+            blockPlatedExposed.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.EXPOSED_BLOCK).holder());
+            slabPlatedExposed.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.EXPOSED_BLOCK_SLAB).holder());
+            stairsPlatedExposed.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.EXPOSED_BLOCK_STAIRS).holder());
 
-            blockPlatedWeathered.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.WEATHERED_BLOCK));
-            slabPlatedWeathered.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.WEATHERED_BLOCK_SLAB));
-            stairsPlatedWeathered.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.WEATHERED_BLOCK_STAIRS));
+            blockPlatedWeathered.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.WEATHERED_BLOCK).holder());
+            slabPlatedWeathered.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.WEATHERED_BLOCK_SLAB).holder());
+            stairsPlatedWeathered.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.WEATHERED_BLOCK_STAIRS).holder());
 
-            blockPlatedOxidized.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.OXIDIZED_BLOCK));
-            slabPlatedOxidized.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.OXIDIZED_BLOCK_SLAB));
-            stairsPlatedOxidized.setIgnored(material, () -> metalBlocks.get(Metal.BlockType.OXIDIZED_BLOCK_STAIRS));
+            blockPlatedOxidized.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.OXIDIZED_BLOCK).holder());
+            slabPlatedOxidized.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.OXIDIZED_BLOCK_SLAB).holder());
+            stairsPlatedOxidized.setIgnoredBlock(material, metalBlocks.get(Metal.BlockType.OXIDIZED_BLOCK_STAIRS).holder());
         });
 
-        bell.setIgnored(Brass, () -> TFCBlocks.BRASS_BELL);
-        bell.setIgnored(Bronze, () -> TFCBlocks.BRONZE_BELL);
-        bell.setIgnored(Gold, () -> Blocks.BELL);
+        bell.setIgnoredBlock(Brass, TFCBlocks.BRASS_BELL.holder());
+        bell.setIgnoredBlock(Bronze, TFCBlocks.BRONZE_BELL.holder());
+        bell.setIgnoredBlock(Gold, Blocks.BELL);
 
         // TFC Graded Ores
         var tfcGradedOres = new HashMap<MaterialRegistryEntry, Ore>();
@@ -608,15 +611,15 @@ public class InfinityMaterials {
         tfcGradedOres.put(Tetrahedrite, Ore.TETRAHEDRITE);
 
         tfcGradedOres.forEach((material, ore) -> {
-            oreSmall.setIgnored(material, () -> TFCBlocks.SMALL_ORES.get(ore));
+            oreSmall.setIgnoredBlock(material, TFCBlocks.SMALL_ORES.get(ore).holder());
 
             var oreItems = TFCItems.GRADED_ORES.get(ore);
-            poorRawOre.setIgnored(material, () -> oreItems.get(Ore.Grade.POOR));
-            rawOre.setIgnored(material, () -> oreItems.get(Ore.Grade.NORMAL));
-            richRawOre.setIgnored(material, () -> oreItems.get(Ore.Grade.RICH));
+            poorRawOre.setIgnored(material, oreItems.get(Ore.Grade.POOR).holder());
+            rawOre.setIgnored(material, oreItems.get(Ore.Grade.NORMAL).holder());
+            richRawOre.setIgnored(material, oreItems.get(Ore.Grade.RICH).holder());
 
             if (ore.hasPowder()) {
-                dustSmall.setIgnored(material, () -> TFCItems.ORE_POWDERS.get(ore));
+                dustSmall.setIgnored(material, TFCItems.ORE_POWDERS.get(ore).holder());
             }
         });
 
@@ -642,62 +645,65 @@ public class InfinityMaterials {
         tfcOres.put(Topaz, Ore.TOPAZ);
 
         tfcOres.forEach((material, ore) -> {
-            rawOre.setIgnored(material, () -> TFCItems.ORES.get(ore));
+            rawOre.setIgnored(material, TFCItems.ORES.get(ore).holder());
 
             if (ore.hasPowder()) {
-                dustSmall.setIgnored(material, () -> TFCItems.ORE_POWDERS.get(ore));
+                dustSmall.setIgnored(material, TFCItems.ORE_POWDERS.get(ore).holder());
             }
         });
 
         // Firmalife
-        oreSmall.setIgnored(Chromite, () -> FLBlocks.SMALL_CHROMITE);
-        rawOre.setIgnored(Chromite, () -> FLItems.CHROMIUM_ORES.get(Ore.Grade.NORMAL));
-        poorRawOre.setIgnored(Chromite, () -> FLItems.CHROMIUM_ORES.get(Ore.Grade.POOR));
-        richRawOre.setIgnored(Chromite, () -> FLItems.CHROMIUM_ORES.get(Ore.Grade.RICH));
+        oreSmall.setIgnoredBlock(Chromite, FLBlocks.SMALL_CHROMITE.holder());
+        rawOre.setIgnored(Chromite, FLItems.CHROMIUM_ORES.get(Ore.Grade.NORMAL).holder());
+        poorRawOre.setIgnored(Chromite, FLItems.CHROMIUM_ORES.get(Ore.Grade.POOR).holder());
+        richRawOre.setIgnored(Chromite, FLItems.CHROMIUM_ORES.get(Ore.Grade.RICH).holder());
 
-        blockPlated.setIgnored(Chromium, () -> FLBlocks.METALS.get(FLMetal.CHROMIUM).get(Metal.BlockType.BLOCK));
-        slabPlated.setIgnored(Chromium, () -> FLBlocks.METALS.get(FLMetal.CHROMIUM).get(Metal.BlockType.BLOCK_SLAB));
-        stairsPlated.setIgnored(Chromium, () -> FLBlocks.METALS.get(FLMetal.CHROMIUM).get(Metal.BlockType.BLOCK_STAIRS));
+        blockPlated.setIgnoredBlock(Chromium, FLBlocks.METALS.get(FLMetal.CHROMIUM).get(Metal.BlockType.BLOCK).holder());
+        slabPlated.setIgnoredBlock(Chromium, FLBlocks.METALS.get(FLMetal.CHROMIUM).get(Metal.BlockType.BLOCK_SLAB).holder());
+        stairsPlated.setIgnoredBlock(Chromium, FLBlocks.METALS.get(FLMetal.CHROMIUM).get(Metal.BlockType.BLOCK_STAIRS).holder());
 
-        blockPlated.setIgnored(StainlessSteel, () -> FLBlocks.METALS.get(FLMetal.STAINLESS_STEEL).get(Metal.BlockType.BLOCK));
-        slabPlated.setIgnored(StainlessSteel, () -> FLBlocks.METALS.get(FLMetal.STAINLESS_STEEL).get(Metal.BlockType.BLOCK_SLAB));
-        stairsPlated.setIgnored(StainlessSteel, () -> FLBlocks.METALS.get(FLMetal.STAINLESS_STEEL).get(Metal.BlockType.BLOCK_STAIRS));
+        blockPlated.setIgnoredBlock(StainlessSteel, FLBlocks.METALS.get(FLMetal.STAINLESS_STEEL).get(Metal.BlockType.BLOCK).holder());
+        slabPlated.setIgnoredBlock(StainlessSteel, FLBlocks.METALS.get(FLMetal.STAINLESS_STEEL).get(Metal.BlockType.BLOCK_SLAB).holder());
+        stairsPlated.setIgnoredBlock(StainlessSteel,
+                FLBlocks.METALS.get(FLMetal.STAINLESS_STEEL).get(Metal.BlockType.BLOCK_STAIRS).holder());
 
-        gem.setIgnored(Wax, () -> FLItems.BEESWAX);
+        gem.setIgnored(Wax, FLItems.BEESWAX.holder());
 
         // Eidolon Materials
         ingot.setIgnored(Pewter, Registry.PEWTER_INGOT);
         nugget.setIgnored(Pewter, Registry.PEWTER_NUGGET);
-        block.setIgnored(Pewter, Registry.PEWTER_BLOCK);
+        block.setIgnoredBlock(Pewter, Registry.PEWTER_BLOCK);
 
         // Embers Materials
-        ingot.setIgnored(Dawnstone, RegistryManager.DAWNSTONE_INGOT);
-        plate.setIgnored(Dawnstone, RegistryManager.DAWNSTONE_PLATE);
-        nugget.setIgnored(Dawnstone, RegistryManager.DAWNSTONE_NUGGET);
-        block.setIgnored(Dawnstone, RegistryManager.DAWNSTONE_BLOCK);
+        ingot.setIgnored(Dawnstone, ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_INGOT).tfinfinity$getItemHolder());
+        plate.setIgnored(Dawnstone, ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_PLATE).tfinfinity$getItemHolder());
+        nugget.setIgnored(Dawnstone, ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_NUGGET).tfinfinity$getItemHolder());
+        block.setIgnoredBlock(Dawnstone,
+                ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_BLOCK).tfinfinity$getBlockHolder());
         GTFluids.handleNonMaterialFluids(Dawnstone.value(), RegistryManager.MOLTEN_DAWNSTONE.FLUID::get);
 
-        gem.setIgnored(Ember, RegistryManager.EMBER_CRYSTAL);
-        dust.setIgnored(Ember, RegistryManager.EMBER_GRIT);
+        gem.setIgnored(Ember, ((CompatRegistryObjectAccessor) (Object) RegistryManager.EMBER_CRYSTAL).tfinfinity$getItemHolder());
+        dust.setIgnored(Ember, ((CompatRegistryObjectAccessor) (Object) RegistryManager.EMBER_GRIT).tfinfinity$getItemHolder());
 
-        aspectus.setIgnored(Iron, RegistryManager.IRON_ASPECTUS);
-        aspectus.setIgnored(Copper, RegistryManager.COPPER_ASPECTUS);
-        aspectus.setIgnored(Lead, RegistryManager.LEAD_ASPECTUS);
-        aspectus.setIgnored(Silver, RegistryManager.SILVER_ASPECTUS);
-        aspectus.setIgnored(Dawnstone, RegistryManager.DAWNSTONE_ASPECTUS);
+        aspectus.setIgnored(Iron, ((CompatRegistryObjectAccessor) (Object) RegistryManager.IRON_ASPECTUS).tfinfinity$getItemHolder());
+        aspectus.setIgnored(Copper, ((CompatRegistryObjectAccessor) (Object) RegistryManager.COPPER_ASPECTUS).tfinfinity$getItemHolder());
+        aspectus.setIgnored(Lead, ((CompatRegistryObjectAccessor) (Object) RegistryManager.LEAD_ASPECTUS).tfinfinity$getItemHolder());
+        aspectus.setIgnored(Silver, ((CompatRegistryObjectAccessor) (Object) RegistryManager.SILVER_ASPECTUS).tfinfinity$getItemHolder());
+        aspectus.setIgnored(Dawnstone,
+                ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_ASPECTUS).tfinfinity$getItemHolder());
 
         // AE2 Materials
-        block.setIgnored(CertusQuartz, () -> AEBlocks.QUARTZ_BLOCK);
+        block.setIgnoredBlock(CertusQuartz, ((BlockDefinitionAccessor) AEBlocks.QUARTZ_BLOCK).tfinfinity$getDeferredBlock());
         block.modifyMaterialAmount(CertusQuartz, 4);
-        dust.setIgnored(CertusQuartz, () -> AEItems.CERTUS_QUARTZ_DUST);
-        gem.setIgnored(CertusQuartz, () -> AEItems.CERTUS_QUARTZ_CRYSTAL);
+        dust.setIgnored(CertusQuartz, AEItems.CERTUS_QUARTZ_DUST.holder());
+        gem.setIgnored(CertusQuartz, AEItems.CERTUS_QUARTZ_CRYSTAL.holder());
 
-        block.setIgnored(Fluix, () -> AEBlocks.FLUIX_BLOCK);
+        block.setIgnoredBlock(Fluix, ((BlockDefinitionAccessor) AEBlocks.FLUIX_BLOCK).tfinfinity$getDeferredBlock());
         block.modifyMaterialAmount(Fluix, 4);
-        dust.setIgnored(Fluix, () -> AEItems.FLUIX_DUST);
-        gem.setIgnored(Fluix, () -> AEItems.FLUIX_CRYSTAL);
+        dust.setIgnored(Fluix, AEItems.FLUIX_DUST.holder());
+        gem.setIgnored(Fluix, AEItems.FLUIX_CRYSTAL.holder());
 
-        dust.setIgnored(EnderPearl, () -> AEItems.ENDER_DUST);
+        dust.setIgnored(EnderPearl, AEItems.ENDER_DUST.holder());
     }
 
     private static void addFluidToExisting(FluidStorageKey key, MaterialRegistryEntry mat) {
@@ -725,7 +731,7 @@ public class InfinityMaterials {
         gemExquisite.setIgnored(material);
     }
 
-    private static void excludeAllGems(MaterialRegistryEntry material, Supplier<? extends ItemLike> item) {
+    private static void excludeAllGems(MaterialRegistryEntry material, Holder<Item> item) {
         gem.setIgnored(material, item);
         excludeAllGemsButNormal(material);
     }
