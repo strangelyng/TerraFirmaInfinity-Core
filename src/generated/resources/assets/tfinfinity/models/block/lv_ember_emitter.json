@@ -1,0 +1,8 @@
+{
+  "parent": "embers:block/ember_emitter",
+  "textures": {
+    "0": "tfinfinity:block/puff_plating_lv",
+    "1": "tfinfinity:block/puff_tex_lv",
+    "particle": "tfinfinity:block/puff_tex_lv"
+  }
+}

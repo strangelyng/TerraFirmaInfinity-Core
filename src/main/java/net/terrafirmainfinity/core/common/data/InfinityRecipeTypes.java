@@ -1,5 +1,7 @@
 package net.terrafirmainfinity.core.common.data;
 
+import net.terrafirmainfinity.core.api.capability.recipe.EmberRecipeCapability;
+import net.terrafirmainfinity.core.api.recipe.ui.EmberRecipeUI;
 import net.terrafirmainfinity.core.common.data.recipe.gui.InfinityRecipeUIModifiers;
 import net.terrafirmainfinity.core.common.ui.InfinityGuiTextures;
 
@@ -189,6 +191,15 @@ public class InfinityRecipeTypes {
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_BOILER_FUEL_STEEL))
             .setSound(GTSoundEntries.FURNACE)
             .setIconSupplier(() -> InfinityMachines.FUEL_HATCH[GTValues.LV].asStack())
+            .register();
+
+    public static final GTRecipeTypeEntry EMBER_TESTER_RECIPES = InfinityRegistrate.recipeType("ember_tester", MULTIBLOCK)
+            .setMaxIOSize(1, 1, 0, 0)
+            .setMaxSize(IO.IN, EmberRecipeCapability.CAP, 1)
+            .setMaxSize(IO.OUT, EmberRecipeCapability.CAP, 1)
+            .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW)
+                    .setRecipeViewerLayoutCapabilityLayoutBuilder(EmberRecipeCapability.CAP, EmberRecipeUI.LAYOUT)
+                    .setCapabilityContentBuilder(EmberRecipeCapability.CAP, EmberRecipeUI.CONTENT))
             .register();
 
     public static void init() {}

@@ -3,6 +3,16 @@
     "tfinfinity:alumina_crucible",
     "tfinfinity:damaged_fireclay_crucible",
     "tfinfinity:damaged_alumina_crucible",
+    "tfinfinity:steam_ember_emitter",
+    "tfinfinity:lv_ember_emitter",
+    "tfinfinity:mv_ember_emitter",
+    "tfinfinity:hv_ember_emitter",
+    "tfinfinity:ev_ember_emitter",
+    "tfinfinity:steam_ember_receptor",
+    "tfinfinity:lv_ember_receptor",
+    "tfinfinity:mv_ember_receptor",
+    "tfinfinity:hv_ember_receptor",
+    "tfinfinity:ev_ember_receptor",
     "tfinfinity:anthracite"
   ]
 }

@@ -1,0 +1,143 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "tfinfinity:block/hv_ember_emitter"
+      },
+      "when": {
+        "facing": "up"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfinfinity:block/hv_ember_emitter",
+        "x": 180
+      },
+      "when": {
+        "facing": "down"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfinfinity:block/hv_ember_emitter",
+        "x": 90
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfinfinity:block/hv_ember_emitter",
+        "x": 90,
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfinfinity:block/hv_ember_emitter",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "tfinfinity:block/hv_ember_emitter",
+        "x": 90,
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end"
+      },
+      "when": {
+        "facing": "north|south|east|west",
+        "front": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end_2",
+        "x": 180
+      },
+      "when": {
+        "facing": "north|south|east|west",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end",
+        "x": 90,
+        "y": 180
+      },
+      "when": {
+        "back": "true",
+        "facing": "east|west"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end",
+        "x": 90,
+        "y": 180
+      },
+      "when": {
+        "facing": "up|down",
+        "front": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end_2",
+        "x": 90
+      },
+      "when": {
+        "facing": "east|west",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end_2",
+        "x": 90
+      },
+      "when": {
+        "facing": "up|down",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "back": "true",
+        "facing": "up|down|north|south"
+      }
+    },
+    {
+      "apply": {
+        "model": "embers:block/fluid_pipe_end_2",
+        "x": 90,
+        "y": 270
+      },
+      "when": {
+        "facing": "up|down|north|south",
+        "left": "true"
+      }
+    }
+  ]
+}

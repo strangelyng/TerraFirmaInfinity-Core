@@ -1,6 +1,7 @@
 package net.terrafirmainfinity.core.common.data.recipe;
 
 import net.terrafirmainfinity.core.InfinityCore;
+import net.terrafirmainfinity.core.api.capability.recipe.EmberRecipeCapability;
 import net.terrafirmainfinity.core.common.InfinityBlocks;
 import net.terrafirmainfinity.core.common.data.material.InfinityMaterials;
 
@@ -112,6 +113,22 @@ public class InfinityRecipeHandler {
                 .outputFluids(CarbonDioxide.getFluid(2000))
                 .EUt(VA[LV])
                 .duration(20 * 40)
+                .save(provider);
+
+        EMBER_TESTER_RECIPES.recipeBuilder(InfinityCore.id("ember_tick_input"))
+                .perTick(true)
+                .input(EmberRecipeCapability.CAP, 1d)
+                .perTick(false)
+                .outputItems(dust, Ash, 1)
+                .duration(200)
+                .save(provider);
+
+        EMBER_TESTER_RECIPES.recipeBuilder(InfinityCore.id("ember_output"))
+                .inputItems(gem, Ember, 1)
+                .perTick(true)
+                .output(EmberRecipeCapability.CAP, 60d)
+                .perTick(false)
+                .duration(40)
                 .save(provider);
     }
 
