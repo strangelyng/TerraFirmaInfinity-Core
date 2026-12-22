@@ -5,10 +5,11 @@
  */
 package net.terrafirmainfinity.core.integration.embers;
 
-import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import net.terrafirmainfinity.core.common.data.InfinityBlockEntities;
 import net.terrafirmainfinity.core.common.data.InfinityMachines;
 import net.terrafirmainfinity.core.common.machine.part.EmberHatchPartMachine;
+import net.terrafirmainfinity.core.embers.blockentity.InfinityEmberEmitterBlockEntity;
+import net.terrafirmainfinity.core.embers.blockentity.InfinityEmberReceptorBlockEntity;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
@@ -17,8 +18,7 @@ import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 import com.rekindled.embers.api.capabilities.EmbersCapabilities;
-import net.terrafirmainfinity.core.embers.blockentity.InfinityEmberEmitterBlockEntity;
-import net.terrafirmainfinity.core.embers.blockentity.InfinityEmberReceptorBlockEntity;
+import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
 public class InfinityEmberCapabilities {
 

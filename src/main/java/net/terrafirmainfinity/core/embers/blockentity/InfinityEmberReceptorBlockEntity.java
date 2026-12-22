@@ -47,11 +47,6 @@ public class InfinityEmberReceptorBlockEntity extends EmberReceiverBlockEntity i
         return new InfinityEmberReceptorBlockEntity(type, pPos, pState, tier);
     }
 
-    @Override
-    public boolean hasRoomFor(double ember) {
-        return capability.getEmber() + ember <= capability.getEmberCapacity(); // May need buffer to prevent overfilling across long distances?
-    }
-
     public static void serverTick(Level level, BlockPos pos, BlockState state, InfinityEmberReceptorBlockEntity blockEntity) {
         blockEntity.ticksExisted++;
         Direction facing = state.getValue(BlockStateProperties.FACING);
