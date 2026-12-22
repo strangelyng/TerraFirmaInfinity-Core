@@ -139,14 +139,13 @@ public class InfinityMachines {
                     .rotationState(RotationState.ALL)
                     .abilities(InfinityPartAbility.FUEL_BUS)
                     .modelProperty(IS_FORMED, false)
-                    .overlayTieredHullModel(GTCEu.id("block/machine/part/item_passthrough_hatch"))
+                    .overlayTieredHullModel(InfinityCore.id("block/machine/part/fuel_input_bus"))
                     .tooltips(Component.translatable("machine.tfinfinity.fuel_bus.tooltip"),
                             GTCommonComponents.Tooltips.itemSlots((1 + Math.min(9, tier)) * (1 + Math.min(9, tier))),
                             GTCommonComponents.PART_SHARING_DISABLED)
                     .register(),
             GTValues.tiersBetween(ULV, GTCEuAPI.isHighTier() ? OpV : UV));
 
-    // TODO: Update Texture
     public static final MachineEntry<MachineDefinition>[] FUEL_HATCH = registerTieredMachines(InfinityRegistrate,
             "fuel_hatch",
             FuelHatchPartMachine::new,
@@ -155,7 +154,7 @@ public class InfinityMachines {
                     .rotationState(RotationState.ALL)
                     .abilities(InfinityPartAbility.FUEL_HATCH)
                     .modelProperty(IS_FORMED, false)
-                    .overlayTieredHullModel(GTCEu.id("block/machine/part/fluid_passthrough_hatch"))
+                    .overlayTieredHullModel(InfinityCore.id("block/machine/part/fuel_input_hatch"))
                     .tooltips(Component.translatable("machine.tfinfinity.fuel_hatch.tooltip"),
                             GTCommonComponents.Tooltips.fluidStorageCapacity(
                                     FluidHatchPartMachine.getTankCapacity(FuelHatchPartMachine.INITIAL_TANK_CAPACITY, tier)),
