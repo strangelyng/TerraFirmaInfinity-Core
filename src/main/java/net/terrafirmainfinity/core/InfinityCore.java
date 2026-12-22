@@ -1,6 +1,7 @@
 package net.terrafirmainfinity.core;
 
 import net.terrafirmainfinity.core.api.InfinityAPI;
+import net.terrafirmainfinity.core.api.capability.recipe.EmberRecipeCapability;
 import net.terrafirmainfinity.core.api.capability.recipe.InfinityRecipeCapabilities;
 import net.terrafirmainfinity.core.api.recipe.lookup.MapEmberIngredient;
 import net.terrafirmainfinity.core.api.sync_system.data_transformers.InfinityValueTransformers;
@@ -21,7 +22,9 @@ import net.terrafirmainfinity.core.common.ui.InfinityGuiTextures;
 import net.terrafirmainfinity.core.config.InfinityConfig;
 import net.terrafirmainfinity.core.integration.create.CustomArmInteractionPoints;
 import net.terrafirmainfinity.core.integration.embers.InfinityEmberCapabilities;
+import net.terrafirmainfinity.core.integration.kubejs.InfinityRecipeComponents;
 
+import com.gregtechceu.gtceu.api.addon.events.KJSRecipeKeyEvent;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
@@ -219,6 +222,11 @@ public class InfinityCore {
         event.modify(
                 TFCBlockEntities.CRUCIBLE.get(),
                 InfinityBlocks.ALUMINA_CRUCIBLE.get());
+    }
+
+    @SubscribeEvent
+    public void registerRecipeKeys(KJSRecipeKeyEvent event) {
+        event.registerKey(EmberRecipeCapability.CAP, InfinityRecipeComponents.EMBER);
     }
 
     public static ResourceLocation id(String path) {

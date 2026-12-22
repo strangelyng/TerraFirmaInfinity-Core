@@ -193,7 +193,7 @@ public class InfinityRecipeTypes {
             .setIconSupplier(() -> InfinityMachines.FUEL_HATCH[GTValues.LV].asStack())
             .register();
 
-    public static final GTRecipeTypeEntry EMBER_TESTER_RECIPES = InfinityRegistrate.recipeType("ember_tester_recipes", MULTIBLOCK)
+    public static final GTRecipeTypeEntry EMBER_TESTER_RECIPES = InfinityRegistrate.recipeType("ember_tester", MULTIBLOCK)
             .setMaxIOSize(1, 1, 0, 0)
             .setMaxSize(IO.IN, EmberRecipeCapability.CAP, 1)
             .setMaxSize(IO.OUT, EmberRecipeCapability.CAP, 1)

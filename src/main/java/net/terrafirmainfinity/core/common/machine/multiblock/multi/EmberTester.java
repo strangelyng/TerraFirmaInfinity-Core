@@ -21,6 +21,7 @@ public class EmberTester {
 
     public static final MachineEntry<MultiblockMachineDefinition> EMBER_TESTER = InfinityRegistrate
             .multiblock("ember_tester", PrimitiveWorkableMachine::new)
+            .regressWhenWaiting(false)
             .rotationState(RotationState.ALL)
             .recipeType(InfinityRecipeTypes.EMBER_TESTER_RECIPES)
             .appearanceBlock(InfinityBlocks.CASING_LEAD_BRICKS)
