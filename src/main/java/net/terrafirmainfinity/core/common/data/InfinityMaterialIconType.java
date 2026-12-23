@@ -17,5 +17,10 @@ public class InfinityMaterialIconType {
 
     public static final MaterialIconType powder = new MaterialIconType("powder");
 
+    public static final MaterialIconType aspectus = new MaterialIconType("aspectus");
+
+    // Used as a placeholder for TagPrefixes that are only used for setIgnored
+    public static final MaterialIconType empty = new MaterialIconType("empty");
+
     public static void init() {}
 }

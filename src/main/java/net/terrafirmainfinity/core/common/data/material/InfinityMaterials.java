@@ -189,6 +189,11 @@ public class InfinityMaterials {
 
         Lead.value().addFlags(MaterialFlags.GENERATE_FRAME);
 
+        Bismuth.value().addFlags(InfinityMaterialFlags.GENERATE_ASPECTUS);
+        Nickel.value().addFlags(InfinityMaterialFlags.GENERATE_ASPECTUS);
+        Tin.value().addFlags(InfinityMaterialFlags.GENERATE_ASPECTUS);
+        Zinc.value().addFlags(InfinityMaterialFlags.GENERATE_ASPECTUS);
+
         // Modify Components
         Alunite.getMaterialInfo().setComponents(List.of(
                 new DeferredMaterialStack(Potassium, 1),
@@ -674,12 +679,12 @@ public class InfinityMaterials {
         nugget.setIgnored(Pewter, Registry.PEWTER_NUGGET);
         block.setIgnoredBlock(Pewter, Registry.PEWTER_BLOCK);
 
+        // spotless:off
         // Embers Materials
         ingot.setIgnored(Dawnstone, ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_INGOT).tfinfinity$getItemHolder());
         plate.setIgnored(Dawnstone, ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_PLATE).tfinfinity$getItemHolder());
         nugget.setIgnored(Dawnstone, ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_NUGGET).tfinfinity$getItemHolder());
-        block.setIgnoredBlock(Dawnstone,
-                ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_BLOCK).tfinfinity$getBlockHolder());
+        block.setIgnoredBlock(Dawnstone, ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_BLOCK).tfinfinity$getBlockHolder());
         GTFluids.handleNonMaterialFluids(Dawnstone.value(), RegistryManager.MOLTEN_DAWNSTONE.FLUID::get);
 
         gem.setIgnored(Ember, ((CompatRegistryObjectAccessor) (Object) RegistryManager.EMBER_CRYSTAL).tfinfinity$getItemHolder());
@@ -689,8 +694,7 @@ public class InfinityMaterials {
         aspectus.setIgnored(Copper, ((CompatRegistryObjectAccessor) (Object) RegistryManager.COPPER_ASPECTUS).tfinfinity$getItemHolder());
         aspectus.setIgnored(Lead, ((CompatRegistryObjectAccessor) (Object) RegistryManager.LEAD_ASPECTUS).tfinfinity$getItemHolder());
         aspectus.setIgnored(Silver, ((CompatRegistryObjectAccessor) (Object) RegistryManager.SILVER_ASPECTUS).tfinfinity$getItemHolder());
-        aspectus.setIgnored(Dawnstone,
-                ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_ASPECTUS).tfinfinity$getItemHolder());
+        aspectus.setIgnored(Dawnstone, ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_ASPECTUS).tfinfinity$getItemHolder());
 
         // AE2 Materials
         block.setIgnoredBlock(CertusQuartz, ((BlockDefinitionAccessor) AEBlocks.QUARTZ_BLOCK).tfinfinity$getDeferredBlock());
@@ -704,6 +708,7 @@ public class InfinityMaterials {
         gem.setIgnored(Fluix, AEItems.FLUIX_CRYSTAL.holder());
 
         dust.setIgnored(EnderPearl, AEItems.ENDER_DUST.holder());
+        // spotless:on
     }
 
     private static void addFluidToExisting(FluidStorageKey key, MaterialRegistryEntry mat) {

@@ -20,6 +20,10 @@ public class InfinityMaterialFlags {
             .requireProps(PropertyKey.INGOT)
             .build();
 
+    public static final MaterialFlag GENERATE_ASPECTUS = new MaterialFlag.Builder("generate_aspectus")
+            .requireProps(PropertyKey.FLUID)
+            .build();
+
     /* Sand Ores, Does Not Currently Affect Sand Ore Blocks Generation */
     public static final MaterialFlag GENERATE_SAND_ORES = new MaterialFlag.Builder("generate_sand_ores")
             .requireProps(PropertyKey.ORE)

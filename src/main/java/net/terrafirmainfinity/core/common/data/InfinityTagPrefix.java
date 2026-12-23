@@ -56,7 +56,10 @@ public class InfinityTagPrefix {
 
     public static final TagPrefixEntry oreSmall = InfinityRegistrate.tagPrefix("small_ore")
             .materialAmount(GTValues.M / 9)
+            .materialIconType(MaterialIconType.oreSmall)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry poorRawOre = InfinityRegistrate.tagPrefix("poor_raw_ore")
@@ -258,125 +261,197 @@ public class InfinityTagPrefix {
 
     public static final TagPrefixEntry anvil = InfinityRegistrate.tagPrefix("anvil")
             .materialAmount(GTValues.M * 14)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry bars = InfinityRegistrate.tagPrefix("bars")
             .materialAmount(GTValues.M / 4)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry bell = InfinityRegistrate.tagPrefix("bell")
             .materialAmount(GTValues.M)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry chain = InfinityRegistrate.tagPrefix("chain")
             .defaultTagPath("chains/%s")
             .unformattedTagPath("chains")
             .materialAmount(GTValues.M / 16)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry lamp = InfinityRegistrate.tagPrefix("lamp")
             .materialAmount(GTValues.M)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry lampUnfinished = InfinityRegistrate.tagPrefix("lamp_unfinished")
             .materialAmount(GTValues.M)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateItem(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry trapdoor = InfinityRegistrate.tagPrefix("trapdoor")
             .materialAmount(GTValues.M)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry grate = InfinityRegistrate.tagPrefix("grate")
             .materialAmount(GTValues.M)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry grateExposed = InfinityRegistrate.tagPrefix("exposed_grate")
             .materialAmount(GTValues.M)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry grateWeathered = InfinityRegistrate.tagPrefix("weathered_grate")
             .materialAmount(GTValues.M)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry grateOxidized = InfinityRegistrate.tagPrefix("oxidized_grate")
             .materialAmount(GTValues.M)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry blockPlated = InfinityRegistrate.tagPrefix("plated_block")
             .materialAmount(GTValues.M)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry blockPlatedExposed = InfinityRegistrate.tagPrefix("exposed_plated_block")
             .materialAmount(GTValues.M)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry blockPlatedWeathered = InfinityRegistrate.tagPrefix("weathered_plated_block")
             .materialAmount(GTValues.M)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry blockPlatedOxidized = InfinityRegistrate.tagPrefix("oxidized_plated_block")
             .materialAmount(GTValues.M)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry slabPlated = InfinityRegistrate.tagPrefix("plated_slab")
             .materialAmount(GTValues.M / 2)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry slabPlatedExposed = InfinityRegistrate.tagPrefix("exposed_plated_slab")
             .materialAmount(GTValues.M / 2)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry slabPlatedWeathered = InfinityRegistrate.tagPrefix("weathered_plated_slab")
             .materialAmount(GTValues.M / 2)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry slabPlatedOxidized = InfinityRegistrate.tagPrefix("oxidized_plated_slab")
             .materialAmount(GTValues.M / 2)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry stairsPlated = InfinityRegistrate.tagPrefix("plated_stairs")
             .materialAmount((GTValues.M * 3) / 4)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry stairsPlatedExposed = InfinityRegistrate.tagPrefix("exposed_plated_stairs")
             .materialAmount((GTValues.M * 3) / 4)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry stairsPlatedWeathered = InfinityRegistrate.tagPrefix("weathered_plated_stairs")
             .materialAmount((GTValues.M * 3) / 4)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     public static final TagPrefixEntry stairsPlatedOxidized = InfinityRegistrate.tagPrefix("oxidized_plated_stairs")
             .materialAmount((GTValues.M * 3) / 4)
+            .materialIconType(InfinityMaterialIconType.empty)
             .unificationEnabled(true)
+            .generateBlock(true)
+            .generationCondition(mat -> false)
             .register();
 
     /** Embers Items */
     public static final TagPrefixEntry aspectus = InfinityRegistrate.tagPrefix("aspectus")
             .materialAmount(GTValues.M)
+            .materialIconType(InfinityMaterialIconType.aspectus)
             .unificationEnabled(true)
+            .generateItem(true)
+            .generationCondition(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_ASPECTUS))
             .register();
 
     public static void modifyExistingTagPrefixes() {
