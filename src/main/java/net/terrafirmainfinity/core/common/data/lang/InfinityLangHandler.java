@@ -60,6 +60,10 @@ public class InfinityLangHandler extends LangHandler {
 
         provider.add("tfinfinity.jade.ember.transfer", "Transfer: %d");
 
+        provider.add("tfinfinity.jade.redstone_control", "Redstone Control: %s");
+        provider.add("tfinfinity.jade.redstone_control.true", "Inverted");
+        provider.add("tfinfinity.jade.redstone_control.false", "Normal");
+
         // Items
         addToolClassLang(provider, "Chisel");
         addToolClassLang(provider, "Mace");

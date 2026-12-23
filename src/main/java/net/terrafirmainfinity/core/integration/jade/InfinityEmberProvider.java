@@ -9,6 +9,7 @@ package net.terrafirmainfinity.core.integration.jade;
 
 import net.terrafirmainfinity.core.common.machine.part.EmberHatchPartMachine;
 import net.terrafirmainfinity.core.embers.IInfinityEmberStats;
+import net.terrafirmainfinity.core.embers.blockentity.InfinityEmberEmitterBlockEntity;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 
@@ -43,6 +44,7 @@ public enum InfinityEmberProvider implements IBlockComponentProvider, IServerDat
     private static final String EMBER_CAPACITY = "Capacity";
     private static final String EMBER_VOLATILE = "Volatile";
     private static final String EMBER_TRANSFER = "Transfer";
+    private static final String REDSTONE_CONTROL = "Control";
 
     private static final int EMBER_BAR_START = 0xFFFF7A00;
     private static final int EMBER_BAR_END = 0xFFD94A00;
@@ -70,6 +72,10 @@ public enum InfinityEmberProvider implements IBlockComponentProvider, IServerDat
         embersData.putBoolean(EMBER_VOLATILE, cap.acceptsVolatile());
         if (accessor.getBlockEntity() instanceof IInfinityEmberStats stats) {
             embersData.putDouble(EMBER_TRANSFER, stats.transfer());
+        }
+
+        if (accessor.getBlockEntity() instanceof InfinityEmberEmitterBlockEntity emitterBe) {
+            embersData.putBoolean(REDSTONE_CONTROL, emitterBe.isInvertedControls());
         }
 
         CompoundTag root = new CompoundTag();
@@ -105,6 +111,12 @@ public enum InfinityEmberProvider implements IBlockComponentProvider, IServerDat
         if (ember.contains(EMBER_TRANSFER, Tag.TAG_DOUBLE)) {
             double transfer = ember.getDouble(EMBER_TRANSFER);
             tooltip.add(Component.translatable("tfinfinity.jade.ember.transfer", format(transfer)).withStyle(ChatFormatting.GRAY));
+        }
+        if (ember.contains(REDSTONE_CONTROL)) {
+            tooltip.add(Component
+                    .translatable("tfinfinity.jade.redstone_control",
+                            Component.translatable("tfinfinity.jade.redstone_control." + ember.getBoolean(REDSTONE_CONTROL)))
+                    .withStyle(ChatFormatting.GRAY));
         }
     }
 
