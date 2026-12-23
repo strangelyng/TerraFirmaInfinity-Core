@@ -1,3 +1,78 @@
+## [Unreleased]
+
+### Additions
+
+#### New Machines and Multiblocks
+The Electric Loom is a new singleblock machine used for weaving threads and fibers into cloth.
+
+The Industrial Arc Furnace is a new multiblock for producing molten metals such as Stainless Steel with a new machine part, the Electrode Holder. The Electrode Holder functions similarly the Rotor Holder part used in large turbines. In order to perform recipes, the Industrial Arc Furnace requires an Electrode item to be inserted into the holder. While working, the electrode gradually takes damage, so a steady supply of replacements is required to upkeep the machine. Higher tier Electrode Holder reduce the rate of durability loss on the Electrode Item, while different Electrode Materials offer energy usage discounts on recipes.
+
+The Rotary Kiln is a new multiblock for bulk roasting that comes equipped with a new machine part, the Fuel Bus/Fuel Hatch. This new multiblock part takes in item and fluid fuels respectively. The Rotary Kiln burns fuel in order to process recipes. Solid fuels are mostly carbon-based (charcoal, coal, coke, anthracite), while available liquid fuels can be viewed in the recipe viewer by looking at uses (U) for the Fuel Hatch. Recipes at energy tiers > LV consume fuels faster.
+- The Rotary Kiln also has an Electric variant which uses resistive coils in place of fuels to process the same recipes. Performing the same recipe as a fueled Rotary Kiln also requires 4 times the EU, effectively a single overclock for no duration bonus.
+
+The Induction Furnace is a new multiblock for producing molten metals via electromagnetic induction. It is particularly well suited to mixing reactive metals, those with high melting points, and precision alloys. The Induction Furnace multiblock features one new key component, the Crucible. Crucibles come in various different materials, similar to Coils. Each crucible has a different max operating temperature which determines the recipes that can be performed in it. Some recipes also require specialty crucibles depending on the reactivity of the metals involved. The secondary key requirement for operation is a continuous supply of Distilled Water. This is used to cool the Induction Coil Assembly that wraps around the crucible as current passes through it. If the supply of distilled water runs out, the induction coil blocks can be damaged and require replacement. The damaged coils can be recycled to recover some of their components.
+
+The Air Vent Cover has been reworked to pull in different types of air according to the dimension where it is located.
+
+Fluidized Bed Reactor (WIP, may be removed)
+
+#### New Ores and Materials
+Added ingots for the elements Rhenium and Germanium. Rhenium is used in WRe Alloy (Tungsten-Rheneium), a new high-tier resistive material used for coils, while Germanium is an early semiconductor material.
+
+Added Silicon Carbide, a high quality refactory material, and Ferrovanadium and Ferrosilicon.
+
+Added Vanadinite, a new mineral source of both Lead and Vanadium.
+
+Added Amosite, a new type of Asbestos used for the production of Asbestos fibers and meshes.
+
+Added unique stone dust types for different types of rocks included in TFC.
+
+Added two new early polymers/plastics: Bakelite and Phenolic Resin. Bakelite is used in place of Polyethylene in LV.
+
+#### New Items
+Three new LV batteries have been added, replacing the default set with Lead-Acid, Nickel-Iron, and Nickel-Cadmium batteries. These work just like regular batteries, only their production process is slightly more complex.
+
+#### Embers Integration
+Implemented Ember support for GregTech machines, along with Ember Input and Output Hatches, and tiered Ember Emitters and Ember Receptors.
+
+### Changes
+
+#### TerraFirmaInfinity
+Removed the powder TagPrefix, replacing the role of TFC's powders entirely with GT's Small Dusts TagPrefix.
+
+#### GregTech
+Adjusted tool damage values to better align with TFC's.
+
+Tool item models now support MaterialIconSets, allowing different icon sets to use different textures for tools.
+
+Adjusted Super Tank and Super Chest capacities.
+
+Removed Aluminium and Lithium Dust byproducts from ore byproducts.
+
+Removed differing grades of Anthracite, Coke, Coal, and Lignite, these three materials come only in a single grade now.
+
+Updated IO and UI layouts for various recipe types.
+
+#### Create
+Mechanical arms can now interact with TFC's Crucible and Charcoal Forge to insert items, and remove solidified metal items from Mold Tables.
+
+#### TerraFirmaCraft
+The Prospector's Pick has been reworked to behave like the Propick in TerraFirmaGreg.
+
+Molten metals inserted into Mold Tables from non-TFC sources (GregTech Drums/Pipes, Create Pumps) now have heat data assigned according to the melting temperature of the fluid. No more insta-cooling ingots with a drum buffer.
+
+### New Dependencies
+#### Content Mods
+- FTB Quests
+- FTB Teams
+
+#### Libraries
+- Architectury
+- FTB Library
+
+### Misc
+Added spotless auto-formatter
+
 ## [0.0.4]
 This version is a massive restructuring, that began with a complete wipe of the project shortly after the release of v0.0.3.
 
