@@ -1,7 +1,6 @@
 package net.terrafirmainfinity.core.common.data.recipe;
 
 import net.terrafirmainfinity.core.InfinityCore;
-import net.terrafirmainfinity.core.api.capability.recipe.EmberRecipeCapability;
 import net.terrafirmainfinity.core.common.InfinityBlocks;
 import net.terrafirmainfinity.core.common.data.material.InfinityMaterials;
 
@@ -115,6 +114,8 @@ public class InfinityRecipeHandler {
                 .duration(20 * 40)
                 .save(provider);
 
+        // spotless:off
+        /*
         EMBER_TESTER_RECIPES.recipeBuilder(InfinityCore.id("ember_tick_input"))
                 .perTick(true)
                 .input(EmberRecipeCapability.CAP, 1d)
@@ -130,6 +131,8 @@ public class InfinityRecipeHandler {
                 .perTick(false)
                 .duration(40)
                 .save(provider);
+        */
+        // spotless:on
     }
 
     public static void landslideRecipes(RecipeOutput provider) {

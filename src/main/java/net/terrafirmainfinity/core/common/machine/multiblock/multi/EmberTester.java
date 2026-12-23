@@ -1,24 +1,12 @@
 package net.terrafirmainfinity.core.common.machine.multiblock.multi;
 
-import net.terrafirmainfinity.core.InfinityCore;
-import net.terrafirmainfinity.core.common.InfinityBlocks;
-import net.terrafirmainfinity.core.common.data.InfinityRecipeTypes;
-
-import com.gregtechceu.gtceu.GTCEu;
-import com.gregtechceu.gtceu.api.data.RotationState;
-import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
-import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
-import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
-import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
-import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
-import com.gregtechceu.gtceu.common.machine.multiblock.primitive.PrimitiveWorkableMachine;
-
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
-import static net.terrafirmainfinity.core.InfinityCore.InfinityRegistrate;
 import static net.terrafirmainfinity.core.common.machine.part.InfinityPartAbility.*;
 
 public class EmberTester {
 
+    // spotless:off
+    /*
     public static final MachineEntry<MultiblockMachineDefinition> EMBER_TESTER = InfinityRegistrate
             .multiblock("ember_tester", PrimitiveWorkableMachine::new)
             .regressWhenWaiting(false)
@@ -36,4 +24,6 @@ public class EmberTester {
             .register();
 
     public static void init() {}
+    */
+    // spotless:on
 }

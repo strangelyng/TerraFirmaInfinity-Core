@@ -1,7 +1,5 @@
 package net.terrafirmainfinity.core.common.data;
 
-import net.terrafirmainfinity.core.api.capability.recipe.EmberRecipeCapability;
-import net.terrafirmainfinity.core.api.recipe.ui.EmberRecipeUI;
 import net.terrafirmainfinity.core.common.data.recipe.gui.InfinityRecipeUIModifiers;
 import net.terrafirmainfinity.core.common.ui.InfinityGuiTextures;
 
@@ -177,7 +175,7 @@ public class InfinityRecipeTypes {
             .setSound(GTSoundEntries.CHEMICAL)
             .register();
 
-    public static final GTRecipeTypeEntry INDUCTION_FURNACE_RECIPES = InfinityRegistrate.recipeType("induction_furnace_recipes", MULTIBLOCK)
+    public static final GTRecipeTypeEntry INDUCTION_FURNACE_RECIPES = InfinityRegistrate.recipeType("induction_furnace", MULTIBLOCK)
             .lang("Induction Furnace Melting")
             .setMaxIOSize(9, 3, 3, 3).setEUIO(IO.IN)
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW)
@@ -193,14 +191,18 @@ public class InfinityRecipeTypes {
             .setIconSupplier(() -> InfinityMachines.FUEL_HATCH[GTValues.LV].asStack())
             .register();
 
+    // spotless:off
+    /*
     public static final GTRecipeTypeEntry EMBER_TESTER_RECIPES = InfinityRegistrate.recipeType("ember_tester", MULTIBLOCK)
             .setMaxIOSize(1, 1, 0, 0)
             .setMaxSize(IO.IN, EmberRecipeCapability.CAP, 1)
             .setMaxSize(IO.OUT, EmberRecipeCapability.CAP, 1)
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW)
-                    .setRecipeViewerLayoutCapabilityLayoutBuilder(EmberRecipeCapability.CAP, EmberRecipeUI.LAYOUT)
-                    .setCapabilityContentBuilder(EmberRecipeCapability.CAP, EmberRecipeUI.CONTENT))
+            .setRecipeViewerLayoutCapabilityLayoutBuilder(EmberRecipeCapability.CAP, EmberRecipeUI.LAYOUT)
+            .setCapabilityContentBuilder(EmberRecipeCapability.CAP, EmberRecipeUI.CONTENT))
             .register();
+    */
+    // spotless:on
 
     public static void init() {}
 }

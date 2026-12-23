@@ -15,6 +15,6 @@ public class InfinityMulti {
         ElectricRotaryKiln.init();
         InductionFurnace.init();
 
-        EmberTester.init();
+        // EmberTester.init();
     }
 }
