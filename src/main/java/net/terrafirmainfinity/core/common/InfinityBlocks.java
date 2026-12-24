@@ -11,6 +11,7 @@ import net.terrafirmainfinity.core.common.data.block.LateriteBlock;
 import net.terrafirmainfinity.core.common.data.models.InfinityModels;
 import net.terrafirmainfinity.core.embers.InfinityEmberEmitterBlock;
 import net.terrafirmainfinity.core.embers.InfinityEmberReceptorBlock;
+import net.terrafirmainfinity.core.embers.InfinityFluidExtractorBlock;
 import net.terrafirmainfinity.core.utils.lang.InfinityFormatting;
 
 import com.gregtechceu.gtceu.GTCEu;
@@ -275,6 +276,18 @@ public class InfinityBlocks {
         }
         return receptors;
     }
+
+    public static final BlockEntry<InfinityFluidExtractorBlock> FLUID_DISTRIBUTOR = InfinityRegistrate
+            .block("fluid_distributor",
+                    p -> new InfinityFluidExtractorBlock(BlockBehaviour.Properties.of()))
+            .lang("Fluid Distributor")
+            .initialProperties(RegistryManager.FLUID_EXTRACTOR::get)
+            .blockstate((ctx, prov) -> prov.simpleBlock(ctx.getEntry(),
+                            prov.models().withExistingParent("block/" + ctx.getName(),
+                                    ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/fluid_extractor"))))
+            .item(BlockItem::new)
+            .build()
+            .register();
 
     // Laterites
     public static final BlockEntry<LateriteBlock> BAUXITE_SOIL = createLateriteDirtBlock("bauxite", MapColor.TERRACOTTA_PINK);

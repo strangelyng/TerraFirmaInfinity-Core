@@ -1,5 +1,6 @@
 package net.terrafirmainfinity.core.common.data;
 
+import net.terrafirmainfinity.core.common.InfinityBlocks;
 import net.terrafirmainfinity.core.embers.blockentity.InfinityEmberEmitterBlockEntity;
 import net.terrafirmainfinity.core.embers.blockentity.InfinityEmberReceptorBlockEntity;
 
@@ -7,6 +8,7 @@ import com.gregtechceu.gtceu.api.GTValues;
 
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import net.terrafirmainfinity.core.embers.blockentity.InfinityFluidExtractorBlockEntity;
 
 import java.util.Locale;
 import java.util.Map;
@@ -48,6 +50,11 @@ public class InfinityBlockEntities {
         }
         return receptors;
     }
+
+    public static final BlockEntityEntry<InfinityFluidExtractorBlockEntity> INFINITY_FLUID_EXTRACTOR_BE = InfinityRegistrate.blockEntity(
+            "infinity_fluid_extractor",
+            InfinityFluidExtractorBlockEntity::new).validBlocks(InfinityBlocks.FLUID_DISTRIBUTOR).register();
+
 
     public static void init() {}
 }

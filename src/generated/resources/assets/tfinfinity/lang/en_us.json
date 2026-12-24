@@ -9,6 +9,7 @@
   "block.tfinfinity.electrode_assembly": "Electrode Assembly",
   "block.tfinfinity.ev_ember_emitter": "EV Ember Emitter",
   "block.tfinfinity.ev_ember_receptor": "EV Ember Receptor",
+  "block.tfinfinity.fluid_distributor": "Fluid Distributor",
   "block.tfinfinity.hp_steam_machine_casing": "High Pressure Steam Machine Casing",
   "block.tfinfinity.hv_ember_emitter": "HV Ember Emitter",
   "block.tfinfinity.hv_ember_receptor": "HV Ember Receptor",
