@@ -10,7 +10,7 @@ import net.terrafirmainfinity.core.common.data.block.ICrucibleType;
 import net.terrafirmainfinity.core.common.data.block.LateriteBlock;
 import net.terrafirmainfinity.core.common.data.models.InfinityModels;
 import net.terrafirmainfinity.core.embers.InfinityEmberEmitterBlock;
-import net.terrafirmainfinity.core.embers.blockentity.InfinityEmberReceptorBlock;
+import net.terrafirmainfinity.core.embers.InfinityEmberReceptorBlock;
 import net.terrafirmainfinity.core.utils.lang.InfinityFormatting;
 
 import com.gregtechceu.gtceu.GTCEu;

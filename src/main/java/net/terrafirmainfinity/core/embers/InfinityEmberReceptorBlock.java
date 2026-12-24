@@ -5,9 +5,10 @@
  * https://www.gnu.org/licenses/lgpl-3.0.en.html
  * https://opensource.org/license/mit
  */
-package net.terrafirmainfinity.core.embers.blockentity;
+package net.terrafirmainfinity.core.embers;
 
 import net.terrafirmainfinity.core.common.data.InfinityBlockEntities;
+import net.terrafirmainfinity.core.embers.blockentity.InfinityEmberReceptorBlockEntity;
 import net.terrafirmainfinity.core.utils.lang.InfinityCommonComponents;
 
 import net.minecraft.core.BlockPos;
