@@ -2,8 +2,6 @@ package net.terrafirmainfinity.core.common.data.material;
 
 import net.terrafirmainfinity.core.common.data.InfinityPropertyKeys;
 import net.terrafirmainfinity.core.common.data.material.property.ElectrodeProperty;
-import net.terrafirmainfinity.core.mixin.ae2.BlockDefinitionAccessor;
-import net.terrafirmainfinity.core.mixin.embers.CompatRegistryObjectAccessor;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
@@ -23,18 +21,23 @@ import net.dries007.tfc.common.items.TFCItems;
 import net.dries007.tfc.util.Metal;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import alexthw.eidolon_repraised.registries.Registry;
-import appeng.core.definitions.AEBlocks;
+import appeng.api.ids.AEBlockIds;
 import appeng.core.definitions.AEItems;
 import com.eerussianguy.beneath.common.items.BeneathItems;
 import com.eerussianguy.firmalife.common.blocks.FLBlocks;
 import com.eerussianguy.firmalife.common.items.FLItems;
 import com.eerussianguy.firmalife.common.util.FLMetal;
+import com.rekindled.embers.Embers;
 import com.rekindled.embers.RegistryManager;
 import com.sammy.malum.registry.common.block.MalumBlocks;
 import com.sammy.malum.registry.common.item.MalumItems;
@@ -681,28 +684,28 @@ public class InfinityMaterials {
 
         // spotless:off
         // Embers Materials
-        ingot.setIgnored(Dawnstone, ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_INGOT).tfinfinity$getItemHolder());
-        plate.setIgnored(Dawnstone, ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_PLATE).tfinfinity$getItemHolder());
-        nugget.setIgnored(Dawnstone, ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_NUGGET).tfinfinity$getItemHolder());
-        block.setIgnoredBlock(Dawnstone, ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_BLOCK).tfinfinity$getBlockHolder());
+        ingot.setIgnored(Dawnstone, deferredItem(Embers.MODID, "dawnstone_ingot"));
+        plate.setIgnored(Dawnstone, deferredItem(Embers.MODID, "dawnstone_plate"));
+        nugget.setIgnored(Dawnstone,deferredItem(Embers.MODID, "dawnstone_nugget"));
+        block.setIgnoredBlock(Dawnstone, deferredBlock(Embers.MODID, "dawnstone_block"));
         GTFluids.handleNonMaterialFluids(Dawnstone.value(), RegistryManager.MOLTEN_DAWNSTONE.FLUID::get);
 
-        gem.setIgnored(Ember, ((CompatRegistryObjectAccessor) (Object) RegistryManager.EMBER_CRYSTAL).tfinfinity$getItemHolder());
-        dust.setIgnored(Ember, ((CompatRegistryObjectAccessor) (Object) RegistryManager.EMBER_GRIT).tfinfinity$getItemHolder());
+        gem.setIgnored(Ember, deferredItem(Embers.MODID, "ember_crystal"));
+        dust.setIgnored(Ember, deferredItem(Embers.MODID, "ember_grit"));
 
-        aspectus.setIgnored(Iron, ((CompatRegistryObjectAccessor) (Object) RegistryManager.IRON_ASPECTUS).tfinfinity$getItemHolder());
-        aspectus.setIgnored(Copper, ((CompatRegistryObjectAccessor) (Object) RegistryManager.COPPER_ASPECTUS).tfinfinity$getItemHolder());
-        aspectus.setIgnored(Lead, ((CompatRegistryObjectAccessor) (Object) RegistryManager.LEAD_ASPECTUS).tfinfinity$getItemHolder());
-        aspectus.setIgnored(Silver, ((CompatRegistryObjectAccessor) (Object) RegistryManager.SILVER_ASPECTUS).tfinfinity$getItemHolder());
-        aspectus.setIgnored(Dawnstone, ((CompatRegistryObjectAccessor) (Object) RegistryManager.DAWNSTONE_ASPECTUS).tfinfinity$getItemHolder());
+        aspectus.setIgnored(Iron, deferredItem(Embers.MODID, "iron_aspectus"));
+        aspectus.setIgnored(Copper, deferredItem(Embers.MODID, "copper_aspectus"));
+        aspectus.setIgnored(Lead, deferredItem(Embers.MODID, "lead_aspectus"));
+        aspectus.setIgnored(Silver, deferredItem(Embers.MODID, "silver_aspectus"));
+        aspectus.setIgnored(Dawnstone, deferredItem(Embers.MODID, "dawnstone_aspectus"));
 
         // AE2 Materials
-        block.setIgnoredBlock(CertusQuartz, ((BlockDefinitionAccessor) AEBlocks.QUARTZ_BLOCK).tfinfinity$getDeferredBlock());
+        block.setIgnoredBlock(CertusQuartz, deferredBlock(AEBlockIds.QUARTZ_BLOCK));
         block.modifyMaterialAmount(CertusQuartz, 4);
         dust.setIgnored(CertusQuartz, AEItems.CERTUS_QUARTZ_DUST.holder());
         gem.setIgnored(CertusQuartz, AEItems.CERTUS_QUARTZ_CRYSTAL.holder());
 
-        block.setIgnoredBlock(Fluix, ((BlockDefinitionAccessor) AEBlocks.FLUIX_BLOCK).tfinfinity$getDeferredBlock());
+        block.setIgnoredBlock(Fluix, deferredBlock(AEBlockIds.FLUIX_BLOCK));
         block.modifyMaterialAmount(Fluix, 4);
         dust.setIgnored(Fluix, AEItems.FLUIX_DUST.holder());
         gem.setIgnored(Fluix, AEItems.FLUIX_CRYSTAL.holder());
@@ -744,5 +747,21 @@ public class InfinityMaterials {
     private static void excludeAllGems(MaterialRegistryEntry material) {
         gem.setIgnored(material);
         excludeAllGemsButNormal(material);
+    }
+
+    private static DeferredHolder<Block, Block> deferredBlock(String modid, String path) {
+        return DeferredHolder.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(modid, path));
+    }
+
+    private static DeferredHolder<Block, Block> deferredBlock(ResourceLocation resLoc) {
+        return DeferredHolder.create(Registries.BLOCK, resLoc);
+    }
+
+    private static DeferredHolder<Item, Item> deferredItem(String modid, String path) {
+        return DeferredHolder.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(modid, path));
+    }
+
+    private static DeferredHolder<Item, Item> deferredItem(ResourceLocation resLoc) {
+        return DeferredHolder.create(Registries.ITEM, resLoc);
     }
 }

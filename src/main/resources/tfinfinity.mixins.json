@@ -3,8 +3,9 @@
   "package": "net.terrafirmainfinity.core.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ae2.BlockDefinitionAccessor",
-    "embers.CompatRegistryObjectAccessor",
+    "embers.FluidExtractorBlockEntityMixin",
+    "embers.FluidPipeBlockEntityBaseMixin",
+    "embers.ItemExtractorBlockEntityMixin",
     "gtceu.GTMachineUtilsMixin",
     "gtceu.GTRecipeCategoryMixin",
     "gtceu.GTRecipeEMICategoryMixin",
