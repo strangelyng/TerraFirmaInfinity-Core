@@ -1,5 +1,14 @@
 package net.terrafirmainfinity.core.embers;
 
+import com.rekindled.embers.datagen.EmbersSounds;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.terrafirmainfinity.core.common.data.InfinityBlockEntities;
 import net.terrafirmainfinity.core.embers.blockentity.InfinityFluidExtractorBlockEntity;
 
@@ -29,8 +38,88 @@ import org.jetbrains.annotations.Nullable;
 
 public class InfinityFluidExtractorBlock extends ExtractorBlockBase {
 
+    // This property represent the direction that will be extracted from
+    // TODO: Add visual indication
+    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+
     public InfinityFluidExtractorBlock(Properties properties) {
         super(properties);
+        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.UP));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(FACING);
+    }
+
+    @Override
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState state = super.getStateForPlacement(context);
+
+        Direction facing = context.getNearestLookingDirection();
+        if (context.getPlayer() != null && context.getPlayer().isShiftKeyDown()) {
+            facing = context.getClickedFace().getOpposite();
+        }
+        return state.setValue(FACING, facing);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        BlockEntity extractor = level.getBlockEntity(pos);
+        if (extractor instanceof InfinityFluidExtractorBlockEntity extractorBE) {
+            double reach = player.blockInteractionRange();
+            Vec3 eyePosition = player.getEyePosition();
+            Vec3 lookVector = player.getLookAngle().multiply(reach, reach, reach).add(eyePosition);
+
+            Vec3[] hitPositions = new Vec3[6];
+            BlockHitResult centerHit = getCenterShape().clip(eyePosition, lookVector, pos);
+
+            for (int i = 0; i < 6; i++) {
+                BlockHitResult partHit = null;
+                if (extractorBE.connections[i] == PipeBlockEntityBase.PipeConnection.END) {
+                    partHit = END_AABBS[i].clip(eyePosition, lookVector, pos);
+                } else if (extractorBE.connections[i] == PipeBlockEntityBase.PipeConnection.PIPE) {
+                    partHit = PIPE_AABBS[i].clip(eyePosition, lookVector, pos);
+                }
+                if (partHit != null) {
+                    hitPositions[i] = partHit.getLocation();
+                }
+            }
+            int closestHit = -1;
+            double closestDistance = reach;
+            if (centerHit != null)
+                closestDistance = eyePosition.distanceTo(centerHit.getLocation());
+            for (int i = 0; i < 6; i++) {
+                if (hitPositions[i] != null) {
+                    double dist = eyePosition.distanceTo(hitPositions[i]);
+                    if (dist < closestDistance) {
+                        closestDistance = dist;
+                        closestHit = i;
+                    }
+                }
+            }
+            if (closestHit == -1) {
+                return InteractionResult.PASS;
+            } else {
+                Direction direction = Direction.from3DDataValue(closestHit);
+                if (!extractorBE.getConnection(direction).transfer)
+                    return InteractionResult.PASS;
+                BlockPos facingPos = pos.relative(direction);
+
+                if (extractorBE.getConnection(direction) != PipeBlockEntityBase.PipeConnection.DISABLED) {
+                    boolean newState = state.getValue(FACING) != direction;
+
+                    if (newState) level.setBlockAndUpdate(pos, state.setValue(FACING, direction));
+
+                    level.updateNeighbourForOutputSignal(pos, this);
+                    level.updateNeighbourForOutputSignal(facingPos, this);
+                    level.playLocalSound(pos.getX() + 0.5 + direction.getStepX() * 0.5, pos.getY() + 0.5 + direction.getStepY() * 0.5, pos.getZ() + 0.5 + direction.getStepZ() * 0.5, EmbersSounds.PIPE_CONNECT.get(), SoundSource.BLOCKS, 1.0f, 1.0f, false);
+                    return InteractionResult.SUCCESS;
+                }
+            }
+        }
+        return InteractionResult.PASS;
     }
 
     @Override

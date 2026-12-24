@@ -12,9 +12,11 @@ import com.gregtechceu.gtceu.utils.GTUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import com.rekindled.embers.ConfigManager;
@@ -27,7 +29,6 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
     boolean active;
 
     Direction lastTransfer;
-    Direction lastExtraction;
 
     public InfinityFluidExtractorBlockEntity(BlockEntityType<?> type, BlockPos pPos, BlockState pState) {
         super(type, pPos, pState);
@@ -43,15 +44,12 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
 
     /*
      * TODO: Adjust transfer rates, improve round robin transfer
-     * Improve shuffle prevention (pushing back and forth into a single container, or just let it happen if more configuration isn't done?)
-     * Maybe make it possible to toggle whether each connection is a push or pull direction?
      */
     public static void scheduledServerTick(Level level, BlockPos pos, BlockState state, InfinityFluidExtractorBlockEntity blockEntity) {
         if (!blockEntity.loaded) blockEntity.initConnections();
         boolean isActive = ConfigManager.isRedstoneControlActive(level, pos);
 
         if (isActive != blockEntity.active) {
-            blockEntity.lastExtraction = null;
             blockEntity.lastTransfer = null;
         }
 
@@ -61,7 +59,7 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
                 byte side = (byte) ((i + j) % 6);
                 Direction facing = GTUtil.DIRECTIONS[side];
 
-                if (facing == blockEntity.lastExtraction || blockEntity.getConnection(facing) == PipeConnection.DISABLED) continue;
+                if (blockEntity.getConnection(facing) == PipeConnection.DISABLED || facing == blockEntity.lastTransfer) continue;
 
                 var adjacent = GTTransferUtils.getAdjacentFluidHandler(level, pos, facing).orElse(null);
                 var adjacentModifiable = adjacent instanceof IFluidHandlerModifiable modifiable ? modifiable :
@@ -81,11 +79,9 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
 
         // Pull Fluids
         if (isActive && blockEntity.tank.getFluidAmount() != blockEntity.tank.getCapacity()) {
-            for (byte i = 0, j = (byte) GTValues.RNG.nextInt(6); i < 6; i++) {
-                byte side = (byte) ((i + j) % 6);
-                Direction facing = GTUtil.DIRECTIONS[side];
-                if (facing == blockEntity.lastTransfer || blockEntity.getConnection(facing) == PipeConnection.DISABLED) continue;
+            Direction facing = state.getValue(BlockStateProperties.FACING);
 
+            if (blockEntity.getConnection(facing) != PipeConnection.DISABLED) {
                 var adjacent = GTTransferUtils.getAdjacentFluidHandler(level, pos, facing).orElse(null);
                 var adjacentModifiable = adjacent instanceof IFluidHandlerModifiable modifiable ? modifiable :
                         new ModifiableFluidHandlerWrapper(adjacent);
@@ -93,11 +89,7 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
                 var adjacentFluidFilter = blockEntity.getAdjacentFluidFilter(level, pos, facing, IO.OUT);
 
                 if (adjacent != null && ownFluidHandler != null && blockEntity.canExtractFromDirection(level, pos, facing)) {
-                    int extracted = GTTransferUtils.transferFluidsFiltered(adjacentModifiable, ownFluidHandler, adjacentFluidFilter, 32);
-
-                    if (extracted > 0) {
-                        blockEntity.lastExtraction = facing;
-                    }
+                    GTTransferUtils.transferFluidsFiltered(adjacentModifiable, ownFluidHandler, adjacentFluidFilter, 32);
                 }
             }
         }
@@ -107,8 +99,9 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
 
     private boolean canExtractFromDirection(Level level, BlockPos pos, Direction facing) {
         BlockPos neighborPos = pos.relative(facing);
+        Block neighborBlock = level.getBlockState(neighborPos).getBlock();
 
-        if (level.getBlockState(neighborPos).getBlock() instanceof FluidPipeBlock gtFluidPipe) {
+        if (neighborBlock instanceof FluidPipeBlock gtFluidPipe) {
             var pipeTile = gtFluidPipe.getPipeTile(level, neighborPos);
             if (pipeTile != null) {
                 return !pipeTile.isBlocked(facing);
