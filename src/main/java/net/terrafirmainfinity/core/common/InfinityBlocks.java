@@ -282,9 +282,7 @@ public class InfinityBlocks {
                     p -> new InfinityFluidExtractorBlock(BlockBehaviour.Properties.of()))
             .lang("Fluid Distributor")
             .initialProperties(RegistryManager.FLUID_EXTRACTOR::get)
-            .blockstate((ctx, prov) -> prov.simpleBlock(ctx.getEntry(),
-                    prov.models().withExistingParent("block/" + ctx.getName(),
-                            ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/fluid_extractor"))))
+            .blockstate(InfinityModels.createFluidDistributorModel())
             .item(BlockItem::new)
             .build()
             .register();

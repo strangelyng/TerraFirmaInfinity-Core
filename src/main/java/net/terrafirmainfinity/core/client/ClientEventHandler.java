@@ -1,5 +1,6 @@
 package net.terrafirmainfinity.core.client;
 
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.terrafirmainfinity.core.InfinityCore;
 import net.terrafirmainfinity.core.client.model.runtimegen.InfinityToolItemModelGenerator;
 import net.terrafirmainfinity.core.common.InfinityBlocks;
@@ -18,6 +19,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.terrafirmainfinity.core.embers.render.InfinityPipeModel;
 
 @EventBusSubscriber(modid = InfinityCore.MOD_ID, value = Dist.CLIENT)
 public class ClientEventHandler {
@@ -31,6 +33,11 @@ public class ClientEventHandler {
         event.register(grassBlockColor, InfinityBlocks.BAUXITE_GRASS.get());
         event.register(grassBlockColor, InfinityBlocks.GARNIERITE_GRASS.get());
         event.register(grassBlockColor, InfinityBlocks.LIMONITE_GRASS.get());
+    }
+
+    @SubscribeEvent
+    public static void registerGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
+        event.register(InfinityCore.id("embers_pipe"), InfinityPipeModel.Loader.INSTANCE);
     }
 
     @SubscribeEvent

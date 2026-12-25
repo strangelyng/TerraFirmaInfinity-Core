@@ -1,5 +1,8 @@
 package net.terrafirmainfinity.core;
 
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.terrafirmainfinity.core.api.InfinityAPI;
 import net.terrafirmainfinity.core.api.capability.recipe.EmberRecipeCapability;
 import net.terrafirmainfinity.core.api.capability.recipe.InfinityRecipeCapabilities;
@@ -20,6 +23,7 @@ import net.terrafirmainfinity.core.common.network.packets.OreHighlightPacket;
 import net.terrafirmainfinity.core.common.network.packets.OreHighlightVeinPacket;
 import net.terrafirmainfinity.core.common.ui.InfinityGuiTextures;
 import net.terrafirmainfinity.core.config.InfinityConfig;
+import net.terrafirmainfinity.core.embers.InfinityFluidExtractorBlock;
 import net.terrafirmainfinity.core.integration.create.CustomArmInteractionPoints;
 import net.terrafirmainfinity.core.integration.embers.InfinityEmberCapabilities;
 import net.terrafirmainfinity.core.integration.kubejs.InfinityRecipeComponents;
@@ -216,6 +220,17 @@ public class InfinityCore {
     @SubscribeEvent
     public void registerCapabilities(RegisterCapabilitiesEvent event) {
         InfinityEmberCapabilities.register(event);
+
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                InfinityBlockEntities.INFINITY_FLUID_EXTRACTOR_BE.get(),
+                (blockEntity, side) -> {
+//                    if (side != null && side == blockEntity.getBlockState().getValue(BlockStateProperties.FACING)) {
+//                        return null;
+//                    }
+                    return blockEntity.getFluidTank();
+                }
+        );
     }
 
     @SubscribeEvent

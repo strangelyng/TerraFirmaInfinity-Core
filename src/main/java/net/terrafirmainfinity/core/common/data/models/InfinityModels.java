@@ -1,5 +1,6 @@
 package net.terrafirmainfinity.core.common.data.models;
 
+import com.rekindled.embers.render.PipeModelBuilder;
 import net.terrafirmainfinity.core.InfinityCore;
 import net.terrafirmainfinity.core.common.data.InfinityCrucibleBlock;
 import net.terrafirmainfinity.core.common.data.block.DamagedCrucibleBlock;
@@ -25,6 +26,8 @@ import com.rekindled.embers.block.EmberEmitterBlock;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
+import net.terrafirmainfinity.core.embers.InfinityFluidExtractorBlock;
+import net.terrafirmainfinity.core.embers.render.InfinityPipeModelBuilder;
 
 import static com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.IS_ACTIVE;
 import static com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.IS_FORMED;
@@ -202,6 +205,45 @@ public class InfinityModels {
                     .addModel()
                     .condition(BlockStateProperties.FACING, Direction.UP, Direction.DOWN, Direction.NORTH, Direction.SOUTH)
                     .condition(EmberEmitterBlock.DIRECTIONS[3], true);
+        };
+    }
+
+    public static NonNullBiConsumer<DataGenContext<Block, InfinityFluidExtractorBlock>, RegistrateBlockstateProvider> createFluidDistributorModel() {
+        return (ctx, prov) -> {
+            String name = ctx.getName();
+            Block block = ctx.getEntry();
+            BlockModelProvider models = prov.models();
+
+            ModelFile fluidPipeEndModel = models.getExistingFile(ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/fluid_pipe_end"));
+            ModelFile fluidPipeConnectionModel = models.getExistingFile(ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/fluid_pipe_connection"));
+            ModelFile fluidPipeEndModel2 = models.getExistingFile(ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/fluid_pipe_end_2"));
+            ModelFile fluidPipeConnectionModel2 = models.getExistingFile(ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/fluid_pipe_connection_2"));
+            ModelFile fluidExtractorCenterModel = models.getExistingFile(ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/fluid_extractor_center"));
+            ModelFile fluidExtractorModelOriginal = models.getExistingFile(ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/fluid_extractor"));
+
+            ModelFile fluidPipeEndArrowModel = models.withExistingParent("block/pipe_end_arrow", ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/fluid_pipe_end"))
+                    .texture("pipe", ResourceLocation.fromNamespaceAndPath(InfinityCore.MOD_ID, "block/fluid_pipe_tex_arrow"));
+            ModelFile fluidPipeConnectionArrowModel = models.withExistingParent("block/pipe_connection_arrow", ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/fluid_pipe_connection"))
+                    .texture("pipe", ResourceLocation.fromNamespaceAndPath(InfinityCore.MOD_ID, "block/fluid_pipe_tex_arrow"));
+            ModelFile fluidPipeEndArrowModel2 = models.withExistingParent("block/pipe_end_2_arrow", ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/fluid_pipe_end_2"))
+                    .texture("pipe", ResourceLocation.fromNamespaceAndPath(InfinityCore.MOD_ID, "block/fluid_pipe_tex_arrow"));
+            ModelFile fluidPipeConnectionArrowModel2 = models.withExistingParent("block/pipe_connection_2_arrow", ResourceLocation.fromNamespaceAndPath(Embers.MODID, "block/fluid_pipe_connection_2"))
+                    .texture("pipe", ResourceLocation.fromNamespaceAndPath(InfinityCore.MOD_ID, "block/fluid_pipe_tex_arrow"));
+
+            ModelFile fluidExtractorModel = models.withExistingParent("block/" + ctx.getName(),
+                    ResourceLocation.withDefaultNamespace("block/block"))
+                    .customLoader(InfinityPipeModelBuilder::begin)
+                    .parts(models.nested().parent(fluidExtractorCenterModel),
+                            models.nested().parent(fluidPipeConnectionModel),
+                            models.nested().parent(fluidPipeConnectionModel2),
+                            models.nested().parent(fluidPipeEndModel),
+                            models.nested().parent(fluidPipeEndModel2),
+                            models.nested().parent(fluidPipeConnectionArrowModel),
+                            models.nested().parent(fluidPipeConnectionArrowModel2),
+                            models.nested().parent(fluidPipeEndArrowModel),
+                            models.nested().parent(fluidPipeEndArrowModel2)).end();
+
+            prov.simpleBlock(block, fluidExtractorModel);
         };
     }
 

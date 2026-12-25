@@ -21,6 +21,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 import com.rekindled.embers.ConfigManager;
 import com.rekindled.embers.blockentity.FluidPipeBlockEntityBase;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 import java.util.function.Predicate;
 
@@ -118,6 +119,10 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
         }
 
         return fluid -> true;
+    }
+
+    public FluidTank getFluidTank() {
+        return this.tank;
     }
 
     @Override
