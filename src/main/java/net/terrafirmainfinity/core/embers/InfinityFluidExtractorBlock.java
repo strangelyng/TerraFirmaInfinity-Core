@@ -6,6 +6,8 @@
  */
 package net.terrafirmainfinity.core.embers;
 
+import com.rekindled.embers.ConfigManager;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.terrafirmainfinity.core.common.data.InfinityBlockEntities;
 import net.terrafirmainfinity.core.embers.blockentity.InfinityFluidExtractorBlockEntity;
 
@@ -45,27 +47,32 @@ import org.jetbrains.annotations.Nullable;
 public class InfinityFluidExtractorBlock extends ExtractorBlockBase {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     public InfinityFluidExtractorBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.UP));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.UP).setValue(POWERED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(FACING);
+        builder.add(POWERED);
     }
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = super.getStateForPlacement(context);
+        if (state == null) return null;
+
+        boolean redstoneSignal = ConfigManager.isRedstoneControlActive(context.getLevel(), context.getClickedPos());
 
         Direction facing = context.getNearestLookingDirection();
         if (context.getPlayer() != null && context.getPlayer().isSecondaryUseActive()) {
             facing = context.getClickedFace().getOpposite();
         }
-        return state.setValue(FACING, facing);
+        return state.setValue(FACING, facing).setValue(POWERED, redstoneSignal);
     }
 
     @Override
@@ -167,6 +174,10 @@ public class InfinityFluidExtractorBlock extends ExtractorBlockBase {
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos,
                                    boolean isMoving) {
+        if (state.getValue(POWERED) != ConfigManager.isRedstoneControlActive(level, pos)) {
+            level.setBlock(pos, state.cycle(POWERED), Block.UPDATE_ALL);
+        }
+
         Direction facing = GTUtil.getFacingToNeighbor(pos, neighborPos);
         if (facing != null) {
             updateShapeOnNeighborChange(state, facing, level.getBlockState(neighborPos), level, pos, neighborPos);

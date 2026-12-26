@@ -40,8 +40,6 @@ import java.util.function.Predicate;
 // TODO (maybe): Add tiering?
 public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase implements IExtraCapabilityInformation {
 
-    boolean active;
-
     private Direction[] transferDirections = new Direction[0];
     private IFluidHandler[] transferHandlers = new IFluidHandler[0];
 
@@ -76,7 +74,6 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
      */
     public static void scheduledServerTick(Level level, BlockPos pos, BlockState state, InfinityFluidExtractorBlockEntity blockEntity) {
         if (!blockEntity.loaded) blockEntity.initConnections();
-        boolean isActive = ConfigManager.isRedstoneControlActive(level, pos);
 
         // Push Fluids
         if (!blockEntity.tank.isEmpty()) {
@@ -87,12 +84,10 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
         if (blockEntity.canExtractFluid()) {
             boolean transferred = blockEntity.tryExtractFluid();
         }
-
-        blockEntity.active = isActive;
     }
 
     private boolean canExtractFluid() {
-        return isActive() && tank.getFluidAmount() < tank.getCapacity();
+        return isPowered() && tank.getFluidAmount() < tank.getCapacity();
     }
 
     private boolean tryExtractFluid() {
@@ -184,8 +179,8 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
         return outputHandler;
     }
 
-    public boolean isActive() {
-        return this.active;
+    public boolean isPowered() {
+        return getBlockState().getValue(BlockStateProperties.POWERED);
     }
 
     @Override
