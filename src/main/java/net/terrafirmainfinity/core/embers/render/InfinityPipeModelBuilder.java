@@ -6,12 +6,14 @@
  */
 package net.terrafirmainfinity.core.embers.render;
 
-import com.google.common.base.Preconditions;
-import com.google.gson.JsonObject;
+import net.terrafirmainfinity.core.InfinityCore;
+
 import net.neoforged.neoforge.client.model.generators.CustomLoaderBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.terrafirmainfinity.core.InfinityCore;
+
+import com.google.common.base.Preconditions;
+import com.google.gson.JsonObject;
 
 public class InfinityPipeModelBuilder<T extends ModelBuilder<T>> extends CustomLoaderBuilder<T> {
 
@@ -33,7 +35,8 @@ public class InfinityPipeModelBuilder<T extends ModelBuilder<T>> extends CustomL
         super(InfinityCore.id("embers_pipe"), parent, existingFileHelper, false);
     }
 
-    public InfinityPipeModelBuilder<T> parts(T center, T connection, T connection2, T end, T end2, T connectionArrow, T connectionArrow2, T endArrow, T endArrow2) {
+    public InfinityPipeModelBuilder<T> parts(T center, T connection, T connection2, T end, T end2, T connectionArrow, T connectionArrow2,
+                                             T endArrow, T endArrow2) {
         Preconditions.checkNotNull(center, "center must not be null");
         Preconditions.checkNotNull(connection, "connection must not be null");
         Preconditions.checkNotNull(connection2, "connection2 must not be null");

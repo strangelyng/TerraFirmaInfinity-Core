@@ -6,9 +6,6 @@
  */
 package net.terrafirmainfinity.core.embers.render;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -19,11 +16,16 @@ import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
 import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
 import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
+
 import java.util.function.Function;
 
 import static com.rekindled.embers.render.PipeModel.getRotatedModels;
 
 public class InfinityPipeModel implements IUnbakedGeometry<InfinityPipeModel> {
+
     BlockModel centerModel;
     BlockModel connectionModel;
     BlockModel connectionModel2;
@@ -34,8 +36,10 @@ public class InfinityPipeModel implements IUnbakedGeometry<InfinityPipeModel> {
     BlockModel endModelArrow;
     BlockModel endModelArrow2;
 
-    public InfinityPipeModel(BlockModel centerModel, BlockModel connectionModel, BlockModel connectionModel2, BlockModel endModel, BlockModel endModel2,
-                             BlockModel connectionModelArrow, BlockModel connectionModelArrow2, BlockModel endModelArrow, BlockModel endModelArrow2) {
+    public InfinityPipeModel(BlockModel centerModel, BlockModel connectionModel, BlockModel connectionModel2, BlockModel endModel,
+                             BlockModel endModel2,
+                             BlockModel connectionModelArrow, BlockModel connectionModelArrow2, BlockModel endModelArrow,
+                             BlockModel endModelArrow2) {
         this.centerModel = centerModel;
         this.connectionModel = connectionModel;
         this.connectionModel2 = connectionModel2;
@@ -48,13 +52,15 @@ public class InfinityPipeModel implements IUnbakedGeometry<InfinityPipeModel> {
     }
 
     @Override
-    public BakedModel bake(IGeometryBakingContext context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ItemOverrides overrides) {
+    public BakedModel bake(IGeometryBakingContext context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter,
+                           ModelState modelState, ItemOverrides overrides) {
         BakedModel[] connectionModels = getRotatedModels(context, baker, spriteGetter, connectionModel, connectionModel2);
         BakedModel[] endModels = getRotatedModels(context, baker, spriteGetter, endModel, endModel2);
         BakedModel[] connectionArrowModels = getRotatedModels(context, baker, spriteGetter, connectionModelArrow, connectionModelArrow2);
         BakedModel[] endArrowModels = getRotatedModels(context, baker, spriteGetter, endModelArrow, endModelArrow2);
 
-        return new BakedInfinityPipeModel(centerModel.bake(baker, spriteGetter, modelState), connectionModels, endModels, connectionArrowModels, endArrowModels);
+        return new BakedInfinityPipeModel(centerModel.bake(baker, spriteGetter, modelState), connectionModels, endModels,
+                connectionArrowModels, endArrowModels);
     }
 
     @Override
@@ -74,6 +80,7 @@ public class InfinityPipeModel implements IUnbakedGeometry<InfinityPipeModel> {
 
         public static final Loader INSTANCE = new Loader();
 
+        // spotless:off
         @Override
         public InfinityPipeModel read(JsonObject jsonObject, JsonDeserializationContext deserializationContext) throws JsonParseException {
             BlockModel centerModel = deserializationContext.deserialize(GsonHelper.getAsJsonObject(jsonObject, "center"), BlockModel.class);
@@ -88,5 +95,6 @@ public class InfinityPipeModel implements IUnbakedGeometry<InfinityPipeModel> {
 
             return new InfinityPipeModel(centerModel, connectionModel, connectionModel2, endModel, endModel2, connectionModelArrow, connectionModelArrow2, endModelArrow, endModelArrow2);
         }
+        // spotless:on
     }
 }

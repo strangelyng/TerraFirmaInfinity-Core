@@ -6,8 +6,6 @@
  */
 package net.terrafirmainfinity.core.embers.render;
 
-import com.rekindled.embers.blockentity.PipeBlockEntityBase;
-import com.rekindled.embers.render.BakedPipeModel;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
@@ -21,11 +19,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.data.ModelData;
+
+import com.rekindled.embers.blockentity.PipeBlockEntityBase;
+import com.rekindled.embers.render.BakedPipeModel;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class BakedInfinityPipeModel extends BakedModelWrapper<BakedModel> {
 
@@ -37,9 +37,10 @@ public class BakedInfinityPipeModel extends BakedModelWrapper<BakedModel> {
 
     public static final List<BakedQuad> EMPTY = new ArrayList<BakedQuad>();
 
-    public final List<BakedQuad>[] QUAD_CACHE = new List[729];
+    public final List<BakedQuad>[][] QUAD_CACHE = new List[7][729];
 
-    public BakedInfinityPipeModel(BakedModel centerModel, BakedModel[] connectionModel, BakedModel[] endModel, BakedModel[] connectionFacingModel, BakedModel[] endFacingModel) {
+    public BakedInfinityPipeModel(BakedModel centerModel, BakedModel[] connectionModel, BakedModel[] endModel,
+                                  BakedModel[] connectionFacingModel, BakedModel[] endFacingModel) {
         super(centerModel);
         this.centerModel = centerModel;
         this.connectionModel = connectionModel;
@@ -58,24 +59,28 @@ public class BakedInfinityPipeModel extends BakedModelWrapper<BakedModel> {
     }
 
     @Override
-    public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand, ModelData data, RenderType renderType) {
+    public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand, ModelData data,
+                                    RenderType renderType) {
         if (side != null)
             return EMPTY;
         int[] sides = data.get(PipeBlockEntityBase.DATA_TYPE);
 
-        Optional<Direction> facing = state.getOptionalValue(BlockStateProperties.FACING);
-
-        int facingIndex = facing.isPresent() ? facing.get().get3DDataValue() : -1;
+        int facingIndex = (state != null && state.hasProperty(BlockStateProperties.FACING)) ?
+                state.getValue(BlockStateProperties.FACING).get3DDataValue() : -1;
 
         if (sides != null) {
-            List<BakedQuad> quads = QUAD_CACHE[BakedPipeModel.getCacheIndex(sides)];
-            if (quads != null)
-                return quads;
+            int facingCacheSlot = (facingIndex >= 0) ? facingIndex : 6;
+            int sidesCacheIndex = BakedPipeModel.getCacheIndex(sides);
 
-            quads = new ArrayList<BakedQuad>();
-            quads.addAll(centerModel.getQuads(state, side, rand, data, renderType));
-            if (quads.isEmpty())
+            List<BakedQuad> cachedQuads = QUAD_CACHE[facingCacheSlot][sidesCacheIndex];
+            if (cachedQuads != null) {
+                return cachedQuads;
+            }
+
+            List<BakedQuad> quads = new ArrayList<>(centerModel.getQuads(state, side, rand, data, renderType));
+            if (quads.isEmpty()) {
                 return quads;
+            }
 
             for (int i = 0; i < sides.length; i++) {
                 if (i == facingIndex) {
@@ -91,10 +96,11 @@ public class BakedInfinityPipeModel extends BakedModelWrapper<BakedModel> {
                         quads.addAll(endModel[i].getQuads(state, side, rand, data, renderType));
                     }
                 }
-                if (!quads.isEmpty())
-                    QUAD_CACHE[BakedPipeModel.getCacheIndex(sides)] = new ArrayList<BakedQuad>(quads);
             }
-            return quads;
+
+            List<BakedQuad> result = List.copyOf(quads);
+            QUAD_CACHE[facingCacheSlot][sidesCacheIndex] = result;
+            return result;
         }
         return centerModel.getQuads(state, side, rand, data, renderType);
     }

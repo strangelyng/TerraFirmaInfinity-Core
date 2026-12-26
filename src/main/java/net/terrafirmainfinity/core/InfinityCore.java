@@ -1,8 +1,5 @@
 package net.terrafirmainfinity.core;
 
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.terrafirmainfinity.core.api.InfinityAPI;
 import net.terrafirmainfinity.core.api.capability.recipe.EmberRecipeCapability;
 import net.terrafirmainfinity.core.api.capability.recipe.InfinityRecipeCapabilities;
@@ -23,7 +20,6 @@ import net.terrafirmainfinity.core.common.network.packets.OreHighlightPacket;
 import net.terrafirmainfinity.core.common.network.packets.OreHighlightVeinPacket;
 import net.terrafirmainfinity.core.common.ui.InfinityGuiTextures;
 import net.terrafirmainfinity.core.config.InfinityConfig;
-import net.terrafirmainfinity.core.embers.InfinityFluidExtractorBlock;
 import net.terrafirmainfinity.core.integration.create.CustomArmInteractionPoints;
 import net.terrafirmainfinity.core.integration.embers.InfinityEmberCapabilities;
 import net.terrafirmainfinity.core.integration.kubejs.InfinityRecipeComponents;
@@ -43,6 +39,7 @@ import net.dries007.tfc.common.blocks.TFCBlocks;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -51,6 +48,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -225,12 +223,15 @@ public class InfinityCore {
                 Capabilities.FluidHandler.BLOCK,
                 InfinityBlockEntities.INFINITY_FLUID_EXTRACTOR_BE.get(),
                 (blockEntity, side) -> {
-//                    if (side != null && side == blockEntity.getBlockState().getValue(BlockStateProperties.FACING)) {
-//                        return null;
-//                    }
-                    return blockEntity.getFluidTank();
-                }
-        );
+                    if (side != null) {
+                        if (side == blockEntity.getBlockState().getValue(BlockStateProperties.FACING)) {
+                            return blockEntity.getInputHandler();
+                        } else {
+                            return blockEntity.getOutputHandler();
+                        }
+                    }
+                    return null;
+                });
     }
 
     @SubscribeEvent

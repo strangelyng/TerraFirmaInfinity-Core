@@ -1,14 +1,11 @@
+/*
+ * This class is adapted from EmbersRekindled-Reignited,
+ * which is licensed under The MIT License
+ * A copy of is licenses can be found here:
+ * https://opensource.org/license/mit
+ */
 package net.terrafirmainfinity.core.embers;
 
-import com.rekindled.embers.datagen.EmbersSounds;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 import net.terrafirmainfinity.core.common.data.InfinityBlockEntities;
 import net.terrafirmainfinity.core.embers.blockentity.InfinityFluidExtractorBlockEntity;
 
@@ -17,7 +14,11 @@ import com.gregtechceu.gtceu.utils.GTUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -25,21 +26,24 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 import com.rekindled.embers.api.block.IPipeConnection;
 import com.rekindled.embers.block.ExtractorBlockBase;
 import com.rekindled.embers.blockentity.PipeBlockEntityBase;
 import com.rekindled.embers.compat.legacy.capabilities.ForgeCapabilities;
 import com.rekindled.embers.datagen.EmbersBlockTags;
+import com.rekindled.embers.datagen.EmbersSounds;
 import com.rekindled.embers.util.CapabilityCompat;
 import org.jetbrains.annotations.Nullable;
 
 public class InfinityFluidExtractorBlock extends ExtractorBlockBase {
 
-    // This property represent the direction that will be extracted from
-    // TODO: Add visual indication
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
 
     public InfinityFluidExtractorBlock(Properties properties) {
@@ -58,7 +62,7 @@ public class InfinityFluidExtractorBlock extends ExtractorBlockBase {
         BlockState state = super.getStateForPlacement(context);
 
         Direction facing = context.getNearestLookingDirection();
-        if (context.getPlayer() != null && context.getPlayer().isShiftKeyDown()) {
+        if (context.getPlayer() != null && context.getPlayer().isSecondaryUseActive()) {
             facing = context.getClickedFace().getOpposite();
         }
         return state.setValue(FACING, facing);
@@ -114,7 +118,9 @@ public class InfinityFluidExtractorBlock extends ExtractorBlockBase {
 
                     level.updateNeighbourForOutputSignal(pos, this);
                     level.updateNeighbourForOutputSignal(facingPos, this);
-                    level.playLocalSound(pos.getX() + 0.5 + direction.getStepX() * 0.5, pos.getY() + 0.5 + direction.getStepY() * 0.5, pos.getZ() + 0.5 + direction.getStepZ() * 0.5, EmbersSounds.PIPE_CONNECT.get(), SoundSource.BLOCKS, 1.0f, 1.0f, false);
+                    level.playLocalSound(pos.getX() + 0.5 + direction.getStepX() * 0.5, pos.getY() + 0.5 + direction.getStepY() * 0.5,
+                            pos.getZ() + 0.5 + direction.getStepZ() * 0.5, EmbersSounds.PIPE_CONNECT.get(), SoundSource.BLOCKS, 1.0f, 1.0f,
+                            false);
                     return InteractionResult.SUCCESS;
                 }
             }

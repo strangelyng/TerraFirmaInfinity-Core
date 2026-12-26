@@ -1,12 +1,12 @@
 package net.terrafirmainfinity.core.client;
 
-import net.neoforged.neoforge.client.event.ModelEvent;
 import net.terrafirmainfinity.core.InfinityCore;
 import net.terrafirmainfinity.core.client.model.runtimegen.InfinityToolItemModelGenerator;
 import net.terrafirmainfinity.core.common.InfinityBlocks;
 import net.terrafirmainfinity.core.common.InfinityParticles;
 import net.terrafirmainfinity.core.common.particle.OreProspectorProvider;
 import net.terrafirmainfinity.core.common.particle.OreProspectorVeinProvider;
+import net.terrafirmainfinity.core.embers.render.InfinityPipeModel;
 
 import com.gregtechceu.gtceu.data.pack.event.RegisterDynamicResourcesEvent;
 
@@ -17,9 +17,9 @@ import net.minecraft.client.color.block.BlockColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
-import net.terrafirmainfinity.core.embers.render.InfinityPipeModel;
 
 @EventBusSubscriber(modid = InfinityCore.MOD_ID, value = Dist.CLIENT)
 public class ClientEventHandler {
