@@ -1,6 +1,5 @@
 package net.terrafirmainfinity.core.common.data.models;
 
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.terrafirmainfinity.core.InfinityCore;
 import net.terrafirmainfinity.core.common.data.InfinityCrucibleBlock;
 import net.terrafirmainfinity.core.common.data.block.DamagedCrucibleBlock;
@@ -20,6 +19,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.generators.BlockModelProvider;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 
@@ -270,14 +270,14 @@ public class InfinityModels {
                     .end();
 
             prov.getVariantBuilder(block)
-                            .forAllStatesExcept(state -> {
-                                Boolean powered = state.getValue(BlockStateProperties.POWERED);
+                    .forAllStatesExcept(state -> {
+                        Boolean powered = state.getValue(BlockStateProperties.POWERED);
 
-                                return ConfiguredModel.builder()
-                                        .modelFile(models
-                                                .getExistingFile(InfinityCore.id("block/" + name + (powered ? "_on" : ""))))
-                                        .build();
-                            }, BlockStateProperties.FACING, BlockStateProperties.WATERLOGGED);
+                        return ConfiguredModel.builder()
+                                .modelFile(models
+                                        .getExistingFile(InfinityCore.id("block/" + name + (powered ? "_on" : ""))))
+                                .build();
+                    }, BlockStateProperties.FACING, BlockStateProperties.WATERLOGGED);
         };
     }
 

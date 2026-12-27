@@ -6,8 +6,6 @@
  */
 package net.terrafirmainfinity.core.embers;
 
-import com.rekindled.embers.ConfigManager;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.terrafirmainfinity.core.common.data.InfinityBlockEntities;
 import net.terrafirmainfinity.core.embers.blockentity.InfinityFluidExtractorBlockEntity;
 
@@ -30,11 +28,13 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
+import com.rekindled.embers.ConfigManager;
 import com.rekindled.embers.api.block.IPipeConnection;
 import com.rekindled.embers.block.ExtractorBlockBase;
 import com.rekindled.embers.blockentity.PipeBlockEntityBase;
