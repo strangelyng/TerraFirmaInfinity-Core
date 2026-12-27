@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "tfinfinity:fluid_distributor"
+          "name": "tfinfinity:lv_fluid_distributor"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "tfinfinity:blocks/fluid_distributor"
+  "random_sequence": "tfinfinity:blocks/lv_fluid_distributor"
 }

@@ -9,15 +9,23 @@ package net.terrafirmainfinity.core.embers;
 import net.terrafirmainfinity.core.common.data.InfinityBlockEntities;
 import net.terrafirmainfinity.core.embers.blockentity.InfinityFluidExtractorBlockEntity;
 
+import com.gregtechceu.gtceu.api.data.chemical.material.properties.FluidPipeProperties;
 import com.gregtechceu.gtceu.common.block.FluidPipeBlock;
+import com.gregtechceu.gtceu.common.cover.PumpCover;
 import com.gregtechceu.gtceu.utils.GTUtil;
+import com.gregtechceu.gtceu.utils.lang.GTCommonComponents;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -44,13 +52,18 @@ import com.rekindled.embers.datagen.EmbersSounds;
 import com.rekindled.embers.util.CapabilityCompat;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 public class InfinityFluidExtractorBlock extends ExtractorBlockBase {
+
+    private int tier;
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
-    public InfinityFluidExtractorBlock(Properties properties) {
+    public InfinityFluidExtractorBlock(Properties properties, int tier) {
         super(properties);
+        this.tier = tier;
         this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.UP).setValue(POWERED, false));
     }
 
@@ -139,12 +152,12 @@ public class InfinityFluidExtractorBlock extends ExtractorBlockBase {
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState,
                                                                             BlockEntityType<T> pBlockEntityType) {
         return pLevel.isClientSide ? null : createTickerHelper(pBlockEntityType,
-                InfinityBlockEntities.INFINITY_FLUID_EXTRACTOR_BE.get(), InfinityFluidExtractorBlockEntity::serverTick);
+                InfinityBlockEntities.INFINITY_FLUID_EXTRACTOR_BE.get(tier).get(), InfinityFluidExtractorBlockEntity::serverTick);
     }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {
-        return new InfinityFluidExtractorBlockEntity(InfinityBlockEntities.INFINITY_FLUID_EXTRACTOR_BE.get(), pPos, pState);
+        return new InfinityFluidExtractorBlockEntity(InfinityBlockEntities.INFINITY_FLUID_EXTRACTOR_BE.get(tier).get(), pPos, pState, tier);
     }
 
     @Override
@@ -189,6 +202,19 @@ public class InfinityFluidExtractorBlock extends ExtractorBlockBase {
     @Override
     public BlockState updateShape(BlockState pState, Direction pFacing, BlockState pFacingState, LevelAccessor pLevel, BlockPos pCurrentPos,
                                   BlockPos pFacingPos) {
+        BlockEntity be = pLevel.getBlockEntity(pCurrentPos);
+
+        if (be instanceof PipeBlockEntityBase blockEntity) {
+            if (pLevel.getBlockEntity(pFacingPos) instanceof InfinityFluidExtractorBlockEntity facingExtractorBE) {
+                if (facingExtractorBE.getConnection(pFacing.getOpposite()) == PipeBlockEntityBase.PipeConnection.DISABLED) {
+                    blockEntity.setConnection(pFacing, PipeBlockEntityBase.PipeConnection.DISABLED);
+                } else if (blockEntity.getConnection(pFacing) == PipeBlockEntityBase.PipeConnection.DISABLED &&
+                        facingExtractorBE.getConnection(pFacing.getOpposite()) == PipeBlockEntityBase.PipeConnection.END) {
+                            blockEntity.setConnection(pFacing, PipeBlockEntityBase.PipeConnection.END);
+                        }
+            }
+        }
+
         return pState;
     }
 
@@ -246,5 +272,38 @@ public class InfinityFluidExtractorBlock extends ExtractorBlockBase {
     @Override
     public boolean unclog(BlockEntity blockEntity, Level level, BlockPos blockPos) {
         return false;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        long transfer = tier <= 0 ? 32 : PumpCover.PUMP_SCALING.applyAsInt(tier);
+        tooltip.add(Component.translatable("tooltip.tfinfinity.fluid_distributor.desc").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.tfinfinity.fluid_distributor.help").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip.gtceu.fluid_pipe.throughput",
+                GTCommonComponents.mbPerTick(transfer).withStyle(ChatFormatting.WHITE)));
+
+        FluidPipeProperties prop = InfinityFluidExtractorBlockEntity.getPipeProperty(tier);
+
+        tooltip.add(Component.translatable("tooltip.gtceu.fluid_pipe.max_temperature",
+                GTCommonComponents.temperature(prop.getMaxFluidTemperature()).withStyle(ChatFormatting.WHITE)));
+
+        if (!GTUtil.isShiftDown()) {
+            tooltip.add(Component.translatable("common.gtceu.tooltip.hold_shift.fluid_pipe")
+                    .withStyle(ChatFormatting.GRAY));
+            return;
+        }
+
+        if (prop.isGasProof())
+            tooltip.add(Component.translatable("tooltip.gtceu.fluid_pipe.gas_proof").withStyle(ChatFormatting.GOLD));
+        else
+            tooltip.add(Component.translatable("tooltip.gtceu.fluid_pipe.not_gas_proof")
+                    .withStyle(ChatFormatting.DARK_RED));
+
+        if (prop.isAcidProof())
+            tooltip.add(Component.translatable("tooltip.gtceu.fluid_pipe.acid_proof").withStyle(ChatFormatting.GOLD));
+        if (prop.isCryoProof())
+            tooltip.add(Component.translatable("tooltip.gtceu.fluid_pipe.cryo_proof").withStyle(ChatFormatting.GOLD));
+        if (prop.isPlasmaProof())
+            tooltip.add(Component.translatable("tooltip.gtceu.fluid_pipe.plasma_proof").withStyle(ChatFormatting.GOLD));
     }
 }

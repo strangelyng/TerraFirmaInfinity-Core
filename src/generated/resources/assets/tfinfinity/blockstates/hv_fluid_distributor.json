@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "tfinfinity:block/hv_fluid_distributor"
+    },
+    "powered=true": {
+      "model": "tfinfinity:block/hv_fluid_distributor_on"
+    }
+  }
+}

@@ -208,7 +208,7 @@ public class InfinityModels {
         };
     }
 
-    public static NonNullBiConsumer<DataGenContext<Block, InfinityFluidExtractorBlock>, RegistrateBlockstateProvider> createFluidDistributorModel() {
+    public static NonNullBiConsumer<DataGenContext<Block, InfinityFluidExtractorBlock>, RegistrateBlockstateProvider> createFluidDistributorModel(String tierKey) {
         return (ctx, prov) -> {
             String name = ctx.getName();
             Block block = ctx.getEntry();
@@ -225,7 +225,10 @@ public class InfinityModels {
             ModelFile fluidPipeConnectionModel = models.getExistingFile(fluidPipeConnection);
             ModelFile fluidPipeEndModel2 = models.getExistingFile(fluidPipeEnd2);
             ModelFile fluidPipeConnectionModel2 = models.getExistingFile(fluidPipeConnection2);
-            ModelFile fluidExtractorCenterModel = models.getExistingFile(fluidExtractorCenter);
+
+            ModelFile fluidExtractorCenterModel = models.withExistingParent("block/" + name + "_center", fluidExtractorCenter)
+                    .texture("particle", InfinityCore.id("block/fluid_pipe_tex_" + tierKey))
+                    .texture("pipe", InfinityCore.id("block/fluid_pipe_tex_" + tierKey));
 
             ResourceLocation arrowTex = InfinityCore.id("block/fluid_pipe_tex_arrow");
             ResourceLocation arrowTexOn = InfinityCore.id("block/fluid_pipe_tex_arrow_on");

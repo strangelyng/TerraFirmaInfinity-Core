@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "tfinfinity:block/ulv_fluid_distributor"
+    },
+    "powered=true": {
+      "model": "tfinfinity:block/ulv_fluid_distributor_on"
+    }
+  }
+}

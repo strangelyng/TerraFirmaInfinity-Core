@@ -64,6 +64,9 @@ public class InfinityLangHandler extends LangHandler {
         provider.add("tfinfinity.jade.redstone_control.true", "Inverted");
         provider.add("tfinfinity.jade.redstone_control.false", "Normal");
 
+        provider.add("tooltip.tfinfinity.fluid_distributor.desc", "Extracts and distributes fluids while it has a redstone signal.");
+        provider.add("tooltip.tfinfinity.fluid_distributor.help", "R-Click to change extract direction.");
+
         // Items
         addToolClassLang(provider, "Chisel");
         addToolClassLang(provider, "Mace");

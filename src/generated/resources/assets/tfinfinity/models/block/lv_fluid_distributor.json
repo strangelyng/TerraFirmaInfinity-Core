@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/block",
   "center": {
-    "parent": "embers:block/fluid_extractor_center"
+    "parent": "tfinfinity:block/lv_fluid_distributor_center"
   },
   "connection": {
     "parent": "embers:block/fluid_pipe_connection"
@@ -10,10 +10,10 @@
     "parent": "embers:block/fluid_pipe_connection_2"
   },
   "connection_arrow": {
-    "parent": "tfinfinity:block/pipe_connection_arrow_on"
+    "parent": "tfinfinity:block/pipe_connection_arrow"
   },
   "connection_arrow2": {
-    "parent": "tfinfinity:block/pipe_connection_2_arrow_on"
+    "parent": "tfinfinity:block/pipe_connection_2_arrow"
   },
   "end": {
     "parent": "embers:block/fluid_pipe_end"
@@ -22,10 +22,10 @@
     "parent": "embers:block/fluid_pipe_end_2"
   },
   "end_arrow": {
-    "parent": "tfinfinity:block/pipe_end_arrow_on"
+    "parent": "tfinfinity:block/pipe_end_arrow"
   },
   "end_arrow2": {
-    "parent": "tfinfinity:block/pipe_end_2_arrow_on"
+    "parent": "tfinfinity:block/pipe_end_2_arrow"
   },
   "loader": "tfinfinity:embers_pipe"
 }

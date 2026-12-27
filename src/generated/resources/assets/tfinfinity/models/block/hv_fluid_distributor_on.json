@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:block/block",
+  "center": {
+    "parent": "tfinfinity:block/hv_fluid_distributor_center"
+  },
+  "connection": {
+    "parent": "embers:block/fluid_pipe_connection"
+  },
+  "connection2": {
+    "parent": "embers:block/fluid_pipe_connection_2"
+  },
+  "connection_arrow": {
+    "parent": "tfinfinity:block/pipe_connection_arrow_on"
+  },
+  "connection_arrow2": {
+    "parent": "tfinfinity:block/pipe_connection_2_arrow_on"
+  },
+  "end": {
+    "parent": "embers:block/fluid_pipe_end"
+  },
+  "end2": {
+    "parent": "embers:block/fluid_pipe_end_2"
+  },
+  "end_arrow": {
+    "parent": "tfinfinity:block/pipe_end_arrow_on"
+  },
+  "end_arrow2": {
+    "parent": "tfinfinity:block/pipe_end_2_arrow_on"
+  },
+  "loader": "tfinfinity:embers_pipe"
+}

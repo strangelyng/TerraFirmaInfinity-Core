@@ -7,11 +7,20 @@
 package net.terrafirmainfinity.core.embers.blockentity;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.capability.IPropertyFluidFilter;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.cover.CoverBehavior;
+import com.gregtechceu.gtceu.api.data.chemical.material.properties.FluidPipeProperties;
+import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
 import com.gregtechceu.gtceu.api.transfer.fluid.IFluidHandlerModifiable;
 import com.gregtechceu.gtceu.api.transfer.fluid.ModifiableFluidHandlerWrapper;
 import com.gregtechceu.gtceu.common.block.FluidPipeBlock;
+import com.gregtechceu.gtceu.common.blockentity.FluidPipeBlockEntity;
+import com.gregtechceu.gtceu.common.cover.FluidFilterCover;
+import com.gregtechceu.gtceu.common.cover.PumpCover;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.utils.GTTransferUtils;
 import com.gregtechceu.gtceu.utils.GTUtil;
 
@@ -27,6 +36,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
@@ -39,16 +49,25 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
 
-// TODO (maybe): Add tiering?
 public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase implements IExtraCapabilityInformation {
 
-    protected int transferRate = 32;
+    private int tier;
+
+    protected int transferRate;
+    protected int capacity;
+
+    protected FluidPipeProperties gtPipeProperty;
 
     private final IFluidHandler inputHandler = new SidedFluidWrapper(tank, true, false);
     private final IFluidHandler outputHandler = new SidedFluidWrapper(tank, false, true);
 
-    public InfinityFluidExtractorBlockEntity(BlockEntityType<?> type, BlockPos pPos, BlockState pState) {
+    public InfinityFluidExtractorBlockEntity(BlockEntityType<?> type, BlockPos pPos, BlockState pState, int tier) {
         super(type, pPos, pState);
+        this.tier = tier;
+        this.transferRate = tier <= 0 ? 32 : PumpCover.PUMP_SCALING.applyAsInt(tier);
+        this.capacity = transferRate * 20;
+        this.tank.setCapacity(capacity);
+        this.gtPipeProperty = getPipeProperty(tier);
     }
 
     @Override
@@ -62,8 +81,8 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
         };
     }
 
-    public InfinityFluidExtractorBlockEntity create(BlockEntityType<?> type, BlockPos pPos, BlockState pState) {
-        return new InfinityFluidExtractorBlockEntity(type, pPos, pState);
+    public InfinityFluidExtractorBlockEntity create(BlockEntityType<?> type, BlockPos pPos, BlockState pState, int tier) {
+        return new InfinityFluidExtractorBlockEntity(type, pPos, pState, tier);
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, InfinityFluidExtractorBlockEntity blockEntity) {
@@ -88,7 +107,7 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
         return isPowered() && tank.getFluidAmount() < tank.getCapacity();
     }
 
-    private boolean tryExtractFluid() {
+    private void tryExtractFluid() {
         Direction facing = getFacing();
 
         if (getConnection(facing) != PipeConnection.DISABLED) {
@@ -99,14 +118,25 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
             var adjacentFluidFilter = getAdjacentFluidFilter(level, worldPosition, facing, IO.OUT);
 
             if (adjacent != null && ownFluidHandler != null && canExtractFromDirection(level, worldPosition, facing)) {
-                int transferred = GTTransferUtils.transferFluidsFiltered(adjacentModifiable, ownFluidHandler, adjacentFluidFilter,
-                        transferRate);
-                if (transferred > 0) {
-                    return true;
+
+                int toTransfer = transferRate;
+
+                for (int i = 0; i < adjacentModifiable.getTanks(); i++) {
+                    FluidStack fluid = adjacentModifiable.getFluidInTank(i);
+                    if (fluid.isEmpty() || !adjacentFluidFilter.test(fluid) || !testPipeProperties(fluid)) continue;
+                    fluid = fluid.copyWithAmount(transferRate);
+                    var transferred = FluidUtil.tryFluidTransfer(ownFluidHandler, adjacentModifiable, fluid, true);
+                    toTransfer -= transferred.getAmount();
+                    if (toTransfer <= 0) break;
                 }
             }
         }
-        return false;
+    }
+
+    protected boolean testPipeProperties(FluidStack fluid) {
+        if (gtPipeProperty instanceof IPropertyFluidFilter pipeFilter) {
+            return pipeFilter.test(fluid);
+        } else return true;
     }
 
     // Based on GT's FluidPipeBlockEntity logic
@@ -121,7 +151,7 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
             byte side = (byte) ((i + j) % 6);
             Direction targetDir = GTUtil.DIRECTIONS[side];
 
-            if (getConnection(targetDir) == PipeConnection.DISABLED || (isPowered() && targetDir == getFacing())) {
+            if (getConnection(targetDir) == PipeConnection.DISABLED || targetDir == getFacing()) {
                 continue;
             }
 
@@ -193,10 +223,20 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
     }
 
     private Predicate<FluidStack> getAdjacentFluidFilter(Level level, BlockPos pos, Direction facing, IO io) {
-        BlockEntity neighborBE = level.getBlockEntity(pos.relative(facing));
+        if (facing != null) {
+            BlockEntity neighborBE = level.getBlockEntity(pos.relative(facing));
 
-        if (neighborBE instanceof MetaMachine machine) {
-            return machine.getFluidCapFilter(facing.getOpposite(), io);
+            if (neighborBE instanceof MetaMachine machine) {
+                return machine.getFluidCapFilter(facing.getOpposite(), io);
+            }
+
+            if (neighborBE instanceof FluidPipeBlockEntity pipe) {
+                CoverBehavior cover = pipe.getCoverContainer().getCoverAtSide(facing.getOpposite());
+
+                if (cover instanceof FluidFilterCover filterCover && filterCover.getFilterMode().filters(io)) {
+                    return filterCover.getFluidFilter();
+                }
+            }
         }
 
         return fluid -> true;
@@ -226,7 +266,25 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
 
     @Override
     public int getCapacity() {
-        return 1000;
+        return this.capacity;
+    }
+
+    public static FluidPipeProperties getPipeProperty(int tierNum) {
+        // TODO: Make this a map somewhere?
+        MaterialRegistryEntry material = switch (tierNum) {
+            case 0 -> GTMaterials.Copper;
+            case 1 -> GTMaterials.Bronze;
+            case 2 -> GTMaterials.Steel;
+            case 3 -> GTMaterials.StainlessSteel;
+            case 4 -> GTMaterials.Titanium;
+            default -> null;
+        };
+
+        if (material != null && material.hasProperty(PropertyKey.FLUID_PIPE)) {
+            return material.getProperty(PropertyKey.FLUID_PIPE);
+        } else {
+            return null;
+        }
     }
 
     @Override

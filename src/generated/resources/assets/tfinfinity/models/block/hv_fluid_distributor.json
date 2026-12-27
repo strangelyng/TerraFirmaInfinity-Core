@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/block",
   "center": {
-    "parent": "embers:block/fluid_extractor_center"
+    "parent": "tfinfinity:block/hv_fluid_distributor_center"
   },
   "connection": {
     "parent": "embers:block/fluid_pipe_connection"

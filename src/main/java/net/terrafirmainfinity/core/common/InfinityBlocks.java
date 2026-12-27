@@ -235,6 +235,7 @@ public class InfinityBlocks {
     public static final int MAX_EMBER_TIER = GTValues.EV;
     public static final Map<Integer, BlockEntry<InfinityEmberEmitterBlock>> EMBER_EMITTER_BLOCKS = registerEmberEmitters();
     public static final Map<Integer, BlockEntry<InfinityEmberReceptorBlock>> EMBER_RECEPTOR_BLOCKS = registerEmberReceptors();
+    public static final Map<Integer, BlockEntry<InfinityFluidExtractorBlock>> FLUID_DISTRIBUTOR_BLOCKS = registerFluidDistributors();
 
     private static Map<Integer, BlockEntry<InfinityEmberEmitterBlock>> registerEmberEmitters() {
         Map<Integer, BlockEntry<InfinityEmberEmitterBlock>> emitters = new Int2ObjectOpenHashMap<>();
@@ -277,15 +278,24 @@ public class InfinityBlocks {
         return receptors;
     }
 
-    public static final BlockEntry<InfinityFluidExtractorBlock> FLUID_DISTRIBUTOR = InfinityRegistrate
-            .block("fluid_distributor",
-                    p -> new InfinityFluidExtractorBlock(BlockBehaviour.Properties.of()))
-            .lang("Fluid Distributor")
-            .initialProperties(RegistryManager.FLUID_EXTRACTOR::get)
-            .blockstate(InfinityModels.createFluidDistributorModel())
-            .item(BlockItem::new)
-            .build()
-            .register();
+    private static Map<Integer, BlockEntry<InfinityFluidExtractorBlock>> registerFluidDistributors() {
+        Map<Integer, BlockEntry<InfinityFluidExtractorBlock>> extractors = new Int2ObjectOpenHashMap<>();
+        for (int i = 0; i <= MAX_EMBER_TIER; i++) {
+            final int tier = i;
+            final String key = GTValues.VN[i].toLowerCase(Locale.ROOT);
+            final String tierName = (i == 0 ? "Steam" : GTValues.VN[i]);
+            extractors.put(i,
+                    InfinityRegistrate
+                            .block(key + "_fluid_distributor", p -> new InfinityFluidExtractorBlock(BlockBehaviour.Properties.of(), tier))
+                            .lang(tierName + " Fluid Distributor")
+                            .initialProperties(RegistryManager.FLUID_EXTRACTOR::get)
+                            .blockstate(InfinityModels.createFluidDistributorModel(key))
+                            .item(BlockItem::new)
+                            .build()
+                            .register());
+        }
+        return extractors;
+    }
 
     // Laterites
     public static final BlockEntry<LateriteBlock> BAUXITE_SOIL = createLateriteDirtBlock("bauxite", MapColor.TERRACOTTA_PINK);
