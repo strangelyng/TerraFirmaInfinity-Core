@@ -60,6 +60,7 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
 
     private final IFluidHandler inputHandler = new SidedFluidWrapper(tank, true, false);
     private final IFluidHandler outputHandler = new SidedFluidWrapper(tank, false, true);
+    private final IFluidHandler universalHandler = new SidedFluidWrapper(tank, true, true);
 
     public InfinityFluidExtractorBlockEntity(BlockEntityType<?> type, BlockPos pPos, BlockState pState, int tier) {
         super(type, pPos, pState);
@@ -258,6 +259,10 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
 
     public IFluidHandler getOutputHandler() {
         return outputHandler;
+    }
+
+    public IFluidHandler getUniversalHandler() {
+        return universalHandler;
     }
 
     public boolean isPowered() {

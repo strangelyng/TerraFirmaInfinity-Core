@@ -1,5 +1,6 @@
 package net.terrafirmainfinity.core;
 
+import net.minecraft.world.level.block.state.BlockState;
 import net.terrafirmainfinity.core.api.InfinityAPI;
 import net.terrafirmainfinity.core.api.capability.recipe.EmberRecipeCapability;
 import net.terrafirmainfinity.core.api.capability.recipe.InfinityRecipeCapabilities;
@@ -228,10 +229,12 @@ public class InfinityCore {
         for (BlockEntityEntry<InfinityFluidExtractorBlockEntity> entry : InfinityBlockEntities.INFINITY_FLUID_EXTRACTOR_BE.values()) {
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, entry.get(), (blockEntity, side) -> {
                 if (side != null) {
-                    if (side == blockEntity.getBlockState().getValue(BlockStateProperties.FACING)) {
+                    if (side == blockEntity.getFacing()) {
                         return blockEntity.getInputHandler();
-                    } else {
+                    } else if (blockEntity.isPowered()) {
                         return blockEntity.getOutputHandler();
+                    } else {
+                        return blockEntity.getUniversalHandler();
                     }
                 }
                 return null;

@@ -6,6 +6,14 @@
  */
 package net.terrafirmainfinity.core.embers;
 
+import com.gregtechceu.gtceu.api.item.tool.GTToolType;
+import com.gregtechceu.gtceu.api.item.tool.ToolHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.terrafirmainfinity.core.common.data.InfinityBlockEntities;
 import net.terrafirmainfinity.core.embers.blockentity.InfinityFluidExtractorBlockEntity;
 
@@ -146,6 +154,31 @@ public class InfinityFluidExtractorBlock extends ExtractorBlockBase {
             }
         }
         return InteractionResult.PASS;
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        var toolType = ToolHelper.getToolTypes(stack);
+        if (toolType.contains(GTToolType.PLUNGER)) {
+            if (level.getBlockEntity(pos) instanceof InfinityFluidExtractorBlockEntity extractorBE &&
+                player instanceof ServerPlayer serverPlayer) {
+                boolean didEmpty = false;
+                FluidTank tank = extractorBE.getFluidTank();
+                FluidStack drained = tank.drain(tank.getFluidAmount(), IFluidHandler.FluidAction.SIMULATE);
+                if (!drained.isEmpty()) {
+                    tank.drain(tank.getFluidAmount(), IFluidHandler.FluidAction.EXECUTE);
+                    didEmpty = true;
+                }
+                if (didEmpty) {
+                    ToolHelper.playToolSound(GTToolType.PLUNGER, serverPlayer);
+                    if (!serverPlayer.isCreative()) {
+                        ToolHelper.damageItem(stack, serverPlayer, 1);
+                    }
+                    return ItemInteractionResult.SUCCESS;
+                }
+            }
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
 
     @Override
