@@ -1,7 +1,7 @@
 package net.terrafirmainfinity.core.common.data.material;
 
 import com.gregtechceu.gtceu.api.fluids.FluidBuilder;
-import com.gregtechceu.gtceu.api.fluids.FluidState;
+import com.gregtechceu.gtceu.api.fluids.MaterialFluidState;
 import com.gregtechceu.gtceu.api.fluids.attribute.FluidAttributes;
 
 import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags.*;
@@ -68,7 +68,7 @@ public class InfinityCompoundMaterials {
 
         Syngas = InfinityRegistrate.material("syngas", builder -> builder
                 .gas(new FluidBuilder()
-                        .state(FluidState.GAS)
+                        .state(MaterialFluidState.GAS)
                         .temperature(293))
                 .color(0x80400)
                 .flags(DISABLE_DECOMPOSITION)
