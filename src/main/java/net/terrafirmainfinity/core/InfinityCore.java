@@ -1,6 +1,5 @@
 package net.terrafirmainfinity.core;
 
-import net.minecraft.world.level.block.state.BlockState;
 import net.terrafirmainfinity.core.api.InfinityAPI;
 import net.terrafirmainfinity.core.api.capability.recipe.EmberRecipeCapability;
 import net.terrafirmainfinity.core.api.capability.recipe.InfinityRecipeCapabilities;
@@ -42,7 +41,6 @@ import net.dries007.tfc.common.blocks.TFCBlocks;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;

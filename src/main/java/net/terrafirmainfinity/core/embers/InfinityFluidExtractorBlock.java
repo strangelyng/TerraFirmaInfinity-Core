@@ -6,18 +6,12 @@
  */
 package net.terrafirmainfinity.core.embers;
 
-import com.gregtechceu.gtceu.api.item.tool.GTToolType;
-import com.gregtechceu.gtceu.api.item.tool.ToolHelper;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.terrafirmainfinity.core.common.data.InfinityBlockEntities;
 import net.terrafirmainfinity.core.embers.blockentity.InfinityFluidExtractorBlockEntity;
 
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.FluidPipeProperties;
+import com.gregtechceu.gtceu.api.item.tool.GTToolType;
+import com.gregtechceu.gtceu.api.item.tool.ToolHelper;
 import com.gregtechceu.gtceu.common.block.FluidPipeBlock;
 import com.gregtechceu.gtceu.common.cover.PumpCover;
 import com.gregtechceu.gtceu.utils.GTUtil;
@@ -27,9 +21,12 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -49,6 +46,9 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 import com.rekindled.embers.ConfigManager;
 import com.rekindled.embers.api.block.IPipeConnection;
@@ -157,11 +157,12 @@ public class InfinityFluidExtractorBlock extends ExtractorBlockBase {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                              InteractionHand hand, BlockHitResult hit) {
         var toolType = ToolHelper.getToolTypes(stack);
         if (toolType.contains(GTToolType.PLUNGER)) {
             if (level.getBlockEntity(pos) instanceof InfinityFluidExtractorBlockEntity extractorBE &&
-                player instanceof ServerPlayer serverPlayer) {
+                    player instanceof ServerPlayer serverPlayer) {
                 boolean didEmpty = false;
                 FluidTank tank = extractorBE.getFluidTank();
                 FluidStack drained = tank.drain(tank.getFluidAmount(), IFluidHandler.FluidAction.SIMULATE);
