@@ -202,19 +202,6 @@ public class InfinityFluidExtractorBlock extends ExtractorBlockBase {
     @Override
     public BlockState updateShape(BlockState pState, Direction pFacing, BlockState pFacingState, LevelAccessor pLevel, BlockPos pCurrentPos,
                                   BlockPos pFacingPos) {
-        BlockEntity be = pLevel.getBlockEntity(pCurrentPos);
-
-        if (be instanceof PipeBlockEntityBase blockEntity) {
-            if (pLevel.getBlockEntity(pFacingPos) instanceof InfinityFluidExtractorBlockEntity facingExtractorBE) {
-                if (facingExtractorBE.getConnection(pFacing.getOpposite()) == PipeBlockEntityBase.PipeConnection.DISABLED) {
-                    blockEntity.setConnection(pFacing, PipeBlockEntityBase.PipeConnection.DISABLED);
-                } else if (blockEntity.getConnection(pFacing) == PipeBlockEntityBase.PipeConnection.DISABLED &&
-                        facingExtractorBE.getConnection(pFacing.getOpposite()) == PipeBlockEntityBase.PipeConnection.END) {
-                            blockEntity.setConnection(pFacing, PipeBlockEntityBase.PipeConnection.END);
-                        }
-            }
-        }
-
         return pState;
     }
 

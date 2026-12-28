@@ -59,6 +59,7 @@ import net.neoforged.neoforge.common.Tags;
 import com.eerussianguy.beneath.common.items.BeneathItems;
 import com.rekindled.embers.Embers;
 import com.rekindled.embers.RegistryManager;
+import com.rekindled.embers.datagen.EmbersBlockTags;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -290,6 +291,9 @@ public class InfinityBlocks {
                             .lang(tierName + " Fluid Distributor")
                             .initialProperties(RegistryManager.FLUID_EXTRACTOR::get)
                             .blockstate(InfinityModels.createFluidDistributorModel(key))
+                            .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
+                            .tag(EmbersBlockTags.FLUID_PIPE_CONNECTION)
+                            .tag(EmbersBlockTags.FLUID_PIPE_CONNECTION_TOGGLEABLE)
                             .item(BlockItem::new)
                             .build()
                             .register());
