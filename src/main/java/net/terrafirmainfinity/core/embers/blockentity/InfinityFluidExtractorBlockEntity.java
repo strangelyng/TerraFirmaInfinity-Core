@@ -7,7 +7,6 @@
 package net.terrafirmainfinity.core.embers.blockentity;
 
 import com.gregtechceu.gtceu.api.GTValues;
-import com.gregtechceu.gtceu.api.capability.IPropertyFluidFilter;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.cover.CoverBehavior;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.FluidPipeProperties;
@@ -65,21 +64,16 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
     public InfinityFluidExtractorBlockEntity(BlockEntityType<?> type, BlockPos pPos, BlockState pState, int tier) {
         super(type, pPos, pState);
         this.tier = tier;
+        this.gtPipeProperty = getPipeProperty(tier);
+
         this.transferRate = tier <= 0 ? 32 : PumpCover.PUMP_SCALING.applyAsInt(tier);
         this.capacity = transferRate * 20;
+
         this.tank.setCapacity(capacity);
-        this.gtPipeProperty = getPipeProperty(tier);
-    }
 
-    @Override
-    protected void initFluidTank() {
-        this.tank = new FluidTank(this.getCapacity()) {
-
-            @Override
-            protected void onContentsChanged() {
-                InfinityFluidExtractorBlockEntity.super.setChanged();
-            }
-        };
+        if (this.gtPipeProperty != null) {
+            this.tank.setValidator(this.gtPipeProperty);
+        }
     }
 
     public InfinityFluidExtractorBlockEntity create(BlockEntityType<?> type, BlockPos pPos, BlockState pState, int tier) {
@@ -124,7 +118,7 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
 
                 for (int i = 0; i < adjacentModifiable.getTanks(); i++) {
                     FluidStack fluid = adjacentModifiable.getFluidInTank(i);
-                    if (fluid.isEmpty() || !adjacentFluidFilter.test(fluid) || !testPipeProperties(fluid)) continue;
+                    if (fluid.isEmpty() || !adjacentFluidFilter.test(fluid) || !tank.isFluidValid(fluid)) continue;
                     fluid = fluid.copyWithAmount(transferRate);
                     var transferred = FluidUtil.tryFluidTransfer(ownFluidHandler, adjacentModifiable, fluid, true);
                     toTransfer -= transferred.getAmount();
@@ -132,12 +126,6 @@ public class InfinityFluidExtractorBlockEntity extends FluidPipeBlockEntityBase 
                 }
             }
         }
-    }
-
-    protected boolean testPipeProperties(FluidStack fluid) {
-        if (gtPipeProperty instanceof IPropertyFluidFilter pipeFilter) {
-            return pipeFilter.test(fluid);
-        } else return true;
     }
 
     // Based on GT's FluidPipeBlockEntity logic

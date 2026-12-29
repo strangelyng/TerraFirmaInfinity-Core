@@ -287,7 +287,7 @@ public class InfinityBlocks {
             final String tierName = (i == 0 ? "Steam" : GTValues.VN[i]);
             extractors.put(i,
                     InfinityRegistrate
-                            .block(key + "_fluid_distributor", p -> new InfinityFluidExtractorBlock(BlockBehaviour.Properties.of(), tier))
+                            .block(key + "_fluid_distributor", p -> new InfinityFluidExtractorBlock(p, tier))
                             .lang(tierName + " Fluid Distributor")
                             .initialProperties(RegistryManager.FLUID_EXTRACTOR::get)
                             .blockstate(InfinityModels.createFluidDistributorModel(key))
