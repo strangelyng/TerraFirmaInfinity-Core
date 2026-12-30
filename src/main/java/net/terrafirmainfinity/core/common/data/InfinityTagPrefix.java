@@ -8,7 +8,7 @@ import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconType;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
-import com.gregtechceu.gtceu.api.data.tag.TagType;
+import com.gregtechceu.gtceu.api.events.ContentModificationEvent;
 import com.gregtechceu.gtceu.api.item.tool.GTToolType;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.TagPrefixEntry;
@@ -26,7 +26,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.List;
 import java.util.Locale;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -454,6 +453,90 @@ public class InfinityTagPrefix {
             .generationCondition(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_ASPECTUS))
             .register();
 
+    public static void modifyGTTagPrefixes(ContentModificationEvent.TagPrefix event) {
+        if (event.getId().getNamespace().startsWith("gtceu")) {
+            if (event.getId().getPath().endsWith("turbine_blade")) {
+                event.getBuilder().defaultTagPath("turbine_blades/%s", false)
+                        .unformattedTagPath("turbine_blades", false);
+            } else if (event.getId().getPath().endsWith("pipe_tiny_fluid")) {
+                event.getBuilder().defaultTagPath("tiny_fluid_pipes/%s", false)
+                        .unformattedTagPath("tiny_fluid_pipes", false);
+            } else if (event.getId().getPath().endsWith("pipe_small_fluid")) {
+                event.getBuilder().defaultTagPath("small_fluid_pipes/%s", false)
+                        .unformattedTagPath("small_fluid_pipes", false);
+            } else if (event.getId().getPath().endsWith("pipe_normal_fluid")) {
+                event.getBuilder().defaultTagPath("normal_fluid_pipes/%s", false)
+                        .unformattedTagPath("normal_fluid_pipes", false);
+            } else if (event.getId().getPath().endsWith("pipe_large_fluid")) {
+                event.getBuilder().defaultTagPath("large_fluid_pipes/%s", false)
+                        .unformattedTagPath("large_fluid_pipes", false);
+            } else if (event.getId().getPath().endsWith("pipe_huge_fluid")) {
+                event.getBuilder().defaultTagPath("huge_fluid_pipes/%s", false)
+                        .unformattedTagPath("huge_fluid_pipes", false);
+            } else if (event.getId().getPath().endsWith("pipe_quadruple_fluid")) {
+                event.getBuilder().defaultTagPath("quadruple_fluid_pipes/%s", false)
+                        .unformattedTagPath("quadruple_fluid_pipes", false);
+            } else if (event.getId().getPath().endsWith("pipe_nonuple_fluid")) {
+                event.getBuilder().defaultTagPath("nonuple_fluid_pipes/%s", false)
+                        .unformattedTagPath("nonuple_fluid_pipes", false);
+            } else if (event.getId().getPath().endsWith("pipe_small_item")) {
+                event.getBuilder().defaultTagPath("small_item_pipes/%s", false)
+                        .unformattedTagPath("small_item_pipes", false);
+            } else if (event.getId().getPath().endsWith("pipe_normal_item")) {
+                event.getBuilder().defaultTagPath("normal_item_pipes/%s", false)
+                        .unformattedTagPath("normal_item_pipes", false);
+            } else if (event.getId().getPath().endsWith("pipe_large_item")) {
+                event.getBuilder().defaultTagPath("large_item_pipes/%s", false)
+                        .unformattedTagPath("large_item_pipes", false);
+            } else if (event.getId().getPath().endsWith("pipe_huge_item")) {
+                event.getBuilder().defaultTagPath("huge_item_pipes/%s", false)
+                        .unformattedTagPath("huge_item_pipes", false);
+            } else if (event.getId().getPath().endsWith("pipe_small_restrictive")) {
+                event.getBuilder().defaultTagPath("small_restrictive_pipes/%s", false)
+                        .unformattedTagPath("small_restrictive_pipes", false);
+            } else if (event.getId().getPath().endsWith("pipe_normal_restrictive")) {
+                event.getBuilder().defaultTagPath("normal_restrictive_pipes/%s", false)
+                        .unformattedTagPath("normal_restrictive_pipes", false);
+            } else if (event.getId().getPath().endsWith("pipe_large_restrictive")) {
+                event.getBuilder().defaultTagPath("large_restrictive_pipes/%s", false)
+                        .unformattedTagPath("large_restrictive_pipes", false);
+            } else if (event.getId().getPath().endsWith("pipe_huge_restrictive")) {
+                event.getBuilder().defaultTagPath("huge_restrictive_pipes/%s", false)
+                        .unformattedTagPath("huge_restrictive_pipes", false);
+            } else if (event.getId().getPath().endsWith("wire_gt_hex")) {
+                event.getBuilder().defaultTagPath("hex_wires/%s", false)
+                        .unformattedTagPath("hex_wires", false);
+            } else if (event.getId().getPath().endsWith("wire_gt_octal")) {
+                event.getBuilder().defaultTagPath("octal_wires/%s", false)
+                        .unformattedTagPath("octal_wires", false);
+            } else if (event.getId().getPath().endsWith("wire_gt_quadruple")) {
+                event.getBuilder().defaultTagPath("quadruple_wires/%s", false)
+                        .unformattedTagPath("quadruple_wires", false);
+            } else if (event.getId().getPath().endsWith("wire_gt_double")) {
+                event.getBuilder().defaultTagPath("double_wires/%s", false)
+                        .unformattedTagPath("double_wires", false);
+            } else if (event.getId().getPath().endsWith("wire_gt_single")) {
+                event.getBuilder().defaultTagPath("single_wires/%s", false)
+                        .unformattedTagPath("single_wires", false);
+            } else if (event.getId().getPath().endsWith("cable_gt_hex")) {
+                event.getBuilder().defaultTagPath("hex_cables/%s", false)
+                        .unformattedTagPath("hex_cables", false);
+            } else if (event.getId().getPath().endsWith("cable_gt_octal")) {
+                event.getBuilder().defaultTagPath("octal_cables/%s", false)
+                        .unformattedTagPath("octal_cables", false);
+            } else if (event.getId().getPath().endsWith("cable_gt_quadruple")) {
+                event.getBuilder().defaultTagPath("quadruple_cables/%s", false)
+                        .unformattedTagPath("quadruple_cables", false);
+            } else if (event.getId().getPath().endsWith("cable_gt_double")) {
+                event.getBuilder().defaultTagPath("double_cables/%s", false)
+                        .unformattedTagPath("double_cables", false);
+            } else if (event.getId().getPath().endsWith("cable_gt_single")) {
+                event.getBuilder().defaultTagPath("single_cables/%s", false)
+                        .unformattedTagPath("single_cables", false);
+            }
+        }
+    }
+
     public static void modifyExistingTagPrefixes() {
         TagPrefix.toolHeadBuzzSaw.value().materialAmount(GTValues.M * 2);
         TagPrefix.toolHeadScrewdriver.value().materialAmount(GTValues.M);
@@ -475,121 +558,6 @@ public class InfinityTagPrefix {
                 TagPrefix.toolHeadWrench.value().generationCondition().or(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_WRENCH_HEAD)));
         TagPrefix.toolHeadWireCutter.value().generationCondition(TagPrefix.toolHeadWireCutter.value().generationCondition()
                 .or(mat -> mat.hasFlag(InfinityMaterialFlags.GENERATE_WIRE_CUTTER_HEAD)));
-
-        // Add Tags to existing tag prefixes
-        // This is bad and uses internal API
-        // TODO: Find alternative
-        TagPrefix.turbineBlade.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("turbine_blades/%s", false),
-                        TagType.withNoFormatter("turbine_blades", false)));
-        TagPrefix.pipeTinyFluid.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("tiny_fluid_pipes/%s", false),
-                        TagType.withNoFormatter("tiny_fluid_pipes", false)));
-        TagPrefix.pipeSmallFluid.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("small_fluid_pipes/%s", false),
-                        TagType.withNoFormatter("small_fluid_pipes", false)));
-        TagPrefix.pipeNormalFluid.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("normal_fluid_pipes/%s", false),
-                        TagType.withNoFormatter("normal_fluid_pipes", false)));
-        TagPrefix.pipeLargeFluid.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("large_fluid_pipes/%s", false),
-                        TagType.withNoFormatter("large_fluid_pipes", false)));
-        TagPrefix.pipeHugeFluid.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("huge_fluid_pipes/%s", false),
-                        TagType.withNoFormatter("huge_fluid_pipes", false)));
-        TagPrefix.pipeQuadrupleFluid.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("quadruple_fluid_pipes/%s", false),
-                        TagType.withNoFormatter("quadruple_fluid_pipes", false)));
-        TagPrefix.pipeNonupleFluid.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("nonuple_fluid_pipes/%s", false),
-                        TagType.withNoFormatter("nonuple_fluid_pipes", false)));
-
-        TagPrefix.turbineBlade.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("turbine_blades/%s", false),
-                        TagType.withNoFormatter("turbine_blades", false)));
-        TagPrefix.pipeSmallItem.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("small_item_pipes/%s", false),
-                        TagType.withNoFormatter("small_item_pipes", false)));
-        TagPrefix.pipeNormalItem.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("normal_item_pipes/%s", false),
-                        TagType.withNoFormatter("normal_item_pipes", false)));
-        TagPrefix.pipeLargeItem.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("large_item_pipes/%s", false),
-                        TagType.withNoFormatter("large_item_pipes", false)));
-        TagPrefix.pipeHugeItem.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("huge_item_pipes/%s", false),
-                        TagType.withNoFormatter("huge_item_pipes", false)));
-        TagPrefix.pipeSmallRestrictive.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("small_restrictive_pipes/%s", false),
-                        TagType.withNoFormatter("small_restrictive_pipes", false)));
-        TagPrefix.pipeNormalRestrictive.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("normal_restrictive_pipes/%s", false),
-                        TagType.withNoFormatter("normal_restrictive_pipes", false)));
-        TagPrefix.pipeLargeRestrictive.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("large_restrictive_pipes/%s", false),
-                        TagType.withNoFormatter("large_restrictive_pipes", false)));
-        TagPrefix.pipeHugeRestrictive.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("huge_restrictive_pipes/%s", false),
-                        TagType.withNoFormatter("huge_restrictive_pipes", false)));
-
-        TagPrefix.wireGtSingle.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("single_wires/%s", false),
-                        TagType.withNoFormatter("single_wires", false)));
-        TagPrefix.wireGtDouble.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("double_wires/%s", false),
-                        TagType.withNoFormatter("double_wires", false)));
-        TagPrefix.wireGtQuadruple.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("quadruple_wires/%s", false),
-                        TagType.withNoFormatter("quadruple_wires", false)));
-        TagPrefix.wireGtOctal.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("octal_wires/%s", false),
-                        TagType.withNoFormatter("octal_wires", false)));
-        TagPrefix.wireGtHex.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("hex_wires/%s", false),
-                        TagType.withNoFormatter("hex_wires", false)));
-
-        TagPrefix.cableGtSingle.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("single_cables/%s", false),
-                        TagType.withNoFormatter("single_cables", false)));
-        TagPrefix.cableGtDouble.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("double_cables/%s", false),
-                        TagType.withNoFormatter("double_cables", false)));
-        TagPrefix.cableGtQuadruple.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("quadruple_cables/%s", false),
-                        TagType.withNoFormatter("quadruple_cables", false)));
-        TagPrefix.cableGtOctal.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("octal_cables/%s", false),
-                        TagType.withNoFormatter("octal_cables", false)));
-        TagPrefix.cableGtHex.value().setTags(
-                List.of(
-                        TagType.withDefaultFormatter("hex_cables/%s", false),
-                        TagType.withNoFormatter("hex_cables", false)));
 
         modifyExistingOres();
     }
