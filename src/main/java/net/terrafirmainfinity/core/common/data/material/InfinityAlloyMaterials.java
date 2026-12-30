@@ -16,14 +16,14 @@ public class InfinityAlloyMaterials {
         Ferrosilicon = InfinityRegistrate.material("ferrosilicon", builder -> builder
                 .dust()
                 .ingot()
-                .liquid(new FluidBuilder().temperature(1330))
+                .liquid(new FluidBuilder().temperature(1480))
                 .color(0x979797).secondaryColor(0x10293b).iconSet(MaterialIconSet.METALLIC)
                 .components(Iron, 1, Silicon, 3));
 
         Ferrovanadium = InfinityRegistrate.material("ferrovanadium", builder -> builder
                 .dust()
                 .ingot()
-                .liquid(new FluidBuilder().temperature(1480))
+                .liquid(new FluidBuilder().temperature(1750))
                 .color(0x979797).secondaryColor(0x240808).iconSet(MaterialIconSet.SHINY)
                 .components(Vanadium, 4, Iron, 1));
 

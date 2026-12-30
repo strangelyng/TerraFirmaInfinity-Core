@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.events.ContentModificationEvent;
 import com.gregtechceu.gtceu.api.machine.steam.SimpleSteamMachine;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.common.data.GTSoundEntries;
@@ -203,6 +204,71 @@ public class InfinityRecipeTypes {
             .register();
     */
     // spotless:on
+
+    public static void modifyGTRecipeTypes(ContentModificationEvent.RecipeType event) {
+        if (event.getId().getNamespace().startsWith("gtceu")) {
+            // Arc Furnace: Update IO and UI Layout
+            if (event.getId().getPath().endsWith("arc_furnace")) {
+                event.getBuilder().setMaxIOSize(4, 9, 1, 1);
+
+                event.getBuilder().UI(builder -> builder
+                        .setMachineLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((machine, layout) -> {
+                            int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
+                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
+                        }))
+                        .setRecipeViewerLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((layout) -> {
+                            int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
+                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
+                        })));
+            }
+
+            // Canner: Update IO
+            if (event.getId().getPath().endsWith("canner")) {
+                event.getBuilder().setMaxIOSize(3, 2, 1, 1);
+            }
+
+            // Cracker: Update IO
+            if (event.getId().getPath().endsWith("cracker")) {
+                event.getBuilder().setMaxIOSize(2, 1, 2, 2);
+            }
+
+            // Electrolyzer: Update IO and UI Layout
+            if (event.getId().getPath().endsWith("electrolyzer")) {
+                event.getBuilder().setMaxIOSize(4, 3, 1, 3);
+
+                event.getBuilder().UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT)
+                        .setMachineLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((machine, layout) -> {
+                            int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
+                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
+                        }))
+                        .setRecipeViewerLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((layout) -> {
+                            int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
+                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
+                        }))
+                        .setItemSlotsOverlay(IO.IN, 0, 1, InfinityGuiTextures.ELECTRODE_OVERLAY_1)
+                        .setItemSlotsOverlay(IO.IN, 2, 3, GTGuiTextures.CANISTER_OVERLAY)
+                        .setFluidSlotOverlay(IO.IN, 0, GTGuiTextures.LIGHTNING_OVERLAY_2));
+            }
+
+            // Rock Breaker: Update IO
+            if (event.getId().getPath().endsWith("rock_breaker")) {
+                event.getBuilder().setMaxIOSize(2, 2, 0, 0);
+            }
+
+            // Welder: Update UI Layout
+            if (event.getId().getPath().endsWith("welder")) {
+                event.getBuilder().UI(builder -> builder
+                        .setMachineLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((machine, layout) -> {
+                            int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
+                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
+                        }))
+                        .setRecipeViewerLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((layout) -> {
+                            int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
+                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
+                        })));
+            }
+        }
+    }
 
     public static void init() {}
 }

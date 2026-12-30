@@ -19,7 +19,6 @@ import net.terrafirmainfinity.core.common.event.ForgeEventHandler;
 import net.terrafirmainfinity.core.common.machine.InfinityMulti;
 import net.terrafirmainfinity.core.common.network.packets.OreHighlightPacket;
 import net.terrafirmainfinity.core.common.network.packets.OreHighlightVeinPacket;
-import net.terrafirmainfinity.core.common.ui.InfinityGuiTextures;
 import net.terrafirmainfinity.core.config.InfinityConfig;
 import net.terrafirmainfinity.core.embers.blockentity.InfinityFluidExtractorBlockEntity;
 import net.terrafirmainfinity.core.integration.create.CustomArmInteractionPoints;
@@ -27,20 +26,15 @@ import net.terrafirmainfinity.core.integration.embers.InfinityEmberCapabilities;
 import net.terrafirmainfinity.core.integration.kubejs.InfinityRecipeComponents;
 
 import com.gregtechceu.gtceu.api.addon.events.KJSRecipeKeyEvent;
-import com.gregtechceu.gtceu.api.capability.recipe.IO;
-import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
 import com.gregtechceu.gtceu.api.events.ContentModificationEvent;
 import com.gregtechceu.gtceu.api.recipe.lookup.ingredient.MapIngredientTypeManager;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
-import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
-import com.gregtechceu.gtceu.common.mui.GTMuiWidgets;
 
 import net.dries007.tfc.common.blockentities.TFCBlockEntities;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -143,69 +137,13 @@ public class InfinityCore {
     }
 
     @SubscribeEvent
+    public void modifyTagPrefixes(ContentModificationEvent.TagPrefix event) {
+        InfinityTagPrefix.modifyGTTagPrefixes(event);
+    }
+
+    @SubscribeEvent
     public void modifyRecipeTypes(ContentModificationEvent.RecipeType event) {
-        if (event.getId().getNamespace().startsWith("gtceu")) {
-            // Arc Furnace: Update IO and UI Layout
-            if (event.getId().getPath().endsWith("arc_furnace")) {
-                event.getBuilder().setMaxIOSize(4, 9, 1, 1);
-
-                event.getBuilder().UI(builder -> builder
-                        .setMachineLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((machine, layout) -> {
-                            int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
-                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
-                        }))
-                        .setRecipeViewerLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((layout) -> {
-                            int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
-                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
-                        })));
-            }
-
-            // Canner: Update IO
-            if (event.getId().getPath().endsWith("canner")) {
-                event.getBuilder().setMaxIOSize(3, 2, 1, 1);
-            }
-
-            // Cracker: Update IO
-            if (event.getId().getPath().endsWith("cracker")) {
-                event.getBuilder().setMaxIOSize(2, 1, 2, 2);
-            }
-
-            // Electrolyzer: Update IO and UI Layout
-            if (event.getId().getPath().endsWith("electrolyzer")) {
-                event.getBuilder().setMaxIOSize(4, 3, 1, 3);
-
-                event.getBuilder().UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT)
-                        .setMachineLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((machine, layout) -> {
-                            int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
-                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
-                        }))
-                        .setRecipeViewerLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((layout) -> {
-                            int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
-                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
-                        }))
-                        .setItemSlotsOverlay(IO.IN, 0, 1, InfinityGuiTextures.ELECTRODE_OVERLAY_1)
-                        .setItemSlotsOverlay(IO.IN, 2, 3, GTGuiTextures.CANISTER_OVERLAY)
-                        .setFluidSlotOverlay(IO.IN, 0, GTGuiTextures.LIGHTNING_OVERLAY_2));
-            }
-
-            // Rock Breaker: Update IO
-            if (event.getId().getPath().endsWith("rock_breaker")) {
-                event.getBuilder().setMaxIOSize(2, 2, 0, 0);
-            }
-
-            // Welder: Update UI Layout
-            if (event.getId().getPath().endsWith("welder")) {
-                event.getBuilder().UI(builder -> builder
-                        .setMachineLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((machine, layout) -> {
-                            int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
-                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
-                        }))
-                        .setRecipeViewerLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, ((layout) -> {
-                            int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
-                            return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
-                        })));
-            }
-        }
+        InfinityRecipeTypes.modifyGTRecipeTypes(event);
     }
 
     @SubscribeEvent
