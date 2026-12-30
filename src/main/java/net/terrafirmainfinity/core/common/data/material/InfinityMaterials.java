@@ -57,6 +57,7 @@ import static net.terrafirmainfinity.core.common.data.InfinityTagPrefix.*;
 public class InfinityMaterials {
 
     // Integration Materials
+    public static MaterialRegistryEntry Caminite; // Embers
     public static MaterialRegistryEntry Dawnstone; // Embers
     public static MaterialRegistryEntry Ember; // Embers
 
@@ -684,6 +685,11 @@ public class InfinityMaterials {
 
         // spotless:off
         // Embers Materials
+        ingot.setIgnored(Caminite, deferredItem(Embers.MODID, "caminite_brick"));
+        plate.setIgnored(Caminite, deferredItem(Embers.MODID, "caminite_plate"));
+        block.setIgnoredBlock(Caminite, deferredBlock(Embers.MODID, "caminite_bricks"));
+        block.modifyMaterialAmount(Caminite, 4);
+
         ingot.setIgnored(Dawnstone, deferredItem(Embers.MODID, "dawnstone_ingot"));
         plate.setIgnored(Dawnstone, deferredItem(Embers.MODID, "dawnstone_plate"));
         nugget.setIgnored(Dawnstone,deferredItem(Embers.MODID, "dawnstone_nugget"));

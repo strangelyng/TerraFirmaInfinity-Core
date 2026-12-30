@@ -11,6 +11,7 @@ import net.terrafirmainfinity.core.common.data.block.LateriteBlock;
 import net.terrafirmainfinity.core.common.data.models.InfinityModels;
 import net.terrafirmainfinity.core.embers.InfinityEmberEmitterBlock;
 import net.terrafirmainfinity.core.embers.InfinityEmberReceptorBlock;
+import net.terrafirmainfinity.core.embers.InfinityFluidExtractorBlock;
 import net.terrafirmainfinity.core.utils.lang.InfinityFormatting;
 
 import com.gregtechceu.gtceu.GTCEu;
@@ -58,6 +59,7 @@ import net.neoforged.neoforge.common.Tags;
 import com.eerussianguy.beneath.common.items.BeneathItems;
 import com.rekindled.embers.Embers;
 import com.rekindled.embers.RegistryManager;
+import com.rekindled.embers.datagen.EmbersBlockTags;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -234,6 +236,7 @@ public class InfinityBlocks {
     public static final int MAX_EMBER_TIER = GTValues.EV;
     public static final Map<Integer, BlockEntry<InfinityEmberEmitterBlock>> EMBER_EMITTER_BLOCKS = registerEmberEmitters();
     public static final Map<Integer, BlockEntry<InfinityEmberReceptorBlock>> EMBER_RECEPTOR_BLOCKS = registerEmberReceptors();
+    public static final Map<Integer, BlockEntry<InfinityFluidExtractorBlock>> FLUID_DISTRIBUTOR_BLOCKS = registerFluidDistributors();
 
     private static Map<Integer, BlockEntry<InfinityEmberEmitterBlock>> registerEmberEmitters() {
         Map<Integer, BlockEntry<InfinityEmberEmitterBlock>> emitters = new Int2ObjectOpenHashMap<>();
@@ -274,6 +277,28 @@ public class InfinityBlocks {
                     .register());
         }
         return receptors;
+    }
+
+    private static Map<Integer, BlockEntry<InfinityFluidExtractorBlock>> registerFluidDistributors() {
+        Map<Integer, BlockEntry<InfinityFluidExtractorBlock>> extractors = new Int2ObjectOpenHashMap<>();
+        for (int i = 0; i <= MAX_EMBER_TIER; i++) {
+            final int tier = i;
+            final String key = GTValues.VN[i].toLowerCase(Locale.ROOT);
+            final String tierName = (i == 0 ? "Steam" : GTValues.VN[i]);
+            extractors.put(i,
+                    InfinityRegistrate
+                            .block(key + "_fluid_distributor", p -> new InfinityFluidExtractorBlock(p, tier))
+                            .lang(tierName + " Fluid Distributor")
+                            .initialProperties(RegistryManager.FLUID_EXTRACTOR::get)
+                            .blockstate(InfinityModels.createFluidDistributorModel(key))
+                            .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
+                            .tag(EmbersBlockTags.FLUID_PIPE_CONNECTION)
+                            .tag(EmbersBlockTags.FLUID_PIPE_CONNECTION_TOGGLEABLE)
+                            .item(BlockItem::new)
+                            .build()
+                            .register());
+        }
+        return extractors;
     }
 
     // Laterites

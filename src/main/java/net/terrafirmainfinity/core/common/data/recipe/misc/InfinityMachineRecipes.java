@@ -2,17 +2,24 @@ package net.terrafirmainfinity.core.common.data.recipe.misc;
 
 import net.terrafirmainfinity.core.common.InfinityBlocks;
 import net.terrafirmainfinity.core.common.data.InfinityMachines;
+import net.terrafirmainfinity.core.common.data.material.InfinityMaterials;
 
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.material.stack.MaterialEntry;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
+import com.gregtechceu.gtceu.data.recipe.GTCraftingComponents;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 
 import net.minecraft.data.recipes.RecipeOutput;
 
 import com.simibubi.create.AllBlocks;
+
+import java.util.Locale;
+
+import static net.terrafirmainfinity.core.common.InfinityBlocks.MAX_EMBER_TIER;
 
 public class InfinityMachineRecipes {
 
@@ -51,5 +58,16 @@ public class InfinityMachineRecipes {
                 'P', new MaterialEntry(TagPrefix.plate, GTMaterials.WroughtIron),
                 'F', AllBlocks.MECHANICAL_PUMP.asStack(),
                 'H', InfinityBlocks.HERMETIC_CASING_ULV.asStack());
+
+        // Fluid Distributors
+        for (int i = 0; i <= MAX_EMBER_TIER; i++) {
+            String tierKey = GTValues.VN[i].toLowerCase(Locale.ROOT);
+            VanillaRecipeHelper.addShapedRecipe(provider, true, tierKey + "_fluid_distributor",
+                    InfinityBlocks.FLUID_DISTRIBUTOR_BLOCKS.get(i).asStack(),
+                    " R ", "hXw", " P ",
+                    'R', new MaterialEntry(TagPrefix.dust, GTMaterials.Redstone),
+                    'X', GTCraftingComponents.PUMP.get(i),
+                    'P', new MaterialEntry(TagPrefix.plate, InfinityMaterials.Caminite));
+        }
     }
 }

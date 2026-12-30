@@ -6,6 +6,7 @@ import net.terrafirmainfinity.core.common.InfinityBlocks;
 import net.terrafirmainfinity.core.common.InfinityParticles;
 import net.terrafirmainfinity.core.common.particle.OreProspectorProvider;
 import net.terrafirmainfinity.core.common.particle.OreProspectorVeinProvider;
+import net.terrafirmainfinity.core.embers.render.InfinityPipeModel;
 
 import com.gregtechceu.gtceu.data.pack.event.RegisterDynamicResourcesEvent;
 
@@ -16,6 +17,7 @@ import net.minecraft.client.color.block.BlockColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
@@ -31,6 +33,11 @@ public class ClientEventHandler {
         event.register(grassBlockColor, InfinityBlocks.BAUXITE_GRASS.get());
         event.register(grassBlockColor, InfinityBlocks.GARNIERITE_GRASS.get());
         event.register(grassBlockColor, InfinityBlocks.LIMONITE_GRASS.get());
+    }
+
+    @SubscribeEvent
+    public static void registerGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
+        event.register(InfinityCore.id("embers_pipe"), InfinityPipeModel.Loader.INSTANCE);
     }
 
     @SubscribeEvent

@@ -1,0 +1,6 @@
+{
+  "parent": "embers:block/fluid_pipe_end_2",
+  "textures": {
+    "pipe": "tfinfinity:block/fluid_pipe_tex_arrow_on"
+  }
+}

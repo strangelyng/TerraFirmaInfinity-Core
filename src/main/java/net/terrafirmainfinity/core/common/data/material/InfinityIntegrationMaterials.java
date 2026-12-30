@@ -14,6 +14,11 @@ public class InfinityIntegrationMaterials {
 
     public static void register() {
         // Embers
+        Caminite = InfinityRegistrate.material("caminite", builder -> builder
+                .ingot()
+                .color(0xf0dab1).secondaryColor(0xa69674).iconSet(MaterialIconSet.ROUGH)
+                .flags(NO_SMASHING, GENERATE_PLATE));
+
         Dawnstone = InfinityRegistrate.material("dawnstone", builder -> builder
                 .ingot()
                 .liquid(new FluidBuilder().temperature(1100))

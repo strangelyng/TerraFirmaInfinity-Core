@@ -15,10 +15,12 @@ import net.terrafirmainfinity.core.common.data.material.InfinityElements;
 import net.terrafirmainfinity.core.common.data.material.InfinityMaterialFlags;
 import net.terrafirmainfinity.core.common.data.material.InfinityMaterialIconSet;
 import net.terrafirmainfinity.core.common.data.material.InfinityMaterials;
+import net.terrafirmainfinity.core.common.event.ForgeEventHandler;
 import net.terrafirmainfinity.core.common.machine.InfinityMulti;
 import net.terrafirmainfinity.core.common.network.packets.OreHighlightPacket;
 import net.terrafirmainfinity.core.common.network.packets.OreHighlightVeinPacket;
 import net.terrafirmainfinity.core.config.InfinityConfig;
+import net.terrafirmainfinity.core.embers.blockentity.InfinityFluidExtractorBlockEntity;
 import net.terrafirmainfinity.core.integration.create.CustomArmInteractionPoints;
 import net.terrafirmainfinity.core.integration.embers.InfinityEmberCapabilities;
 import net.terrafirmainfinity.core.integration.kubejs.InfinityRecipeComponents;
@@ -41,13 +43,16 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 import com.mojang.logging.LogUtils;
+import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import org.slf4j.Logger;
 
 @Mod(InfinityCore.MOD_ID)
@@ -64,6 +69,8 @@ public class InfinityCore {
         modContainer.registerConfig(ModConfig.Type.CLIENT, InfinityConfig.CLIENT.spec());
         modContainer.registerConfig(ModConfig.Type.SERVER, InfinityConfig.SERVER.spec());
         InfinityRegistrate.registerEventListeners(modBus);
+
+        NeoForge.EVENT_BUS.register(ForgeEventHandler.class);
 
         InfinityParticles.init(modBus);
         InfinityValueTransformers.init();
@@ -154,6 +161,21 @@ public class InfinityCore {
     @SubscribeEvent
     public void registerCapabilities(RegisterCapabilitiesEvent event) {
         InfinityEmberCapabilities.register(event);
+
+        for (BlockEntityEntry<InfinityFluidExtractorBlockEntity> entry : InfinityBlockEntities.INFINITY_FLUID_EXTRACTOR_BE.values()) {
+            event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, entry.get(), (blockEntity, side) -> {
+                if (side != null) {
+                    if (side == blockEntity.getFacing()) {
+                        return blockEntity.getInputHandler();
+                    } else if (blockEntity.isPowered()) {
+                        return blockEntity.getOutputHandler();
+                    } else {
+                        return blockEntity.getUniversalHandler();
+                    }
+                }
+                return null;
+            });
+        }
     }
 
     @SubscribeEvent

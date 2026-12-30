@@ -1,0 +1,7 @@
+{
+  "parent": "embers:block/fluid_extractor_center",
+  "textures": {
+    "particle": "tfinfinity:block/fluid_pipe_tex_hv",
+    "pipe": "tfinfinity:block/fluid_pipe_tex_hv"
+  }
+}

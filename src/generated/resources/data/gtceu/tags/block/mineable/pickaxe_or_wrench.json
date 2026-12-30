@@ -9,6 +9,11 @@
     "tfinfinity:stainless_steel_pipe_casing",
     "tfinfinity:electrode_assembly",
     "tfinfinity:induction_coil_assembly",
-    "tfinfinity:damaged_induction_coil_assembly"
+    "tfinfinity:damaged_induction_coil_assembly",
+    "tfinfinity:ulv_fluid_distributor",
+    "tfinfinity:lv_fluid_distributor",
+    "tfinfinity:mv_fluid_distributor",
+    "tfinfinity:hv_fluid_distributor",
+    "tfinfinity:ev_fluid_distributor"
   ]
 }
