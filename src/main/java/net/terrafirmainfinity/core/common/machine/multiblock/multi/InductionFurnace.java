@@ -53,8 +53,7 @@ public class InductionFurnace {
                         .where('S', controller(definition))
                         .where('X', casingPredicate
                                 .and(autoAbilities(definition.getRecipeTypes()))
-                                .and(maintenance)
-                                .and(energyPredicate))
+                                .and(maintenance))
                         .where('G', blocks(AllBlocks.METAL_GIRDER.get()))
                         .where('I', blocks(InfinityBlocks.INDUCTION_COIL_ASSEMBLY.get()))
                         .where('C', crucibles())

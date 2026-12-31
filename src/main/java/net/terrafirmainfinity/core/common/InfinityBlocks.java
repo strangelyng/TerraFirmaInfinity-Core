@@ -224,6 +224,7 @@ public class InfinityBlocks {
                 .initialProperties(TFCBlocks.CRUCIBLE::get)
                 .addLayer(() -> RenderType::cutoutMipped)
                 .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .tag(Tags.Blocks.HIDDEN_FROM_RECIPE_VIEWERS)
                 .blockstate(InfinityModels.createDamagedCrucibleModel(crucibleType))
                 .item(BlockItem::new)
                 .build()

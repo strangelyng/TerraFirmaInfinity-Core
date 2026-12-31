@@ -1,6 +1,7 @@
 package net.terrafirmainfinity.core;
 
 import net.terrafirmainfinity.core.common.data.InfinityMaps;
+import net.terrafirmainfinity.core.common.data.recipe.InfinityCraftingComponents;
 import net.terrafirmainfinity.core.common.data.recipe.InfinityRecipeHandler;
 import net.terrafirmainfinity.core.common.data.recipe.InfinityToolRecipeHandler;
 import net.terrafirmainfinity.core.common.data.recipe.misc.InfinityEnergyTransferRecipes;
@@ -29,6 +30,8 @@ public class InfinityCoreGTAddon implements IGTAddon {
 
     @Override
     public void addRecipes(RecipeOutput provider) {
+        InfinityCraftingComponents.init();
+
         InfinityRecipeHandler.testRecipes(provider);
         InfinityRecipeHandler.landslideRecipes(provider);
         InfinityMachineRecipes.init(provider);
