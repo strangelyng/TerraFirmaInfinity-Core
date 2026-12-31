@@ -638,7 +638,7 @@ public class OreVeinDictionary {
                     270, 0.35, -50, 20, 30, 10, 0,
                     false, false, false, 35,
                     new String[] {"tfc:rock/raw/gneiss", "tfc:rock/raw/marble", "tfc:rock/raw/quartzite", "tfc:rock/raw/schist", "tfc:rock/raw/diorite", "tfc:rock/raw/gabbro", "tfc:rock/raw/granite"},
-                    new OreVeinInfoRecipe.WeightedBlock[] {new OreVeinInfoRecipe.WeightedBlock("magnetite", 40), new OreVeinInfoRecipe.WeightedBlock("vanadium_magnetite", 30), new OreVeinInfoRecipe.WeightedBlock("ilmenite", 15), new OreVeinInfoRecipe.WeightedBlock("gold", 15)},
+                    new OreVeinInfoRecipe.WeightedBlock[] {new OreVeinInfoRecipe.WeightedBlock("magnetite", 40), new OreVeinInfoRecipe.WeightedBlock("titanomagnetite", 30), new OreVeinInfoRecipe.WeightedBlock("ilmenite", 15), new OreVeinInfoRecipe.WeightedBlock("gold", 15)},
                     null, null,
                     null, null, null, null,
                     null),

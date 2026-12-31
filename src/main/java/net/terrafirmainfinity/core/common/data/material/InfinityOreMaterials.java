@@ -164,6 +164,15 @@ public class InfinityOreMaterials {
                 .radioactiveHazard(1.0f)
                 .formula("(Th,U)SiO4", true));
 
+        Titanomagnetite = InfinityRegistrate.material("titanomagnetite", builder -> builder
+                .dust().ore()
+                .color(0x505d70).secondaryColor(0x170322).iconSet(InfinityMaterialIconSet.OCTAHEDRAL_METALLIC)
+                .flags(DECOMPOSITION_BY_CENTRIFUGING) // To Be Disabled?
+                .components(Iron, 5, Titanium, 1, Oxygen, 8)
+                .oreByproducts(Magnetite, Magnetite, Ilmenite)
+                .separatedInto(Gold)
+                .formula("Fe2(Fe,Ti)O4", true));
+
         Vanadinite = InfinityRegistrate.material("vanadinite", builder -> builder
                 .dust().ore()
                 .color(0xff7242).secondaryColor(0xff2d1a).iconSet(InfinityMaterialIconSet.CUBIC_RUBY)

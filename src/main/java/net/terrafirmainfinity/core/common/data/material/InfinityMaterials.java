@@ -89,6 +89,7 @@ public class InfinityMaterials {
     public static MaterialRegistryEntry Petalite; // Lithium-Aluminium Silicate
     public static MaterialRegistryEntry Thorianite; // Thorium Oxide
     public static MaterialRegistryEntry Thorite; // Thorium Silicate
+    public static MaterialRegistryEntry Titanomagnetite; // Titanium-bearing Magnetite (Replacement for Vanadium Magnetite)
     public static MaterialRegistryEntry Vanadinite; // Lead Chlorovanadate
     public static MaterialRegistryEntry Wolframite; // Tungsten Oxide
     public static MaterialRegistryEntry Zircon; // Zirconium Silicate
@@ -206,6 +207,12 @@ public class InfinityMaterials {
                 new DeferredMaterialStack(Hydrogen, 6),
                 new DeferredMaterialStack(Oxygen, 14)));
         Alunite.get().setFormula("KAl3S2H6O14", true);
+
+        // Simplify Pentlandite Formula because 17 is an annoying number
+        Pentlandite.getMaterialInfo().setComponents(List.of(
+                new DeferredMaterialStack(Nickel, 1),
+                new DeferredMaterialStack(Sulfur, 1)));
+        Pentlandite.get().setFormula("NiS", true);
 
         // Hydroxyapatite / Calcium Phosphate
         Bone.getMaterialInfo().setComponents(List.of(
@@ -403,6 +410,7 @@ public class InfinityMaterials {
         Electrotine.removeProperty(PropertyKey.ORE);
         Soapstone.removeProperty(PropertyKey.ORE); // A Metamorphic Rock Largely Composed of Talc... Just Use Talc
         Tungstate.removeProperty(PropertyKey.ORE);
+        VanadiumMagnetite.removeProperty(PropertyKey.ORE); // Replaced by Titanomagnetite
 
         // Coal is not a conventional ore
         Coal.removeProperty(PropertyKey.ORE);
@@ -417,6 +425,7 @@ public class InfinityMaterials {
         /// Remove Ignored ///
 
         // Vanilla Materials
+        // TODO: Iron Material handling needs adjustment (see Wrought Iron Block Cutting into Cast Iron Plates, etc.)
         block.value().removeIgnored(Iron.value());
         rawOre.value().removeIgnored(Iron.value());
         nugget.value().removeIgnored(Iron.value());
@@ -696,7 +705,9 @@ public class InfinityMaterials {
         block.setIgnoredBlock(Dawnstone, deferredBlock(Embers.MODID, "dawnstone_block"));
         GTFluids.handleNonMaterialFluids(Dawnstone.value(), RegistryManager.MOLTEN_DAWNSTONE.FLUID::get);
 
+        gemFlawed.setIgnored(Ember, deferredItem(Embers.MODID, "ember_shard"));
         gem.setIgnored(Ember, deferredItem(Embers.MODID, "ember_crystal"));
+        gemFlawless.setIgnored(Ember, deferredItem(Embers.MODID, "ember_crystal_cluster"));
         dust.setIgnored(Ember, deferredItem(Embers.MODID, "ember_grit"));
 
         aspectus.setIgnored(Iron, deferredItem(Embers.MODID, "iron_aspectus"));

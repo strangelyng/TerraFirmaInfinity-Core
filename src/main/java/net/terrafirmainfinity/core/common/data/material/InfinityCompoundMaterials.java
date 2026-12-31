@@ -1,8 +1,10 @@
 package net.terrafirmainfinity.core.common.data.material;
 
+import com.gregtechceu.gtceu.api.data.chemical.material.properties.HazardProperty;
 import com.gregtechceu.gtceu.api.fluids.FluidBuilder;
 import com.gregtechceu.gtceu.api.fluids.MaterialFluidState;
 import com.gregtechceu.gtceu.api.fluids.attribute.FluidAttributes;
+import com.gregtechceu.gtceu.common.data.GTMedicalConditions;
 
 import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags.*;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
@@ -42,15 +44,15 @@ public class InfinityCompoundMaterials {
 
         HydrogenChloride = InfinityRegistrate.material("hydrogen_chloride", builder -> builder // TODO: Is this stupid?
                 .gas(new FluidBuilder().attribute(FluidAttributes.ACID))
+                .color(0xC0BFBA)
                 .components(Hydrogen, 1, Chlorine, 1)
-                .colorAverage());
-        // TODO Hazard?
+                .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.POISON, 1));
 
         HydrogenFluoride = InfinityRegistrate.material("hydrogen_fluoride", builder -> builder // TODO: Is this stupid?
                 .gas(new FluidBuilder().attribute(FluidAttributes.ACID))
+                .color(0x0088AA)
                 .components(Hydrogen, 1, Fluorine, 1)
-                .colorAverage());
-        // TODO Hazard?);
+                .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.POISON, 1));
 
         // Infinity Organic Chemistry Materials
         Bakelite = InfinityRegistrate.material("bakelite", builder -> builder

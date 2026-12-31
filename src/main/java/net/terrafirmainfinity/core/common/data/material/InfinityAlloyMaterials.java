@@ -25,7 +25,7 @@ public class InfinityAlloyMaterials {
                 .ingot()
                 .liquid(new FluidBuilder().temperature(1750))
                 .color(0x979797).secondaryColor(0x240808).iconSet(MaterialIconSet.SHINY)
-                .components(Vanadium, 4, Iron, 1));
+                .components(Iron, 1, Vanadium, 4));
 
         SiliconCarbide = InfinityRegistrate.material("silicon_carbide", builder -> builder
                 .dust()
