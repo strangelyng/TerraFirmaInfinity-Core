@@ -112,6 +112,7 @@ public class InductionFurnaceMachine extends WorkableElectricMultiblockMachine {
     @Override
     public void invalidateStructure(String name) {
         super.invalidateStructure(name);
+        if (currentTemperature > 600) this.currentTemperature = 600;
         updateHeatSubscription();
     }
 

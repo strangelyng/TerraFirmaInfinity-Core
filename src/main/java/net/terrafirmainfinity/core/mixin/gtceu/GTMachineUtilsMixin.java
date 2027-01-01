@@ -54,7 +54,7 @@ public class GTMachineUtilsMixin {
                             t.tooltip(TANK_TOOLTIP);
                             t.tooltip(Component.translatable("machine.gtceu.quantum_tank.tooltip"));
                             t.tooltip(GTCommonComponents.Tooltips
-                                    .itemCapacity(tier == MAX ? Long.MAX_VALUE : 4000000 * (long) Math.pow(2, tier - 1)));
+                                    .itemCapacity(tier == MAX ? Long.MAX_VALUE : 256000 * (long) Math.pow(2, tier - 1)));
                         })
                         .register(),
                 tiers);

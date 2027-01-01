@@ -38,7 +38,7 @@ public class RotaryKiln {
                 MultiPredicate maintenance = autoAbilities(true, false, false).setExactLimit(1);
                 MultiPredicate energyPredicate = abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2);
                 MultiPredicate fuelPredicate = abilities(InfinityPartAbility.FUEL_HATCH).setMaxGlobalLimited(1)
-                        .xor(abilities(InfinityPartAbility.FUEL_BUS)).setMaxGlobalLimited(1);
+                        .xor(abilities(InfinityPartAbility.FUEL_BUS).setMaxGlobalLimited(1));
                 return MultiblockPatternBuilder.start(RelativeDirection.FRONT, RelativeDirection.UP, RelativeDirection.RIGHT)
                         .slice("F F", "OOO", "OOO", "OOO")
                         .slice("   ", "CCC", "C#C", "CCC")
@@ -56,9 +56,9 @@ public class RotaryKiln {
                         .where('I', casingPredicate
                                 .and(abilities(PartAbility.IMPORT_ITEMS).setMaxGlobalLimited(2))
                                 .and(abilities(PartAbility.IMPORT_FLUIDS).setMaxGlobalLimited(2))
-                                .and(fuelPredicate)
                                 .and(maintenance)
-                                .and(energyPredicate))
+                                .and(energyPredicate)
+                                .and(fuelPredicate))
                         .where('O', casingPredicate
                                 .and(abilities(PartAbility.EXPORT_ITEMS).setMaxGlobalLimited(2))
                                 .and(abilities(PartAbility.EXPORT_FLUIDS).setMaxGlobalLimited(2))

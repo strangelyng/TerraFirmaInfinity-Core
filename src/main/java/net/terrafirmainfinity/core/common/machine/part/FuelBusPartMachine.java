@@ -165,7 +165,7 @@ public class FuelBusPartMachine extends FuelPartMachine<Item> implements IMuiMac
     }
 
     public ItemStack getFuelItemStack() {
-        for (int i = 0; i < inventory.getSlots() - 1; i++) {
+        for (int i = 0; i < inventory.getSlots(); i++) {
             ItemStack itemStack = inventory.getStackInSlot(i);
             if (!itemStack.isEmpty()) {
                 return itemStack;
