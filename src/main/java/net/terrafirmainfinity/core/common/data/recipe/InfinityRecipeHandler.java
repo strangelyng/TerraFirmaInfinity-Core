@@ -20,32 +20,11 @@ import static net.terrafirmainfinity.core.common.data.material.InfinityMaterials
 public class InfinityRecipeHandler {
 
     public static void testRecipes(RecipeOutput provider) {
-        ROASTER_RECIPES.recipeBuilder(InfinityCore.id("purified_chalcopyrite"))
-                .inputItems(crushedPurified, Chalcopyrite, 4)
-                .inputItems(dust, SiliconDioxide, 3)
-                .inputFluids(Oxygen.getFluid(3000))
-                .outputItems(dust, CupricOxide, 2)
-                .outputItems(dust, Ferrosilite, 5)
-                .outputFluids(SulfurDioxide.getFluid(2000))
-                .EUt(VA[LV])
-                .duration(200)
-                .save(provider);
-
         LOOM_RECIPES.recipeBuilder(InfinityCore.id("white_wool"))
                 .inputItems(TFCItems.WOOL_CLOTH::get, 4)
                 .outputItems(Blocks.WHITE_WOOL, 8)
                 .duration(25 * 4)
                 .EUt(VA[ULV])
-                .save(provider);
-
-        SPIRAL_SEPARATOR_RECIPES.recipeBuilder(InfinityCore.id("crushed_hematite_ore"))
-                .inputItems(crushed, Hematite)
-                .inputFluids(Water.getFluid(100))
-                .outputItems(crushedPurified, Hematite)
-                .chancedOutput(dust, Magnetite, 3333)
-                .chancedOutput(dust, Stone, 5000)
-                .outputFluids(Water.getFluid(75))
-                .duration(200)
                 .save(provider);
 
         METALLURGICAL_CONVERTER_RECIPES.recipeBuilder(InfinityCore.id("pig_iron_to_steel_air"))
@@ -93,15 +72,6 @@ public class InfinityRecipeHandler {
                 .addData("crucible_type", "alumina")
                 .EUt(VA[MV])
                 .duration(900)
-                .save(provider);
-
-        FLUIDIZED_BR_RECIPES.recipeBuilder(InfinityCore.id("coal_gasification"))
-                .inputItems(dust, Coal, 16)
-                .inputFluids(Steam.getFluid(4000))
-                .outputItems(dust, Coke, 12)
-                .outputFluids(Syngas.getFluid(8000))
-                .EUt(96)
-                .duration(320)
                 .save(provider);
 
         ROTARY_KILN_RECIPES.recipeBuilder(InfinityCore.id("muller_kuhne_process"))

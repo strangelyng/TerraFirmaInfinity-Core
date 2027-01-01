@@ -5,15 +5,16 @@ import net.terrafirmainfinity.core.common.machine.multiblock.multi.*;
 public class InfinityMulti {
 
     public static void init() {
-        IndustrialArcFurnace.init();
         ElectrolyticCell.init();
-        SpiralSeparator.init();
-        MetallurgicalConverter.init();
-        FlashFurnace.init();
-        FluidizedBedReactor.init();
+
+        IndustrialArcFurnace.init();
+        InductionFurnace.init();
+
         RotaryKiln.init();
         ElectricRotaryKiln.init();
-        InductionFurnace.init();
+
+        MetallurgicalConverter.init(); // NEEDS WORK
+        FlashFurnace.init(); // NEEDS WORK
 
         // EmberTester.init();
     }

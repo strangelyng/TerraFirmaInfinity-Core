@@ -113,7 +113,7 @@ public class InfinityRecipeTypes {
 
     public static final GTRecipeTypeEntry ELECTROLYTIC_CELL_RECIPES = InfinityRegistrate.recipeType("electrolytic_cell", ELECTRIC)
             .lang("Advanced Electrolysis")
-            .setMaxIOSize(4, 3, 4, 4).setEUIO(IO.IN)
+            .setMaxIOSize(4, 3, 4, 3).setEUIO(IO.IN)
             .prepareBuilder(recipeBuilder -> recipeBuilder.EUt(GTValues.VA[GTValues.LV]))
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT)
                     .setRecipeViewerLayoutGridBuilder(ItemRecipeCapability.CAP, IO.IN, (layout) -> {
@@ -130,13 +130,6 @@ public class InfinityRecipeTypes {
                     .setItemSlotOverlay(IO.OUT, 0, GTGuiTextures.VIAL_OVERLAY_1)
                     .setFluidSlotOverlay(IO.OUT, 0, GTGuiTextures.VIAL_OVERLAY_2))
             .setSound(GTSoundEntries.ELECTROLYZER)
-            .register();
-
-    public static final GTRecipeTypeEntry SPIRAL_SEPARATOR_RECIPES = InfinityRegistrate.recipeType("spiral_separator", MULTIBLOCK)
-            .lang("Spiral Separation")
-            .setMaxIOSize(1, 6, 1, 3).setEUIO(IO.IN)
-            .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
-            .setSound(GTSoundEntries.BATH)
             .register();
 
     public static final GTRecipeTypeEntry METALLURGICAL_CONVERTER_RECIPES = InfinityRegistrate
@@ -165,15 +158,6 @@ public class InfinityRecipeTypes {
                     .setFluidSlotsOverlay(IO.IN, 0, 2, GTGuiTextures.FURNACE_OVERLAY_2)
                     .setProgressBar(GTGuiTextures.PROGRESS_ARROW))
             .setSound(GTSoundEntries.ARC)
-            .register();
-
-    public static final GTRecipeTypeEntry FLUIDIZED_BR_RECIPES = InfinityRegistrate.recipeType("fluidized_br", MULTIBLOCK)
-            .lang("Fluidized Bed Reactor")
-            .setMaxIOSize(3, 2, 2, 3).setEUIO(IO.IN)
-            .prepareBuilder(recipeBuilder -> recipeBuilder.EUt(GTValues.VA[GTValues.MV]))
-            .UI(builder -> builder
-                    .setItemSlotsOverlay(IO.OUT, 0, 1, GTGuiTextures.DUST_OVERLAY))
-            .setSound(GTSoundEntries.CHEMICAL)
             .register();
 
     public static final GTRecipeTypeEntry INDUCTION_FURNACE_RECIPES = InfinityRegistrate.recipeType("induction_furnace", MULTIBLOCK)
@@ -220,6 +204,11 @@ public class InfinityRecipeTypes {
                             int slots = layout.getRecipeType().getMaxInputs(ItemRecipeCapability.CAP);
                             return GTMuiWidgets.createGrid(slots, (int) Mth.sqrt(slots), false, 's');
                         })));
+            }
+
+            // Autoclave: Update IO
+            if (event.getId().getPath().endsWith("autoclave")) {
+                event.getBuilder().setMaxIOSize(2, 2, 2, 2);
             }
 
             // Canner: Update IO
